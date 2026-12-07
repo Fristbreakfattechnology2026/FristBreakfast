@@ -1,0 +1,338 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BatteryCharging,
+  Brain,
+  CheckCircle2,
+  ChevronDown,
+  GraduationCap,
+  HandHeart,
+  MapPin,
+  ShieldCheck,
+  Sprout,
+} from "lucide-react";
+import { ButtonLink } from "@/components/ui/button";
+import { Card } from "@/components/ui/primitives";
+import { CtaBand, ModelSteps, Photo, SectionIntro } from "@/components/site/blocks";
+import { Reveal } from "@/components/site/motion";
+import { audiences, breakfastItems, faqs, impactMetrics, stories } from "@/lib/site";
+
+const principles = ["Start Small", "Prove It", "Scale It", "Verified impact only", "School-level data, never child profiles", "Community-powered", "Transparent costs"];
+
+const whyCards = [
+  { icon: Brain, title: "Ready to focus", body: "A first meal helps students settle in and pay attention from the very first lesson." },
+  { icon: BatteryCharging, title: "Energy for the morning", body: "Many students travel far or leave home early. Breakfast fuels the hours before lunch." },
+  { icon: GraduationCap, title: "A better school day", body: "When hunger isn't the first thing on a child's mind, learning has room to happen." },
+];
+
+export default function HomePage() {
+  return (
+    <>
+      {/* ───────── HERO: full-bleed photo banner ───────── */}
+      <section className="relative isolate -mt-[4.25rem] overflow-hidden bg-teal-950 pt-[4.25rem] lg:-mt-20 lg:pt-20">
+        <Image src="/images/children-photo.webp" alt="Smiling school students in uniform" fill priority sizes="100vw" className="-z-10 object-cover object-[60%_30%]" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-teal-950 via-teal-950/80 to-teal-950/30 lg:bg-gradient-to-r lg:from-teal-950 lg:via-teal-950/85 lg:to-teal-950/10" />
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-teal-950/80 to-transparent" />
+        <div className="container-page grid min-h-[min(calc(100svh-4.25rem),46rem)] content-end gap-10 pt-32 pb-12 sm:pt-48 lg:min-h-[44rem] lg:grid-cols-[1.15fr_0.85fr] lg:content-center lg:items-end lg:py-24">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-3.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur">
+              <span className="rounded-full bg-sun-400 px-2 py-0.5 text-[0.68rem] font-bold text-teal-950">PILOT</span>
+              Preparing in Bengaluru · South India
+            </p>
+            <h1 className="t-display mt-6 max-w-2xl !text-white">
+              No student should start learning on an <span className="text-sun-300">empty stomach.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-teal-50/90 sm:text-lg">
+              First Breakfast is a community-powered student nutrition initiative. We bring together schools, volunteers, food partners and
+              businesses to build a reliable, measurable breakfast model.
+            </p>
+            <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+              <ButtonLink href="/get-involved#partner" size="lg" variant="accent">
+                Partner with us <ArrowRight />
+              </ButtonLink>
+              <ButtonLink href="/get-involved#volunteer" size="lg" variant="light">
+                Volunteer with us
+              </ButtonLink>
+              <ButtonLink href="/about" size="lg" variant="ghost" className="text-white hover:bg-white/10">
+                Explore our mission <ArrowUpRight />
+              </ButtonLink>
+            </div>
+          </div>
+
+          {/* Floating package card */}
+          <div className="hidden justify-self-end lg:block">
+            <div className="w-80 rounded-3xl bg-white/95 p-5 shadow-lift backdrop-blur">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-teal-600">Our first breakfast package</p>
+              <ul className="mt-4 grid gap-3">
+                {breakfastItems.map((b) => (
+                  <li key={b.name} className="flex items-center gap-3">
+                    <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-teal-50">
+                      <Image src={b.image} alt="" fill sizes="48px" className="object-cover" />
+                    </span>
+                    <span className="font-bold text-teal-950">{b.name}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 flex items-center gap-2 border-t border-line pt-4 text-sm font-semibold text-teal-800">
+                <ShieldCheck className="size-4 text-teal-500" /> Quality-checked, every time
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Trust strip */}
+        <div className="border-t border-white/10 bg-teal-950/70 backdrop-blur">
+          <ul className="container-page grid grid-cols-2 gap-x-6 gap-y-3 py-5 text-sm text-teal-100 md:grid-cols-4">
+            {["Verified figures only", "School-level data only", "Every delivery confirmed", "Transparent costs"].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <CheckCircle2 className="size-4 shrink-0 text-sun-300" /> {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ───────── PRINCIPLES MARQUEE ───────── */}
+      <div className="border-b border-line bg-white py-4" aria-label="Our principles">
+        <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <ul className="flex shrink-0 animate-marquee items-center gap-10 pr-10 motion-reduce:animate-none">
+            {[...principles, ...principles].map((p, i) => (
+              <li key={i} className="flex items-center gap-10 whitespace-nowrap text-base font-bold tracking-tight text-teal-900" aria-hidden={i >= principles.length}>
+                {p}
+                <span className="size-1.5 rounded-full bg-sun-400" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* ───────── PROBLEM ───────── */}
+      <section className="section">
+        <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <Reveal className="relative">
+            <Photo src="/images/classroom-girls.webp" alt="Two students writing at a classroom desk" className="aspect-[4/3] lg:aspect-[5/4]" />
+            <div className="absolute -bottom-6 right-4 max-w-[15rem] rounded-2xl bg-white p-4 shadow-lift ring-1 ring-line sm:right-6">
+              <p className="text-sm font-bold text-teal-950">The first hour matters</p>
+              <p className="mt-1 text-xs text-ink-soft">Core lessons often happen before many students have eaten.</p>
+            </div>
+          </Reveal>
+          <div>
+            <SectionIntro
+              eyebrow="The problem"
+              title="Why breakfast matters"
+              lead="For many students, the school day begins before breakfast does. We want to close that breakfast gap — carefully, with schools and communities."
+            />
+            <ul className="mt-8 grid gap-3">
+              {whyCards.map((c, i) => (
+                <Reveal as="li" key={c.title} delay={i * 0.06}>
+                  <div className="flex gap-4 rounded-2xl bg-white p-5 ring-1 ring-line">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-teal-100 text-teal-700"><c.icon className="size-5" /></span>
+                    <div>
+                      <h3 className="text-lg font-bold">{c.title}</h3>
+                      <p className="mt-1 text-[0.9375rem] text-ink-soft">{c.body}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+            <Link href="/why-breakfast" className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-700 hover:text-teal-900">
+              Read why we focus on breakfast <ArrowRight className="size-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── WHAT'S IN A BREAKFAST ───────── */}
+      <section className="section bg-white">
+        <div className="container-page">
+          <SectionIntro center eyebrow="What's in a breakfast" title="Simple food, chosen with schools" lead="Our first package is designed to be nutritious, easy to distribute and safe to store." />
+          <ul className="mt-12 grid gap-4 sm:grid-cols-3 sm:gap-5">
+            {breakfastItems.map((b, i) => (
+              <Reveal as="li" key={b.name} delay={i * 0.07}>
+                <article className="group h-full overflow-hidden rounded-3xl bg-canvas ring-1 ring-line">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image src={b.image} alt={b.name} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <span className="absolute left-4 top-4 grid size-9 place-items-center rounded-full bg-white text-sm font-extrabold text-teal-900 shadow-soft">{i + 1}</span>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="text-xl font-bold">{b.name}</h3>
+                    <p className="mt-2 text-ink-soft">{b.body}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ───────── MISSION BENTO ───────── */}
+      <section className="section">
+        <div className="container-page grid gap-4 lg:grid-cols-12 lg:gap-5">
+          <Reveal className="lg:col-span-7">
+            <div className="relative isolate h-full overflow-hidden rounded-3xl bg-teal-900 p-7 text-white sm:p-10">
+              <Image src="/images/children-group.webp" alt="" fill sizes="(min-width: 1024px) 58vw, 100vw" className="-z-10 object-cover opacity-25 grayscale" />
+              <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-br from-teal-900 via-teal-900/90 to-teal-950/70" />
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">Our mission</p>
+              <p className="mt-3 text-2xl font-bold leading-snug tracking-tight sm:text-[2rem]">No student should start learning on an empty stomach.</p>
+              <p className="mt-8 text-xs font-bold uppercase tracking-[0.16em] text-teal-300">Our vision</p>
+              <p className="mt-3 max-w-lg text-teal-100">A reliable, community-powered breakfast model that schools can trust — proven in a few schools first, then grown responsibly across cities.</p>
+              <ButtonLink href="/about" variant="light" className="mt-8">Our story <ArrowRight /></ButtonLink>
+            </div>
+          </Reveal>
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-5">
+            <Reveal delay={0.06}>
+              <Photo src="/images/volunteers-packing.webp" alt="Volunteers packing food bags" className="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-56" sizes="(min-width: 1024px) 40vw, 50vw" caption="Volunteers at a packing session" />
+            </Reveal>
+            <Reveal delay={0.1}>
+              <Card className="flex h-full flex-col justify-center bg-sun-50 p-7 ring-sun-200">
+                <Sprout className="size-7 text-sun-600" />
+                <p className="mt-4 text-xl font-bold text-teal-950">Start Small. Prove It. Scale It.</p>
+                <p className="mt-2 text-ink-soft">We would rather do a little very well than a lot carelessly.</p>
+              </Card>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── HOW IT WORKS ───────── */}
+      <section className="section bg-white">
+        <div className="container-page">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <SectionIntro eyebrow="How First Breakfast works" title="From a school's need to a student's breakfast" />
+            <ButtonLink href="/our-model" variant="secondary" className="self-start sm:self-auto">See all 8 steps <ArrowRight /></ButtonLink>
+          </div>
+          <div className="mt-10 sm:mt-12"><ModelSteps limit={4} /></div>
+        </div>
+      </section>
+
+      {/* ───────── PILOT ───────── */}
+      <section className="section">
+        <div className="container-page">
+          <div className="relative isolate overflow-hidden rounded-3xl bg-teal-950">
+            <Image src="/images/city-view.webp" alt="" fill sizes="(min-width: 1280px) 1200px, 100vw" className="-z-10 object-cover opacity-40" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-teal-950 via-teal-950/80 to-teal-950/40 lg:bg-gradient-to-r" />
+            <div className="grid gap-8 p-7 sm:p-10 lg:grid-cols-2 lg:items-center lg:p-14">
+              <div>
+                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-300"><MapPin className="size-4" /> Bengaluru · South India</p>
+                <h2 className="t-h2 mt-4 !text-white">Our pilot starts with a small number of schools</h2>
+                <p className="mt-4 max-w-lg text-teal-100">We are working with teachers and local communities to develop a sustainable breakfast delivery model before growing further.</p>
+                <ButtonLink href="/pilot" variant="accent" className="mt-8">Follow the pilot <ArrowRight /></ButtonLink>
+              </div>
+              <ol className="grid gap-3">
+                {[
+                  { t: "Model & package designed", s: "done" },
+                  { t: "School conversations", s: "now" },
+                  { t: "Supplier & volunteer onboarding", s: "next" },
+                  { t: "First deliveries & first report", s: "next" },
+                ].map((step, i) => (
+                  <li key={step.t} className="flex items-center gap-4 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 backdrop-blur">
+                    <span className={step.s === "done" ? "grid size-9 place-items-center rounded-full bg-teal-400 text-teal-950" : step.s === "now" ? "grid size-9 place-items-center rounded-full bg-sun-400 text-sm font-extrabold text-teal-950" : "grid size-9 place-items-center rounded-full bg-white/10 text-sm font-bold text-teal-200"}>
+                      {step.s === "done" ? <CheckCircle2 className="size-5" /> : i + 1}
+                    </span>
+                    <span className="font-semibold text-white">{step.t}</span>
+                    {step.s === "now" && <span className="ml-auto rounded-full bg-sun-400 px-2.5 py-0.5 text-xs font-bold text-teal-950">Now</span>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── GET INVOLVED (thumbnail cards) ───────── */}
+      <section className="section bg-white">
+        <div className="container-page">
+          <SectionIntro eyebrow="Get involved" title="Many hands make a breakfast" lead="First Breakfast works because different people bring different strengths. Find the role that fits you." />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5">
+            {audiences.map((a, i) => (
+              <Reveal key={a.id} delay={i * 0.05} className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
+                <Link href={`/get-involved#${a.id}`} className="group relative isolate flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl bg-teal-900 p-6 text-white sm:min-h-80">
+                  <Image src={a.image} alt="" fill sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" className="-z-10 object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-teal-950 via-teal-950/60 to-transparent" />
+                  <h3 className="text-2xl font-bold !text-white">{a.title}</h3>
+                  <p className="mt-2 max-w-sm text-sm text-teal-100">{a.body}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-sun-300">
+                    {a.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── IMPACT ───────── */}
+      <section className="section">
+        <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+          <div>
+            <SectionIntro eyebrow="Our impact" title="We only publish what we can verify" />
+            <div className="mt-8 flex gap-4 rounded-2xl bg-sun-50 p-5 ring-1 ring-sun-200">
+              <HandHeart className="mt-0.5 size-6 shrink-0 text-sun-600" />
+              <p className="text-teal-950"><strong>Pilot preparation underway.</strong> Impact reporting will begin once delivery operations commence.</p>
+            </div>
+            <Link href="/impact" className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-700 hover:text-teal-900">How we measure impact <ArrowRight className="size-4" /></Link>
+          </div>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {impactMetrics.slice(0, 6).map((m) => (
+              <li key={m.label} className="rounded-2xl border border-dashed border-teal-200 bg-white/70 p-4 sm:p-5">
+                <p className="text-3xl font-extrabold text-teal-200">—</p>
+                <p className="mt-2 text-sm font-semibold text-teal-950">{m.label}</p>
+                <p className="mt-1 hidden text-xs text-ink-soft sm:block">{m.note}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ───────── STORIES ───────── */}
+      <section className="section bg-white">
+        <div className="container-page">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <SectionIntro eyebrow="From the field" title="Stories from the pilot" />
+            <ButtonLink href="/stories" variant="secondary" className="self-start sm:self-auto">All stories <ArrowRight /></ButtonLink>
+          </div>
+          <ul className="mt-10 grid gap-5 md:grid-cols-3">
+            {stories.map((s, i) => (
+              <Reveal as="li" key={s.slug} delay={i * 0.06}>
+                <Link href={`/stories/${s.slug}`} className="group block h-full">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-teal-50">
+                    <Image src={s.image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold text-teal-900">{s.tag}</span>
+                  </div>
+                  <p className="mt-4 text-xs font-semibold text-ink-soft">{s.read}</p>
+                  <h3 className="mt-1 text-lg font-bold leading-snug group-hover:text-teal-700">{s.title}</h3>
+                  <p className="mt-2 text-[0.9375rem] text-ink-soft">{s.excerpt}</p>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ───────── FAQ ───────── */}
+      <section className="section">
+        <div className="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <SectionIntro eyebrow="Questions" title="Frequently asked" lead="Can't find what you're looking for? We're happy to talk." />
+            <ButtonLink href="/contact" variant="secondary" className="mt-8">Contact us <ArrowRight /></ButtonLink>
+          </div>
+          <div className="grid gap-3">
+            {faqs.map((f) => (
+              <details key={f.q} className="group rounded-2xl bg-white ring-1 ring-line open:shadow-soft">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold text-teal-950 [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-teal-50 text-teal-700 transition-transform group-open:rotate-180"><ChevronDown className="size-4" /></span>
+                </summary>
+                <p className="px-5 pb-5 text-ink-soft">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
+  );
+}

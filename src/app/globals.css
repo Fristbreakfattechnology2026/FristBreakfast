@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * First Breakfast — design tokens
+ * Brand: Deep teal #0A4D5C · Turquoise #20B2AA · Off-white #F4FDFB
+ * Accent: Sunrise amber (warmth of a morning meal) — used sparingly for highlights.
+ * Type: Plus Jakarta Sans for everything (clean geometric sans) — weight & size carry hierarchy.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* Brand teal scale (900 = brand deep teal) */
+  --color-teal-50: #f4fdfb;
+  --color-teal-100: #ddf5f1;
+  --color-teal-200: #b8ebe4;
+  --color-teal-300: #7fd8cf;
+  --color-teal-400: #20b2aa;
+  --color-teal-500: #17968f;
+  --color-teal-600: #127a75;
+  --color-teal-700: #0e6470;
+  --color-teal-800: #0b5866;
+  --color-teal-900: #0a4d5c;
+  --color-teal-950: #062f38;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Sunrise accent */
+  --color-sun-50: #fff8ec;
+  --color-sun-100: #ffefd2;
+  --color-sun-200: #fde0a8;
+  --color-sun-300: #f9c46f;
+  --color-sun-400: #f4a940;
+  --color-sun-500: #e08d1f;
+  --color-sun-600: #b86d12;
+
+  /* Neutrals tinted toward teal */
+  --color-ink: #0b2a30;
+  --color-ink-soft: #3f5d66;
+  --color-line: #d6e9e6;
+  --color-surface: #ffffff;
+  --color-canvas: #f4fdfb;
+
+  /* Status */
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #c2410c;
+
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  --shadow-soft: 0 1px 2px rgb(6 47 56 / 0.04), 0 8px 24px -8px rgb(6 47 56 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(6 47 56 / 0.05), 0 20px 48px -16px rgb(6 47 56 / 0.22);
+
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-teal-950;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { @apply bg-teal-200 text-teal-950; }
+  :focus-visible {
+    outline: 3px solid var(--color-teal-400);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Type scale — mobile-first, fluid up to desktop */
+  .t-display { @apply font-display font-extrabold leading-[1.06] tracking-[-0.022em] text-[2.375rem] sm:text-5xl lg:text-[4rem]; }
+  .t-h1 { @apply font-display font-extrabold tracking-[-0.02em] leading-[1.1] text-[2.125rem] sm:text-[2.75rem] lg:text-[3.5rem]; }
+  .t-h2 { @apply font-display font-bold tracking-[-0.02em] leading-[1.15] text-[1.75rem] sm:text-4xl lg:text-[2.75rem]; }
+  .t-h3 { @apply font-display font-bold leading-snug text-xl sm:text-2xl; }
+  .t-lead { @apply text-[1.0625rem] sm:text-lg leading-relaxed text-ink-soft; }
+  .t-eyebrow { @apply font-sans text-xs font-semibold uppercase tracking-[0.16em] text-teal-600; }
+
+  .container-page { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .section { @apply py-16 sm:py-20 lg:py-28; }
+
+  .grain {
+    background-image: radial-gradient(rgb(10 77 92 / 0.07) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
