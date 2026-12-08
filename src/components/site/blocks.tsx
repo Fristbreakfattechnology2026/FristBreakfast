@@ -41,25 +41,31 @@ export function PageHero({
   lead,
   image,
   children,
+  aside,
 }: {
   eyebrow: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
   image?: string;
   children?: React.ReactNode;
+  /** Optional visual shown beside the text on large screens and below it on mobile. */
+  aside?: React.ReactNode;
 }) {
   return (
     <section className="relative isolate -mt-[4.25rem] overflow-hidden bg-teal-950 pt-[4.25rem] lg:-mt-20 lg:pt-20">
       {image && <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-55" />}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-teal-950 via-teal-950/85 to-teal-900/40" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-teal-950/60 to-transparent" />
-      <div className="container-page pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+      <div className={cn("container-page pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28", aside && "grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-16 lg:pb-20")}>
+        <div>
         <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal-200 ring-1 ring-white/15 backdrop-blur">
           <span className="size-1.5 rounded-full bg-sun-400" /> {eyebrow}
         </p>
         <h1 className="t-h1 mt-5 max-w-3xl !text-white">{title}</h1>
         {lead && <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-teal-100 sm:text-lg">{lead}</p>}
         {children && <div className="mt-8">{children}</div>}
+        </div>
+        {aside}
       </div>
     </section>
   );

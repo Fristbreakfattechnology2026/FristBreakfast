@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Check, MapPin, School, Sprout, Users } from "lucide-react";
+import Image from "next/image";
+import { Check, MapPin, Package, School, Sprout, Users } from "lucide-react";
 import { Badge, Card } from "@/components/ui/primitives";
 import { CtaBand, PageHero, Photo } from "@/components/site/blocks";
 import { Reveal } from "@/components/site/motion";
@@ -21,6 +22,52 @@ const timeline = [
   { title: "Review & first impact report", body: "Published using verified figures only.", state: "upcoming" },
 ] as const;
 
+const heroTiles = [
+  { src: "/images/classroom-girls.webp", alt: "Students in a Bengaluru classroom", label: "Partner schools", icon: School },
+  { src: "/images/fruit-plate.webp", alt: "Fresh fruit for the breakfast package", label: "Breakfast package", icon: Package },
+  { src: "/images/volunteers-packing.webp", alt: "Volunteers packing breakfast bags", label: "Volunteer packing", icon: Users },
+] as const;
+
+/** Photo collage for the pilot hero: the three pieces the pilot brings together. */
+function PilotHeroVisual() {
+  const done = timeline.filter((t) => t.state === "done").length;
+  const active = timeline.findIndex((t) => t.state === "active");
+  return (
+    <div className="relative">
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:grid-cols-2 lg:grid-rows-[11rem_11rem]">
+        {heroTiles.map((t, i) => (
+          <figure
+            key={t.src}
+            className={
+              "group relative overflow-hidden rounded-2xl ring-1 ring-white/15 shadow-2xl shadow-black/30 " +
+              (i === 0 ? "aspect-[4/5] lg:row-span-2 lg:aspect-auto" : "aspect-[4/5] lg:aspect-auto")
+            }
+          >
+            <Image src={t.src} alt={t.alt} fill priority sizes="(min-width:1024px) 22vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-teal-950/80 via-transparent to-teal-950/30" />
+            <figcaption className={(i === 0 ? "lg:bottom-auto lg:top-3 " : "") + "absolute inset-x-2 bottom-2 flex items-center gap-1.5 text-[0.7rem] font-semibold text-white sm:inset-x-3 sm:bottom-3 sm:text-xs"}>
+              <t.icon className="size-3.5 shrink-0 text-sun-300" /> {t.label}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div className="relative z-10 mt-3 w-full rounded-2xl bg-white p-4 shadow-xl shadow-black/25 sm:p-5 lg:absolute lg:-bottom-8 lg:-left-8 lg:mt-0 lg:w-72 lg:shadow-black/30">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Pilot progress</p>
+          <span className="rounded-full bg-sun-100 px-2 py-0.5 text-[0.7rem] font-bold text-sun-600">Step {active + 1} of {timeline.length}</span>
+        </div>
+        <p className="mt-2 font-display text-[0.95rem] font-bold leading-snug text-teal-950">{timeline[active].title}</p>
+        <div className="mt-3 flex gap-1.5" aria-hidden>
+          {timeline.map((t, i) => (
+            <span key={t.title} className={"h-1.5 flex-1 rounded-full " + (i < done ? "bg-teal-500" : i === active ? "bg-sun-400" : "bg-slate-200")} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function PilotPage() {
   return (
     <>
@@ -28,6 +75,7 @@ export default function PilotPage() {
         eyebrow="Our pilot"
         title="First Breakfast — Pilot Development"
         lead="We're starting deliberately small so we can get every detail right before growing."
+        aside={<PilotHeroVisual />}
       >
         <Badge tone="sun" className="px-3 py-1.5 text-sm">Pilot preparation underway</Badge>
       </PageHero>
