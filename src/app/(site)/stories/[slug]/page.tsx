@@ -40,7 +40,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
           <div className="grid gap-5 text-[1.0625rem] leading-[1.8] text-ink">
             {body.map((p, i) => <p key={i}>{p}</p>)}
           </div>
-          <Link href={`/stories/${next.slug}`} className="group mt-12 flex items-center justify-between gap-4 rounded-2xl bg-white p-5 ring-1 ring-line hover:shadow-soft">
+          <Link href={`/stories/${next.slug}`} className="group mt-8 flex items-center justify-between gap-4 rounded-2xl bg-white p-5 ring-1 ring-line hover:shadow-soft">
             <span>
               <span className="block text-xs font-semibold text-ink-soft">Next story</span>
               <span className="block font-bold text-teal-950 group-hover:text-teal-700">{next.title}</span>

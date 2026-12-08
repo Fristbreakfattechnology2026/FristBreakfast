@@ -94,7 +94,7 @@ export default function PilotPage() {
             ))}
           </ul>
 
-          <div className="mt-16 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
             <div>
               <h2 className="t-h2">Progress so far</h2>
               <ol className="relative mt-8 grid gap-8 border-l-2 border-teal-100 pl-8">

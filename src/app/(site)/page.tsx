@@ -35,7 +35,7 @@ export default function HomePage() {
         <Image src="/images/children-photo.webp" alt="Smiling school students in uniform" fill priority sizes="100vw" className="-z-10 object-cover object-[60%_30%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-teal-950 via-teal-950/80 to-teal-950/30 lg:bg-gradient-to-r lg:from-teal-950 lg:via-teal-950/85 lg:to-teal-950/10" />
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-teal-950/80 to-transparent" />
-        <div className="container-page grid min-h-[min(calc(100svh-4.25rem),46rem)] content-end gap-10 pt-32 pb-12 sm:pt-48 lg:min-h-[44rem] lg:grid-cols-[1.15fr_0.85fr] lg:content-center lg:items-end lg:py-24">
+        <div className="container-page grid min-h-[min(calc(100svh-4.25rem),46rem)] content-end gap-8 pt-32 pb-12 sm:pt-48 lg:min-h-[44rem] lg:grid-cols-[1.15fr_0.85fr] lg:content-center lg:items-end lg:py-24">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-3.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur">
               <span className="rounded-full bg-sun-400 px-2 py-0.5 text-[0.68rem] font-bold text-teal-950">PILOT</span>
@@ -97,9 +97,9 @@ export default function HomePage() {
       {/* ───────── PRINCIPLES MARQUEE ───────── */}
       <div className="border-b border-line bg-white py-4" aria-label="Our principles">
         <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-          <ul className="flex shrink-0 animate-marquee items-center gap-10 pr-10 motion-reduce:animate-none">
+          <ul className="flex shrink-0 animate-marquee items-center gap-8 pr-10 motion-reduce:animate-none">
             {[...principles, ...principles].map((p, i) => (
-              <li key={i} className="flex items-center gap-10 whitespace-nowrap text-base font-bold tracking-tight text-teal-900" aria-hidden={i >= principles.length}>
+              <li key={i} className="flex items-center gap-8 whitespace-nowrap text-base font-bold tracking-tight text-teal-900" aria-hidden={i >= principles.length}>
                 {p}
                 <span className="size-1.5 rounded-full bg-sun-400" />
               </li>
@@ -110,7 +110,7 @@ export default function HomePage() {
 
       {/* ───────── PROBLEM ───────── */}
       <section className="section">
-        <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div className="container-page grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
           <Reveal className="relative">
             <Photo src="/images/classroom-girls.webp" alt="Two students writing at a classroom desk" className="aspect-[4/3] lg:aspect-[5/4]" />
             <div className="absolute -bottom-6 right-4 max-w-[15rem] rounded-2xl bg-white p-4 shadow-lift ring-1 ring-line sm:right-6">
@@ -148,7 +148,7 @@ export default function HomePage() {
       <section className="section bg-white">
         <div className="container-page">
           <SectionIntro center eyebrow="What's in a breakfast" title="Simple food, chosen with schools" lead="Our first package is designed to be nutritious, easy to distribute and safe to store." />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-3 sm:gap-5">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-5">
             {breakfastItems.map((b, i) => (
               <Reveal as="li" key={b.name} delay={i * 0.07}>
                 <article className="group h-full overflow-hidden rounded-3xl bg-canvas ring-1 ring-line">
@@ -203,7 +203,7 @@ export default function HomePage() {
             <SectionIntro eyebrow="How First Breakfast works" title="From a school's need to a student's breakfast" />
             <ButtonLink href="/our-model" variant="secondary" className="self-start sm:self-auto">See all 8 steps <ArrowRight /></ButtonLink>
           </div>
-          <div className="mt-10 sm:mt-12"><ModelSteps limit={4} /></div>
+          <div className="mt-8 sm:mt-8"><ModelSteps limit={4} /></div>
         </div>
       </section>
 
@@ -245,7 +245,7 @@ export default function HomePage() {
       <section className="section bg-white">
         <div className="container-page">
           <SectionIntro eyebrow="Get involved" title="Many hands make a breakfast" lead="First Breakfast works because different people bring different strengths. Find the role that fits you." />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5">
             {audiences.map((a, i) => (
               <Reveal key={a.id} delay={i * 0.05} className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
                 <Link href={`/get-involved#${a.id}`} className="group relative isolate flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl bg-teal-900 p-6 text-white sm:min-h-80">
@@ -265,7 +265,7 @@ export default function HomePage() {
 
       {/* ───────── IMPACT ───────── */}
       <section className="section">
-        <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+        <div className="container-page grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
           <div>
             <SectionIntro eyebrow="Our impact" title="We only publish what we can verify" />
             <div className="mt-8 flex gap-4 rounded-2xl bg-sun-50 p-5 ring-1 ring-sun-200">
@@ -293,7 +293,7 @@ export default function HomePage() {
             <SectionIntro eyebrow="From the field" title="Stories from the pilot" />
             <ButtonLink href="/stories" variant="secondary" className="self-start sm:self-auto">All stories <ArrowRight /></ButtonLink>
           </div>
-          <ul className="mt-10 grid gap-5 md:grid-cols-3">
+          <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {stories.map((s, i) => (
               <Reveal as="li" key={s.slug} delay={i * 0.06}>
                 <Link href={`/stories/${s.slug}`} className="group block h-full">
@@ -313,7 +313,7 @@ export default function HomePage() {
 
       {/* ───────── FAQ ───────── */}
       <section className="section">
-        <div className="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="container-page grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <div>
             <SectionIntro eyebrow="Questions" title="Frequently asked" lead="Can't find what you're looking for? We're happy to talk." />
             <ButtonLink href="/contact" variant="secondary" className="mt-8">Contact us <ArrowRight /></ButtonLink>

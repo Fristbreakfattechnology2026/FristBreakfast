@@ -39,7 +39,7 @@ export default function WhyBreakfastPage() {
       />
 
       <section className="section">
-        <div className="container-page grid gap-12 lg:grid-cols-[280px_1fr] lg:gap-20">
+        <div className="container-page grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-14">
           <aside className="hidden lg:block">
             <nav aria-label="On this page" className="sticky top-28 grid gap-1 border-l border-line">
               {sections.map((s, i) => (

@@ -23,7 +23,7 @@ export default function OurModelPage() {
       </section>
 
       <section className="section bg-white">
-        <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+        <div className="container-page grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
           <Reveal className="order-2 lg:order-1">
             <div className="rounded-[2rem] bg-canvas p-8 ring-1 ring-line">
               <BreakfastIllustration />

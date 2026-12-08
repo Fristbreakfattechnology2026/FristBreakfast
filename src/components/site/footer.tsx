@@ -33,7 +33,7 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-teal-950 text-teal-100">
       <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-96 rounded-full bg-teal-400/10 blur-3xl" />
       <div className="container-page relative pt-16 pb-28 sm:pb-12">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
+        <div className="grid gap-8 lg:grid-cols-[1.3fr_2fr]">
           <div className="max-w-sm">
             <Logo inverted />
             <p className="mt-6 font-display text-2xl leading-snug text-white">
@@ -68,7 +68,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-teal-100/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-teal-100/70 sm:flex-row sm:items-center sm:justify-between">
           <div><p>© 2026 First Breakfast. Start Small. Prove It. Scale It.</p><p className="mt-1 text-xs text-teal-100/50">Placeholder photography via Unsplash — to be replaced with consented First Breakfast photos before launch.</p></div>
           <ul className="flex gap-5">
             {socials.map((s) => (

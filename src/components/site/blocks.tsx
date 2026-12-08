@@ -56,7 +56,7 @@ export function PageHero({
       {image && <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-55" />}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-teal-950 via-teal-950/85 to-teal-900/40" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-teal-950/60 to-transparent" />
-      <div className={cn("container-page pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28", aside && "grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-16 lg:pb-20")}>
+      <div className={cn("container-page pt-12 pb-14 sm:pt-16 sm:pb-18 lg:pt-20 lg:pb-22", aside && "grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-16 lg:pb-20")}>
         <div>
         <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal-200 ring-1 ring-white/15 backdrop-blur">
           <span className="size-1.5 rounded-full bg-sun-400" /> {eyebrow}

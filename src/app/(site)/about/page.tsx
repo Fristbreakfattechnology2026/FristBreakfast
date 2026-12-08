@@ -25,7 +25,7 @@ export default function AboutPage() {
       />
 
       <section className="section">
-        <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div className="container-page grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
           <Reveal className="grid grid-cols-5 gap-3 sm:gap-4">
             <Photo src="/images/children-ground.webp" alt="Students sitting together in a school courtyard" className="col-span-3 aspect-[3/4]" sizes="30vw" />
             <div className="col-span-2 grid gap-3 sm:gap-4">
@@ -71,8 +71,8 @@ export default function AboutPage() {
             </Reveal>
           </div>
 
-          <SectionHeading className="mt-20" eyebrow="Our values" title="What guides every decision" />
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <SectionHeading className="mt-8" eyebrow="Our values" title="What guides every decision" />
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {values.map((v, i) => (
               <Reveal as="li" key={v.title} delay={(i % 3) * 0.06}>
                 <div className="flex h-full gap-4 rounded-2xl bg-canvas p-6 ring-1 ring-line">
@@ -93,7 +93,7 @@ export default function AboutPage() {
       <section className="section">
         <div className="container-page max-w-4xl">
           <SectionHeading eyebrow="Our commitment" title="Responsible and transparent operations" align="center" />
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {[
               "We collect school-level figures only — never individual student profiles.",
               "We count a breakfast only after the school confirms delivery.",

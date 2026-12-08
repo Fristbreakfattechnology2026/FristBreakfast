@@ -30,8 +30,8 @@ export default function ImpactPage() {
             </div>
           </Reveal>
 
-          <SectionHeading className="mt-16" eyebrow="What we will report" title="Nine metrics, each with a clear definition" />
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          <SectionHeading className="mt-8" eyebrow="What we will report" title="Nine metrics, each with a clear definition" />
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
             {impactMetrics.map((m, i) => (
               <Reveal as="li" key={m.label} delay={(i % 3) * 0.05}>
                 <div className="h-full rounded-2xl bg-white p-6 ring-1 ring-line">
@@ -54,7 +54,7 @@ export default function ImpactPage() {
             title="A planned breakfast is never a delivered breakfast"
             lead="Every package moves through four stages. Only the last one counts towards our public figures."
           />
-          <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+          <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
             {[
               { icon: PackageCheck, t: "Prepared", d: "Packed and quality-checked by volunteers." },
               { icon: Send, t: "Dispatched", d: "Left our packing point for the school." },
