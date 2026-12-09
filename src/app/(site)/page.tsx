@@ -9,9 +9,12 @@ import {
   ChevronDown,
   GraduationCap,
   HandHeart,
+  Leaf,
   MapPin,
+  Package,
   ShieldCheck,
   Sprout,
+  Truck,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/primitives";
@@ -20,6 +23,12 @@ import { Reveal } from "@/components/site/motion";
 import { audiences, breakfastItems, faqs, impactMetrics, stories } from "@/lib/site";
 
 const principles = ["Start Small", "Prove It", "Scale It", "Verified impact only", "School-level data, never child profiles", "Community-powered", "Transparent costs"];
+
+const packageRules = [
+  { icon: Leaf, title: "Nutritious", body: "Fruit, slow energy and hydration in every bag." },
+  { icon: Truck, title: "Easy to distribute", body: "Ready to hand out at the gate — no cooking, no plates." },
+  { icon: Package, title: "Safe to store", body: "Sealed items with expiry dates checked at packing." },
+];
 
 const whyCards = [
   { icon: Brain, title: "Ready to focus", body: "A first meal helps students settle in and pay attention from the very first lesson." },
@@ -146,24 +155,80 @@ export default function HomePage() {
 
       {/* ───────── WHAT'S IN A BREAKFAST ───────── */}
       <section className="section bg-white">
-        <div className="container-page">
-          <SectionIntro center eyebrow="What's in a breakfast" title="Simple food, chosen with schools" lead="Our first package is designed to be nutritious, easy to distribute and safe to store." />
-          <ul className="mt-8 grid gap-4 sm:grid-cols-3 sm:gap-5">
-            {breakfastItems.map((b, i) => (
-              <Reveal as="li" key={b.name} delay={i * 0.07}>
-                <article className="group h-full overflow-hidden rounded-3xl bg-canvas ring-1 ring-line">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <Image src={b.image} alt={b.name} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <span className="absolute left-4 top-4 grid size-9 place-items-center rounded-full bg-white text-sm font-extrabold text-teal-900 shadow-soft">{i + 1}</span>
+        <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+          {/* Story + design rules */}
+          <div className="lg:col-span-5">
+            <SectionIntro eyebrow="What's in a breakfast" title="Simple food, chosen with schools" lead="Our first package is deliberately simple: three items a student can eat on the way into class." />
+            <ul className="mt-7 grid gap-3">
+              {packageRules.map((r) => (
+                <li key={r.title} className="flex items-start gap-3.5">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+                    <r.icon className="size-5" />
+                  </span>
+                  <span>
+                    <span className="block font-semibold text-teal-950">{r.title}</span>
+                    <span className="block text-sm text-ink-soft">{r.body}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <Reveal className="relative mt-8 hidden overflow-hidden rounded-3xl sm:block">
+              <div className="relative aspect-[16/9]">
+                <Image src="/images/volunteers-bags.webp" alt="Volunteers packing breakfast bags" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+              </div>
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-teal-950/70 via-transparent to-transparent" />
+              <p className="absolute bottom-4 left-4 right-4 text-sm font-semibold text-white">Every bag is packed and quality-checked by volunteers before it leaves.</p>
+            </Reveal>
+          </div>
+
+          {/* The package, itemised */}
+          <Reveal delay={0.08} className="lg:col-span-7">
+            <div className="relative isolate">
+              <div aria-hidden className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-sun-100 via-teal-50 to-teal-100 sm:-inset-5" />
+              <div className="overflow-hidden rounded-3xl bg-white shadow-xl shadow-teal-900/10 ring-1 ring-line">
+                <div className="flex items-center justify-between gap-4 border-b border-line bg-teal-950 px-5 py-4 text-white sm:px-7">
+                  <div>
+                    <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-teal-300">The First Breakfast package</p>
+                    <p className="mt-0.5 font-bold">1 bag · 1 student · every school morning</p>
                   </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold">{b.name}</h3>
-                    <p className="mt-2 text-ink-soft">{b.body}</p>
+                  <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-sun-400 px-3 py-1 text-xs font-bold text-teal-950 sm:inline-flex">
+                    <ShieldCheck className="size-3.5" /> Quality-checked
+                  </span>
+                </div>
+
+                <ol className="divide-y divide-line">
+                  {breakfastItems.map((b, i) => (
+                    <li key={b.name} className="group flex items-center gap-4 px-5 py-4 sm:gap-5 sm:px-7 sm:py-5">
+                      <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl ring-1 ring-line sm:size-24">
+                        <Image src={b.image} alt={b.name} fill sizes="96px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <span className="text-xs font-bold tabular-nums text-teal-500">0{i + 1}</span>
+                          <h3 className="text-lg font-bold text-teal-950 sm:text-xl">{b.name}</h3>
+                        </div>
+                        <p className="mt-1 text-sm leading-relaxed text-ink-soft sm:text-[0.95rem]">{b.body}</p>
+                        <span className="mt-2 inline-flex rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-700 ring-1 ring-teal-100">{b.tag}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+
+                <div className="flex items-center gap-4 bg-canvas px-5 py-4 sm:px-7">
+                  <div className="flex -space-x-3">
+                    {breakfastItems.map((b) => (
+                      <span key={b.name} className="relative size-9 overflow-hidden rounded-full ring-2 ring-white">
+                        <Image src={b.image} alt="" fill sizes="36px" className="object-cover" />
+                      </span>
+                    ))}
                   </div>
-                </article>
-              </Reveal>
-            ))}
-          </ul>
+                  <p className="text-sm text-ink-soft">
+                    <strong className="text-teal-950">= One breakfast.</strong> Menus are agreed with each school and can vary by region.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

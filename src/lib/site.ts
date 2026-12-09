@@ -46,9 +46,9 @@ export const audiences = [
 ] as const;
 
 export const breakfastItems = [
-  { name: "One fruit", body: "Seasonal and fresh — bananas to start, sourced from local markets.", image: "/images/fruit-cut.webp" },
-  { name: "One nutty bar", body: "Individually wrapped for energy that lasts until lunch.", image: "/images/granola-bar.webp" },
-  { name: "One juice", body: "A 200 ml fruit juice pack with no added sugar.", image: "/images/juice-bottle.webp" },
+  { name: "One fruit", body: "Seasonal and fresh — bananas to start, sourced from local markets.", image: "/images/fruit-cut.webp", tag: "Vitamins & fibre" },
+  { name: "One nutty bar", body: "Individually wrapped for energy that lasts until lunch.", image: "/images/granola-bar.webp", tag: "Energy till lunch" },
+  { name: "One juice", body: "A 200 ml fruit juice pack with no added sugar.", image: "/images/oranges.webp", tag: "No added sugar" },
 ] as const;
 
 export const stories = [
