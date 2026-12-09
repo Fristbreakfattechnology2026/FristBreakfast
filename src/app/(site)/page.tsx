@@ -264,22 +264,22 @@ export default function HomePage() {
       </section>
 
       {/* ───────── IMPACT ───────── */}
-      <section className="section">
+      <section className="section bg-teal-950 bg-gradient-to-r from-teal-950 via-teal-900/90 to-teal-900/50">
         <div className="container-page grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
           <div>
-            <SectionIntro eyebrow="Our impact" title="We only publish what we can verify" />
-            <div className="mt-8 flex gap-4 rounded-2xl bg-sun-50 p-5 ring-1 ring-sun-200">
-              <HandHeart className="mt-0.5 size-6 shrink-0 text-sun-600" />
-              <p className="text-teal-950"><strong>Pilot preparation underway.</strong> Impact reporting will begin once delivery operations commence.</p>
+            <SectionIntro inverted eyebrow="Our impact" title="We only publish what we can verify" />
+            <div className="mt-8 flex gap-4 rounded-2xl bg-sun-400/10 p-5 ring-1 ring-sun-400/30">
+              <HandHeart className="mt-0.5 size-6 shrink-0 text-sun-300" />
+              <p className="text-teal-50"><strong className="text-white">Pilot preparation underway.</strong> Impact reporting will begin once delivery operations commence.</p>
             </div>
-            <Link href="/impact" className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-700 hover:text-teal-900">How we measure impact <ArrowRight className="size-4" /></Link>
+            <Link href="/impact" className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-300 hover:text-white">How we measure impact <ArrowRight className="size-4" /></Link>
           </div>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {impactMetrics.slice(0, 6).map((m) => (
-              <li key={m.label} className="rounded-2xl border border-dashed border-teal-200 bg-white/70 p-4 sm:p-5">
-                <p className="text-3xl font-extrabold text-teal-200">—</p>
-                <p className="mt-2 text-sm font-semibold text-teal-950">{m.label}</p>
-                <p className="mt-1 hidden text-xs text-ink-soft sm:block">{m.note}</p>
+              <li key={m.label} className="rounded-2xl border border-dashed border-white/20 bg-white/5 p-4 backdrop-blur-sm sm:p-5">
+                <p className="text-3xl font-extrabold text-teal-400">—</p>
+                <p className="mt-2 text-sm font-semibold text-white">{m.label}</p>
+                <p className="mt-1 hidden text-xs text-teal-200 sm:block">{m.note}</p>
               </li>
             ))}
           </ul>

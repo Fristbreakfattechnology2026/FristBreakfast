@@ -129,12 +129,12 @@ export function ModelSteps({ limit }: { limit?: number }) {
   );
 }
 
-export function SectionIntro({ eyebrow, title, lead, center }: { eyebrow: string; title: React.ReactNode; lead?: React.ReactNode; center?: boolean }) {
+export function SectionIntro({ eyebrow, title, lead, center, inverted }: { eyebrow: string; title: React.ReactNode; lead?: React.ReactNode; center?: boolean; inverted?: boolean }) {
   return (
     <div className={cn("max-w-2xl", center && "mx-auto text-center")}>
-      <Eyebrow className={cn(center && "justify-center")}>{eyebrow}</Eyebrow>
-      <h2 className="t-h2 mt-4">{title}</h2>
-      {lead && <p className="t-lead mt-4">{lead}</p>}
+      <Eyebrow className={cn(center && "justify-center", inverted && "!text-teal-300")}>{eyebrow}</Eyebrow>
+      <h2 className={cn("t-h2 mt-4", inverted && "!text-white")}>{title}</h2>
+      {lead && <p className={cn("t-lead mt-4", inverted && "!text-teal-100")}>{lead}</p>}
     </div>
   );
 }
