@@ -23,7 +23,7 @@ export default function LiveLayout({ children }: { children: React.ReactNode }) 
 async function Gate({ children }: { children: React.ReactNode }) {
   const viewer = await getViewer();
   if (!viewer) redirect("/platform/login");
-  if (viewer.needsMfa && viewer.aal !== "aal2") redirect("/platform/mfa");
+  if (!viewer.emailVerified) redirect("/platform/login");
   if (viewer.roles.length === 0)
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-8 bg-[#F3F8F7] px-6 py-10">
@@ -37,7 +37,7 @@ async function Gate({ children }: { children: React.ReactNode }) {
       </div>
     );
   return (
-    <LiveShell name={viewer.name} email={viewer.email} roles={viewer.roles} mfa={viewer.aal === "aal2"}>
+    <LiveShell name={viewer.name} email={viewer.email} roles={viewer.roles}>
       {children}
     </LiveShell>
   );

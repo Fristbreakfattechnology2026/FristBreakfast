@@ -31,7 +31,7 @@ export const LIVE_NAV: Item[] = [
 const allowed = (roles: Role[], m: Module | "team") => (m === "team" ? roles.includes("super_admin") : roles.some((r) => can(r, m)));
 const isActive = (path: string, href: string) => (href === "/platform" ? path === href : path.startsWith(href));
 
-function Account({ compact, name, email, roles, mfa, initials }: { compact?: boolean; name: string; email: string; roles: Role[]; mfa: boolean; initials: string }) {
+function Account({ compact, name, email, roles, initials }: { compact?: boolean; name: string; email: string; roles: Role[]; initials: string }) {
   const [menu, setMenu] = useState(false);
   return (
     <div className="relative">
@@ -52,7 +52,7 @@ function Account({ compact, name, email, roles, mfa, initials }: { compact?: boo
               <p className="truncate text-sm font-semibold text-teal-950">{name}</p>
               <p className="truncate text-xs text-ink-soft">{email}</p>
               <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-teal-700">
-                <ShieldCheck className="size-3.5" /> {mfa ? "Two step verification on" : "Password sign in"}
+                <ShieldCheck className="size-3.5" /> Signed in with an email code
               </p>
             </div>
             <div className="my-1 h-px bg-line" />
@@ -67,7 +67,7 @@ function Account({ compact, name, email, roles, mfa, initials }: { compact?: boo
   );
 }
 
-export function LiveShell({ name, email, roles, mfa, children }: { name: string; email: string; roles: Role[]; mfa: boolean; children: React.ReactNode }) {
+export function LiveShell({ name, email, roles, children }: { name: string; email: string; roles: Role[]; children: React.ReactNode }) {
   const pathname = usePathname();
   const items = LIVE_NAV.filter((n) => allowed(roles, n.module));
   const liveItems = items.filter((n) => n.live);
@@ -109,14 +109,14 @@ export function LiveShell({ name, email, roles, mfa, children }: { name: string;
             </>
           )}
         </nav>
-        <div className="mt-auto pt-4"><Account name={name} email={email} roles={roles} mfa={mfa} initials={initials} /></div>
+        <div className="mt-auto pt-4"><Account name={name} email={email} roles={roles} initials={initials} /></div>
       </aside>
 
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-white/90 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
           <Link href="/platform" className="lg:hidden" aria-label="Dashboard"><LogoMark className="size-8" /></Link>
           <h1 className="truncate text-[1.05rem] font-bold text-teal-950">{current?.label ?? "Platform"}</h1>
-          <div className="ml-auto lg:hidden"><Account compact name={name} email={email} roles={roles} mfa={mfa} initials={initials} /></div>
+          <div className="ml-auto lg:hidden"><Account compact name={name} email={email} roles={roles} initials={initials} /></div>
         </header>
         <main className="flex-1 px-4 pt-5 pb-28 sm:px-6 lg:px-8 lg:pt-8 lg:pb-12">{children}</main>
       </div>

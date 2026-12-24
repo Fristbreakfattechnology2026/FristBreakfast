@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import { MfaForm } from "@/components/platform/live/auth-forms";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Two step verification" };
-
+/** Authenticator-app verification was replaced by an emailed sign-in code. Old links land on the platform. */
 export default function Page() {
-  return <MfaForm />;
+  redirect("/platform");
 }

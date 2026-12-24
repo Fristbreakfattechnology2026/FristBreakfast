@@ -6,7 +6,7 @@ const LOGO_URL = "https://www.firstbreakfast.in/images/logo-mark.png";
 const esc =(s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** Branded, minimal HTML email body. All values are escaped. */
-export function emailLayout(title: string, rows: [string, string][], intro?: string, cta?: { label: string; url: string }) {
+export function emailLayout(title: string, rows: [string, string][], intro?: string, cta?: { label: string; url: string }, code?: string) {
   const body = rows
     .filter(([, v]) => v)
     .map(([k, v]) => `<tr><td style="padding:8px 0;color:#5b6b6e;font-size:13px;width:160px;vertical-align:top">${esc(k)}</td><td style="padding:8px 0;color:#0b2a30;font-size:14px;white-space:pre-wrap">${esc(v)}</td></tr>`)
@@ -20,6 +20,7 @@ export function emailLayout(title: string, rows: [string, string][], intro?: str
 </tr></table></td></tr>
 <tr><td style="padding:24px"><h1 style="margin:0 0 8px;font-size:20px;color:#0b2a30">${esc(title)}</h1>
 ${intro ? `<p style="margin:0 0 16px;color:#5b6b6e;font-size:14px">${esc(intro)}</p>` : ""}
+${code ? `<p style="margin:8px 0 20px;padding:18px 0;background:#f4fdfb;border:1px solid #d9ecea;border-radius:12px;text-align:center;font-family:Consolas,Menlo,monospace;font-size:32px;font-weight:bold;letter-spacing:8px;color:#0b2a30">${esc(code)}</p>` : ""}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${body}</table>
 ${cta ? `<p style="margin:24px 0 8px"><a href="${esc(cta.url)}" style="display:inline-block;background:#0a4d5c;color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px">${esc(cta.label)}</a></p><p style="margin:0;color:#8a9a9c;font-size:12px">If the button doesn't work, copy this link into your browser:<br><a href="${esc(cta.url)}" style="color:#0a4d5c;word-break:break-all">${esc(cta.url)}</a></p>` : ""}</td></tr>
 </table></td></tr></table></body></html>`;

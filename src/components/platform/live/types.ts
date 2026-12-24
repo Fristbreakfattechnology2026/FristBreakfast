@@ -18,5 +18,5 @@ export type EnquiryRow = {
 };
 export type MemberRow = {
   id: string; email: string; name: string; role: Role | null; invited_at: string | null; confirmed: boolean;
-  last_sign_in_at: string | null; mfa: boolean;
+  last_sign_in_at: string | null;
 };

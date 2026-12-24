@@ -6,7 +6,7 @@ import { contact } from "@/lib/site";
 import photo from "../../../public/images/children-photo.webp";
 
 const points = [
-  { icon: ShieldCheck, text: "Two step verification for every admin" },
+  { icon: ShieldCheck, text: "Password plus an emailed code at every sign in" },
   { icon: UsersRound, text: "Each role sees only what it needs" },
   { icon: Truck, text: "Only confirmed deliveries are counted" },
 ];

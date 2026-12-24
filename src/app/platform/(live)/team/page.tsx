@@ -38,7 +38,6 @@ async function Data() {
       invited_at: u.invited_at ?? null,
       confirmed: Boolean(u.email_confirmed_at),
       last_sign_in_at: u.last_sign_in_at ?? null,
-      mfa: (u.factors ?? []).some((f) => f.status === "verified"),
     }))
     .sort((a, b) => a.name.localeCompare(b.name) || a.email.localeCompare(b.email));
   return <TeamLive members={members} me={viewer.id} />;

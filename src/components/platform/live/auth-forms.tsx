@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, Eye, EyeOff, KeyRound, Loader2, Lock, Mail, ShieldCheck, Smartphone } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, KeyRound, Loader2, Lock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabaseBrowser } from "@/lib/supabase/browser";
 import { requestPasswordReset } from "@/app/actions/password";
+import { sendLoginCode } from "@/app/actions/login";
 
 const inputCls =
   "h-12 w-full rounded-xl bg-slate-50/70 px-4 text-base text-teal-950 ring-1 ring-line transition-[box-shadow,background-color] placeholder:text-slate-400 hover:ring-slate-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500";
@@ -61,34 +62,113 @@ function friendly(message: string) {
   return message;
 }
 
-/* ───────────── Sign in ───────────── */
+/* ───────────── Sign in: password, then a code sent by email ───────────── */
 export function LoginForm() {
   const next = safeNext(useSearchParams().get("next"));
+  const [step, setStep] = useState<"password" | "code">("password");
+  const [creds, setCreds] = useState({ email: "", password: "" });
+  const [sentTo, setSentTo] = useState("");
+  const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [cooldown, setCooldown] = useState(0);
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const t = setTimeout(() => setCooldown((c) => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [cooldown]);
+
+  /** Checks the password, then asks the server to email a sign-in code. */
+  async function requestCode(email: string, password: string) {
+    setBusy(true);
+    setError("");
+    const supabase = supabaseBrowser();
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      setBusy(false);
+      return setError(friendly(error.message));
+    }
+    const res = await sendLoginCode().catch(() => ({ ok: false as const, error: "Something went wrong. Please try again." }));
+    await supabase.auth.signOut({ scope: "local" }).catch(() => null); // the password alone never stays signed in
+    setBusy(false);
+    if (!res.ok) return setError(res.error);
+    setSentTo(res.email);
+    setCode("");
+    setStep("code");
+    setCooldown(60);
+  }
+
+  if (step === "code")
+    return (
+      <>
+        <Heading icon={Mail} title="Check your email" body={<>We sent a sign-in code to <strong className="text-teal-950">{sentTo}</strong>. Enter it below to finish signing in.</>} />
+        <form
+          className="mt-8 grid gap-5"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setBusy(true);
+            setError("");
+            const { error } = await supabaseBrowser().auth.verifyOtp({ email: sentTo, token: code, type: "email" });
+            if (error) {
+              setBusy(false);
+              setCode("");
+              return setError("That code didn't work. Check it, or send a new code.");
+            }
+            hardNavigate(next);
+          }}
+        >
+          {error && <ErrorNote>{error}</ErrorNote>}
+          <label className="grid gap-1.5">
+            <span className="text-sm font-semibold text-teal-950">Sign-in code</span>
+            <input
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 8))}
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              autoFocus
+              placeholder="Enter code"
+              className="h-14 w-full rounded-xl bg-slate-50/70 text-center text-2xl font-bold tracking-[0.4em] text-teal-950 ring-1 ring-line placeholder:text-base placeholder:font-medium placeholder:tracking-normal placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </label>
+          <Button type="submit" size="lg" disabled={busy || code.length < 6} className="w-full">
+            {busy ? <Loader2 className="animate-spin" /> : null} {busy ? "Checking…" : "Verify and sign in"} {!busy && <ArrowRight />}
+          </Button>
+          <div className="flex items-center justify-between text-sm">
+            <button type="button" onClick={() => { setStep("password"); setError(""); }} className="cursor-pointer font-semibold text-ink-soft hover:text-teal-900">
+              Use a different account
+            </button>
+            <button
+              type="button"
+              disabled={busy || cooldown > 0}
+              onClick={() => requestCode(creds.email, creds.password)}
+              className="cursor-pointer font-semibold text-teal-700 hover:text-teal-900 disabled:cursor-default disabled:text-slate-400"
+            >
+              {cooldown > 0 ? `Send a new code in ${cooldown}s` : "Send a new code"}
+            </button>
+          </div>
+          <p className="rounded-xl bg-[#F3F8F7] px-4 py-3 text-xs text-ink-soft">Can&apos;t find it? Check your spam folder. The code expires in 1 hour and works once.</p>
+        </form>
+      </>
+    );
+
   return (
     <>
       <Heading icon={Lock} title="Team login" body="For authorised First Breakfast team members only." />
       <form
         className="mt-8 grid gap-5"
-        onSubmit={async (e) => {
+        onSubmit={(e) => {
           e.preventDefault();
           const f = new FormData(e.currentTarget);
-          setBusy(true);
-          setError("");
-          const { error } = await supabaseBrowser().auth.signInWithPassword({ email: String(f.get("email")).trim(), password: String(f.get("password")) });
-          if (error) {
-            setError(friendly(error.message));
-            setBusy(false);
-            return;
-          }
-          hardNavigate(next);
+          const c = { email: String(f.get("email")).trim(), password: String(f.get("password")) };
+          setCreds(c);
+          requestCode(c.email, c.password);
         }}
       >
         {error && <ErrorNote>{error}</ErrorNote>}
         <label className="grid gap-1.5">
           <span className="text-sm font-semibold text-teal-950">Email</span>
-          <input name="email" type="email" required autoComplete="email" placeholder="you@firstbreakfast.in" className={inputCls} />
+          <input name="email" type="email" required autoComplete="email" placeholder="you@firstbreakfast.in" defaultValue={creds.email} className={inputCls} />
         </label>
         <div className="grid gap-1.5">
           <div className="flex items-center justify-between">
@@ -98,8 +178,9 @@ export function LoginForm() {
           <PasswordInput id="login-password" name="password" required autoComplete="current-password" />
         </div>
         <Button type="submit" size="lg" disabled={busy} className="mt-1 w-full">
-          {busy ? <Loader2 className="animate-spin" /> : null} {busy ? "Signing in…" : "Sign in"} {!busy && <ArrowRight />}
+          {busy ? <Loader2 className="animate-spin" /> : null} {busy ? "Checking…" : "Continue"} {!busy && <ArrowRight />}
         </Button>
+        <p className="-mt-1 text-center text-xs text-ink-soft">We&apos;ll email you a sign-in code to finish signing in.</p>
         <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
           <span className="h-px flex-1 bg-line" /> No account? <span className="h-px flex-1 bg-line" />
         </div>
@@ -259,83 +340,6 @@ export function SetPasswordForm() {
           <PasswordInput name="confirm" required autoComplete="new-password" />
         </label>
         <Button type="submit" size="lg" disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : null} Save and continue <ArrowRight /></Button>
-      </form>
-    </>
-  );
-}
-
-/* ───────────── Two step verification (set up or verify) ───────────── */
-export function MfaForm() {
-  const router = useRouter();
-  const [state, setState] = useState<{ mode: "loading" } | { mode: "verify"; factorId: string } | { mode: "enroll"; factorId: string; qr: string; secret: string } | { mode: "error"; message: string }>({ mode: "loading" });
-  const [code, setCode] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    const supabase = supabaseBrowser();
-    (async () => {
-      const { data: u } = await supabase.auth.getUser();
-      if (!u.user) return router.replace("/platform/login");
-      const { data, error } = await supabase.auth.mfa.listFactors();
-      if (error) return setState({ mode: "error", message: error.message });
-      const verified = data.totp.find((f) => f.status === "verified");
-      if (verified) return setState({ mode: "verify", factorId: verified.id });
-      // Clear half-finished set-ups, then start a fresh one.
-      for (const f of data.all.filter((f) => f.factor_type === "totp" && f.status !== "verified")) await supabase.auth.mfa.unenroll({ factorId: f.id });
-      const en = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: `Authenticator ${new Date().toISOString().slice(0, 10)}` });
-      if (en.error) return setState({ mode: "error", message: en.error.message });
-      setState({ mode: "enroll", factorId: en.data.id, qr: en.data.totp.qr_code, secret: en.data.totp.secret });
-    })();
-  }, [router]);
-
-  if (state.mode === "loading") return <div className="flex items-center gap-3 text-ink-soft"><Loader2 className="size-5 animate-spin text-teal-600" /> Loading…</div>;
-  if (state.mode === "error") return <ErrorNote>{state.message}</ErrorNote>;
-
-  return (
-    <>
-      <Heading
-        icon={state.mode === "enroll" ? Smartphone : ShieldCheck}
-        title={state.mode === "enroll" ? "Set up two step verification" : "Two step verification"}
-        body={state.mode === "enroll" ? "Your role requires a code from an authenticator app (Google Authenticator, Microsoft Authenticator or similar) at every sign in." : "Enter the 6 digit code from your authenticator app."}
-      />
-      {state.mode === "enroll" && (
-        <div className="mt-6 grid gap-3 rounded-2xl bg-white p-5 ring-1 ring-line">
-          <p className="text-sm font-semibold text-teal-950">1. Scan this QR code with your authenticator app</p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={state.qr} alt="QR code for your authenticator app" className="mx-auto size-44" />
-          <p className="text-xs text-ink-soft">Can&apos;t scan? Enter this key manually:</p>
-          <code className="break-all rounded-lg bg-teal-50 px-3 py-2 text-sm font-semibold tracking-wider text-teal-900">{state.secret}</code>
-          <p className="text-sm font-semibold text-teal-950">2. Enter the 6 digit code it shows</p>
-        </div>
-      )}
-      <form
-        className="mt-6 grid gap-5"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          setBusy(true);
-          setError("");
-          const { error } = await supabaseBrowser().auth.mfa.challengeAndVerify({ factorId: state.factorId, code });
-          if (error) {
-            setBusy(false);
-            setCode("");
-            return setError(friendly(error.message));
-          }
-          hardNavigate("/platform");
-        }}
-      >
-        {error && <ErrorNote>{error}</ErrorNote>}
-        <input
-          value={code}
-          onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          aria-label="6 digit code"
-          placeholder="••••••"
-          className="h-14 rounded-xl bg-white text-center text-2xl font-bold tracking-[0.5em] ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-teal-400"
-        />
-        <Button type="submit" size="lg" disabled={busy || code.length !== 6}>{busy ? <Loader2 className="animate-spin" /> : null} Verify <ArrowRight /></Button>
-        <SignOutLink />
       </form>
     </>
   );
