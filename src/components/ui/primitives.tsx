@@ -39,10 +39,7 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 
 export function Eyebrow({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <p className={cn("t-eyebrow inline-flex items-center gap-2", className)}>
-      <span aria-hidden className="h-px w-6 bg-teal-400" />
-      {children}
-    </p>
+    <p className={cn("t-eyebrow", className)}>{children}</p>
   );
 }
 

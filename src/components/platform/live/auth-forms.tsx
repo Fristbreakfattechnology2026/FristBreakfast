@@ -181,11 +181,8 @@ export function LoginForm() {
           {busy ? <Loader2 className="animate-spin" /> : null} {busy ? "Checking…" : "Continue"} {!busy && <ArrowRight />}
         </Button>
         <p className="-mt-1 text-center text-xs text-ink-soft">We&apos;ll email you a sign-in code to finish signing in.</p>
-        <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          <span className="h-px flex-1 bg-line" /> No account? <span className="h-px flex-1 bg-line" />
-        </div>
-        <p className="-mt-2 text-center text-sm text-ink-soft">
-          Accounts are created by invitation only. Want to look around first? <Link href="/platform/demo" className="font-semibold text-teal-700 hover:underline">Try the demo</Link>
+        <p className="mt-2 text-center text-sm text-ink-soft">
+          <strong className="font-semibold text-teal-950">No account?</strong> Accounts are created by invitation only. Want to look around first? <Link href="/platform/demo" className="font-semibold text-teal-700 hover:underline">Try the demo</Link>
         </p>
       </form>
     </>
