@@ -17,7 +17,7 @@ const before = metrics().delivered;
 const stock0 = stockLevels(S().txs);
 
 // 1. Admin creates School A
-const sch = S().saveSchool({ name: "Acceptance School", address: "Test Rd", area: "Test", contactName: "C", principal: "P", phone: "", email: "", studentsNeedingSupport: 120, preferredQty: 100, deliveryDays: ["Mon"], instructions: "", status: "Active", firstEngaged: day(0), region: "Bengaluru" });
+const sch = S().saveSchool({ name: "Acceptance School", address: "Test Rd", area: "Test", contactName: "C", principal: "P", phone: "", email: "", studentsNeedingSupport: 120, preferredQty: 100, deliveryDays: ["Mon"], instructions: "", status: "Active", firstEngaged: day(0), region: "Tiptur" });
 ok(sch.ok, "1. Admin creates school");
 const schoolId = sch.ok ? sch.id! : "";
 

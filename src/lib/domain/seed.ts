@@ -38,7 +38,7 @@ export function buildSeed() {
     {
       id: "pkg-standard",
       name: "Standard breakfast",
-      region: "Bengaluru",
+      region: "Tiptur",
       active: true,
       items: [
         { productId: "prd-banana", qty: 1 },
@@ -50,8 +50,8 @@ export function buildSeed() {
   ];
 
   const suppliers: Supplier[] = [
-    { id: "sup-fruit", name: "Fresh Fruit Supplier", contact: "Supplier contact A", phone: "+91 90000 00001", email: "fruit@example.com", location: "KR Market, Bengaluru", supplyType: "paid", deliveryTerms: "Next-day delivery, before 7 pm", paymentStatus: "Up to date", products: [{ productId: "prd-banana", quotedPrice: 5.5, agreedPrice: 5 }] },
-    { id: "sup-bar", name: "Nutrition Bar Brand", contact: "Supplier contact B", phone: "+91 90000 00002", email: "bars@example.com", location: "Peenya, Bengaluru", supplyType: "discounted", deliveryTerms: "Weekly, min 200 units", paymentStatus: "Pending", products: [{ productId: "prd-bar", quotedPrice: 20, agreedPrice: 12 }] },
+    { id: "sup-fruit", name: "Fresh Fruit Supplier", contact: "Supplier contact A", phone: "+91 90000 00001", email: "fruit@example.com", location: "APMC Market, Tiptur", supplyType: "paid", deliveryTerms: "Next-day delivery, before 7 pm", paymentStatus: "Up to date", products: [{ productId: "prd-banana", quotedPrice: 5.5, agreedPrice: 5 }] },
+    { id: "sup-bar", name: "Nutrition Bar Brand", contact: "Supplier contact B", phone: "+91 90000 00002", email: "bars@example.com", location: "Tumakuru", supplyType: "discounted", deliveryTerms: "Weekly, min 200 units", paymentStatus: "Pending", products: [{ productId: "prd-bar", quotedPrice: 20, agreedPrice: 12 }] },
     { id: "sup-juice", name: "Juice Manufacturer", contact: "Supplier contact C", phone: "+91 90000 00003", email: "juice@example.com", location: "Hosur Road", supplyType: "donation", deliveryTerms: "Monthly donation batch", paymentStatus: "Up to date", products: [{ productId: "prd-juice", quotedPrice: 15, agreedPrice: 10 }] },
     { id: "sup-pack", name: "Packaging Supplier", contact: "Supplier contact D", phone: "+91 90000 00004", email: "pack@example.com", location: "Chickpet", supplyType: "paid", deliveryTerms: "On order, 2 days", paymentStatus: "Up to date", products: [{ productId: "prd-bag", quotedPrice: 2, agreedPrice: 1.5 }, { productId: "prd-napkin", quotedPrice: 0.6, agreedPrice: 0.5 }] },
   ];
@@ -65,19 +65,19 @@ export function buildSeed() {
   ];
 
   const schools: School[] = [
-    { id: "sch-a", name: "School A", address: "4th Block, Jayanagar", area: "Jayanagar", contactName: "Coordinator A", principal: "Principal A", phone: "+91 80000 00001", email: "schoola@example.org", studentsNeedingSupport: 120, preferredQty: 100, deliveryDays: ["Mon", "Wed", "Fri"], instructions: "Gate 2, hand over to the staff room by 7:45 am", status: "Active", firstEngaged: day(-60), region: "Bengaluru", notes: [{ id: "n1", at: at(-55, "11:00"), author: "Demo Admin", text: "First meeting with principal — keen to start with Class 4–7." }] },
-    { id: "sch-b", name: "School B", address: "Main Road, Shivajinagar", area: "Shivajinagar", contactName: "Coordinator B", principal: "Principal B", phone: "+91 80000 00002", email: "schoolb@example.org", studentsNeedingSupport: 90, preferredQty: 100, deliveryDays: ["Tue", "Thu"], instructions: "Call coordinator on arrival", status: "Active", firstEngaged: day(-50), region: "Bengaluru", notes: [] },
-    { id: "sch-c", name: "School C", address: "Near railway station, Yeshwanthpur", area: "Yeshwanthpur", contactName: "Coordinator C", principal: "Principal C", phone: "+91 80000 00003", email: "schoolc@example.org", studentsNeedingSupport: 110, preferredQty: 100, deliveryDays: ["Mon", "Thu"], instructions: "Deliver to the kitchen entrance", status: "Active", firstEngaged: day(-45), region: "Bengaluru", notes: [] },
-    { id: "sch-d", name: "School D", address: "Hebbal", area: "Hebbal", contactName: "Principal D", principal: "Principal D", phone: "+91 80000 00004", email: "schoold@example.org", studentsNeedingSupport: 150, preferredQty: 0, deliveryDays: [], instructions: "", status: "Assessment in progress", firstEngaged: day(-20), region: "Bengaluru", notes: [] },
-    { id: "sch-e", name: "School E", address: "Banashankari 2nd Stage", area: "Banashankari", contactName: "Principal E", principal: "Principal E", phone: "+91 80000 00005", email: "schoole@example.org", studentsNeedingSupport: 80, preferredQty: 0, deliveryDays: [], instructions: "", status: "Meeting scheduled", firstEngaged: day(-8), region: "Bengaluru", notes: [] },
-    { id: "sch-f", name: "School F", address: "KR Puram", area: "KR Puram", contactName: "", principal: "", phone: "", email: "", studentsNeedingSupport: 0, preferredQty: 0, deliveryDays: [], instructions: "", status: "Lead", firstEngaged: day(-2), region: "Bengaluru", notes: [] },
+    { id: "sch-a", name: "School A", address: "Gandhinagar", area: "Gandhinagar", contactName: "Coordinator A", principal: "Principal A", phone: "+91 80000 00001", email: "schoola@example.org", studentsNeedingSupport: 120, preferredQty: 100, deliveryDays: ["Mon", "Wed", "Fri"], instructions: "Gate 2, hand over to the staff room by 7:45 am", status: "Active", firstEngaged: day(-60), region: "Tiptur", notes: [{ id: "n1", at: at(-55, "11:00"), author: "Demo Admin", text: "First meeting with principal — keen to start with Class 4–7." }] },
+    { id: "sch-b", name: "School B", address: "Halepalya Main Road", area: "Halepalya", contactName: "Coordinator B", principal: "Principal B", phone: "+91 80000 00002", email: "schoolb@example.org", studentsNeedingSupport: 90, preferredQty: 100, deliveryDays: ["Tue", "Thu"], instructions: "Call coordinator on arrival", status: "Active", firstEngaged: day(-50), region: "Tiptur", notes: [] },
+    { id: "sch-c", name: "School C", address: "Near Tiptur railway station", area: "Station Road", contactName: "Coordinator C", principal: "Principal C", phone: "+91 80000 00003", email: "schoolc@example.org", studentsNeedingSupport: 110, preferredQty: 100, deliveryDays: ["Mon", "Thu"], instructions: "Deliver to the kitchen entrance", status: "Active", firstEngaged: day(-45), region: "Tiptur", notes: [] },
+    { id: "sch-d", name: "School D", address: "Nonavinakere", area: "Nonavinakere", contactName: "Principal D", principal: "Principal D", phone: "+91 80000 00004", email: "schoold@example.org", studentsNeedingSupport: 150, preferredQty: 0, deliveryDays: [], instructions: "", status: "Assessment in progress", firstEngaged: day(-20), region: "Tiptur", notes: [] },
+    { id: "sch-e", name: "School E", address: "Honnavalli", area: "Honnavalli", contactName: "Principal E", principal: "Principal E", phone: "+91 80000 00005", email: "schoole@example.org", studentsNeedingSupport: 80, preferredQty: 0, deliveryDays: [], instructions: "", status: "Meeting scheduled", firstEngaged: day(-8), region: "Tiptur", notes: [] },
+    { id: "sch-f", name: "School F", address: "Kibbanahalli Cross", area: "Kibbanahalli", contactName: "", principal: "", phone: "", email: "", studentsNeedingSupport: 0, preferredQty: 0, deliveryDays: [], instructions: "", status: "Lead", firstEngaged: day(-2), region: "Tiptur", notes: [] },
   ];
 
   const volunteers: Volunteer[] = [
-    { id: "vol-1", name: "Volunteer Riya", email: "riya@example.com", phone: "+91 98000 00001", area: "Jayanagar", availability: ["Saturdays", "Weekday mornings"], preferred: ["Packing", "Delivery"], skills: "Two-wheeler, Kannada", registeredAt: day(-40), status: "Active", safeguardingApproved: true },
+    { id: "vol-1", name: "Volunteer Riya", email: "riya@example.com", phone: "+91 98000 00001", area: "Gandhinagar", availability: ["Saturdays", "Weekday mornings"], preferred: ["Packing", "Delivery"], skills: "Two-wheeler, Kannada", registeredAt: day(-40), status: "Active", safeguardingApproved: true },
     { id: "vol-2", name: "Volunteer Sanjay", email: "sanjay@example.com", phone: "+91 98000 00002", area: "Malleshwaram", availability: ["Weekday mornings"], preferred: ["Delivery"], skills: "Car available", registeredAt: day(-38), status: "Active", safeguardingApproved: true },
-    { id: "vol-3", name: "Volunteer Meera", email: "meera@example.com", phone: "+91 98000 00003", area: "Indiranagar", availability: ["Weekday evenings", "Sundays"], preferred: ["Packing", "Quality checks"], skills: "Food safety training", registeredAt: day(-35), status: "Active", safeguardingApproved: false },
-    { id: "vol-4", name: "Volunteer Arjun", email: "arjun@example.com", phone: "+91 98000 00004", area: "Koramangala", availability: ["Saturdays"], preferred: ["Food collection", "Packing"], skills: "Logistics", registeredAt: day(-30), status: "Active", safeguardingApproved: false },
+    { id: "vol-3", name: "Volunteer Meera", email: "meera@example.com", phone: "+91 98000 00003", area: "Kodi Circle", availability: ["Weekday evenings", "Sundays"], preferred: ["Packing", "Quality checks"], skills: "Food safety training", registeredAt: day(-35), status: "Active", safeguardingApproved: false },
+    { id: "vol-4", name: "Volunteer Arjun", email: "arjun@example.com", phone: "+91 98000 00004", area: "B.H. Road", availability: ["Saturdays"], preferred: ["Food collection", "Packing"], skills: "Logistics", registeredAt: day(-30), status: "Active", safeguardingApproved: false },
     { id: "vol-5", name: "Volunteer Kavya", email: "kavya@example.com", phone: "+91 98000 00005", area: "Basavanagudi", availability: ["Flexible"], preferred: ["Photography / communications"], skills: "Photography", registeredAt: day(-12), status: "Active", safeguardingApproved: true },
     { id: "vol-6", name: "Volunteer Imran", email: "imran@example.com", phone: "+91 98000 00006", area: "Shivajinagar", availability: ["Weekday mornings"], preferred: ["Delivery", "School coordination"], skills: "Urdu, Kannada", registeredAt: day(-3), status: "Pending", safeguardingApproved: false },
   ];
@@ -176,12 +176,12 @@ export function buildSeed() {
       date: b.date,
       start: "17:00",
       end: "18:30",
-      location: "Community hall, Jayanagar",
+      location: "Community hall, Gandhinagar, Tiptur",
       batchId: b.id,
       assignments: [{ volunteerId: "vol-3", attended: true, hours: 1.5 }, { volunteerId: "vol-4", attended: true, hours: 1.5 }],
       notified: true,
     })),
-    { id: "ACT-409", type: "Packing", title: "Packing — School C", date: day(0), start: "17:00", end: "18:30", location: "Community hall, Jayanagar", batchId: "PB-208", assignments: [{ volunteerId: "vol-3", attended: null, hours: 0 }, { volunteerId: "vol-4", attended: null, hours: 0 }], notified: false },
+    { id: "ACT-409", type: "Packing", title: "Packing — School C", date: day(0), start: "17:00", end: "18:30", location: "Community hall, Gandhinagar, Tiptur", batchId: "PB-208", assignments: [{ volunteerId: "vol-3", attended: null, hours: 0 }, { volunteerId: "vol-4", attended: null, hours: 0 }], notified: false },
     { id: "ACT-410", type: "Food collection", title: "Collect juice donation", date: day(3), start: "10:00", end: "11:30", location: "Hosur Road", batchId: null, assignments: [{ volunteerId: "vol-4", attended: null, hours: 0 }], notified: false },
   ];
 
@@ -209,7 +209,7 @@ export function buildSeed() {
   const enquiries: Enquiry[] = [
     { id: "ENQ-1", type: "School", name: "Principal G", email: "schoolg@example.org", phone: "", org: "School G, Rajajinagar", message: "We'd like to discuss breakfast support for about 70 students.", details: { students: "70" }, createdAt: at(-1, "15:20"), status: "New" },
     { id: "ENQ-2", type: "Volunteer", name: "Volunteer applicant", email: "applicant@example.com", phone: "+91 98000 00099", org: "", message: "Free on Saturdays, happy to pack.", details: { availability: "Saturdays" }, createdAt: at(-2, "09:10"), status: "New" },
-    { id: "ENQ-3", type: "Corporate / CSR", name: "CSR lead", email: "csr@example.com", phone: "", org: "A Bengaluru company", message: "Interested in employee volunteering.", details: {}, createdAt: at(-4, "12:00"), status: "Contacted" },
+    { id: "ENQ-3", type: "Corporate / CSR", name: "CSR lead", email: "csr@example.com", phone: "", org: "A Karnataka company", message: "Interested in employee volunteering.", details: {}, createdAt: at(-4, "12:00"), status: "Contacted" },
   ];
 
   const settings: Settings = {

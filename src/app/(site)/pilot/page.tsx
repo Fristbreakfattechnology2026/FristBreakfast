@@ -8,7 +8,7 @@ import { Reveal } from "@/components/site/motion";
 export const metadata: Metadata = { title: "Our pilot" };
 
 const facts = [
-  { icon: MapPin, label: "Initial focus", value: "Bengaluru / South India" },
+  { icon: MapPin, label: "Initial focus", value: "Tiptur, Karnataka" },
   { icon: School, label: "Scale", value: "A small number of schools" },
   { icon: Users, label: "Working with", value: "Teachers & local communities" },
   { icon: Sprout, label: "Goal", value: "A sustainable delivery model" },
@@ -23,7 +23,7 @@ const timeline = [
 ] as const;
 
 const heroTiles = [
-  { src: "/images/classroom-girls.webp", alt: "Students in a Bengaluru classroom", label: "Partner schools", icon: School },
+  { src: "/images/classroom-girls.webp", alt: "Students in a classroom", label: "Partner schools", icon: School },
   { src: "/images/fruit-plate.webp", alt: "Fresh fruit for the breakfast package", label: "Breakfast package", icon: Package },
   { src: "/images/volunteers-packing.webp", alt: "Volunteers packing breakfast bags", label: "Volunteer packing", icon: Users },
 ] as const;
@@ -129,7 +129,7 @@ export default function PilotPage() {
         </div>
       </section>
 
-      <CtaBand title="Is your school in Bengaluru?" body="We'd love to understand your students' breakfast needs. Request a conversation — there is no commitment." />
+      <CtaBand title="Is your school in or around Tiptur?" body="We'd love to understand your students' breakfast needs. Request a conversation — there is no commitment." />
     </>
   );
 }

@@ -31,10 +31,16 @@ export const impactMetrics = [
   { label: "School feedback", note: "Collected after each delivery cycle" },
 ] as const;
 
+export const contact = {
+  email: "sharath@firstbreakfast.in",
+  phone: "+91 96060 62029",
+  phoneHref: "tel:+919606062029",
+  address: "Tiptur, Karnataka",
+} as const;
+
 export const socials = [
-  { label: "Instagram", href: "#" },
-  { label: "LinkedIn", href: "#" },
-  { label: "X / Twitter", href: "#" },
+  { label: "Instagram", href: "https://www.instagram.com/firstbreakfast.in/" },
+  { label: "Facebook", href: "https://www.facebook.com/share/1KeNWzSerz/" },
 ] as const;
 
 export const audiences = [
@@ -58,7 +64,7 @@ export const stories = [
 ] as const;
 
 export const faqs = [
-  { q: "Who does First Breakfast support?", a: "Students at participating schools in Bengaluru. We work with each school at an aggregate level — we never collect individual children's names, photos or personal details." },
+  { q: "Who does First Breakfast support?", a: "Students at participating schools in and around Tiptur, Karnataka. We work with each school at an aggregate level — we never collect individual children's names, photos or personal details." },
   { q: "What is in a breakfast package?", a: "Our first package is one fruit, one nutty bar and one juice. Packages can vary by region and season as we grow, and every package is quality-checked before delivery." },
   { q: "How do you make sure breakfasts actually arrive?", a: "Every delivery is confirmed by the school on receipt. We only count a breakfast as delivered after that confirmation — never a planned breakfast." },
   { q: "Can I donate money?", a: "Not yet. We will only open public donations once our legal and banking position has been confirmed. Until then, you can help by volunteering or partnering with us." },

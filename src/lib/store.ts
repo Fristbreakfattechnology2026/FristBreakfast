@@ -395,6 +395,6 @@ export const useStore = create<State>()(
         },
       };
     },
-    { name: "first-breakfast-demo-v2", skipHydration: true },
+    { name: "first-breakfast-demo-v3", skipHydration: true },
   ),
 );

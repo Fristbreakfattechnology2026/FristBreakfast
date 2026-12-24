@@ -15,7 +15,7 @@ const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 type Draft = Omit<School, "id" | "notes"> & { id?: string };
 const blank = (): Draft => ({
   name: "", address: "", area: "", contactName: "", principal: "", phone: "", email: "", studentsNeedingSupport: 0, preferredQty: 0,
-  deliveryDays: [], instructions: "", status: "Lead", firstEngaged: today(), region: "Bengaluru",
+  deliveryDays: [], instructions: "", status: "Lead", firstEngaged: today(), region: "Tiptur",
 });
 
 function SchoolForm({ initial, onClose }: { initial: Draft | null; onClose: () => void }) {

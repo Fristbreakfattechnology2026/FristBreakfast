@@ -9,7 +9,7 @@ const items = [
   { h: "Why we use it", p: "To respond to your enquiry, coordinate volunteering and partnerships, and run breakfast operations." },
   { h: "Who can see it", p: "Only authorised First Breakfast team members, each with an individual login and only the access their role requires." },
   { h: "How long we keep it", p: "Only as long as needed for the purpose it was collected, in line with our data-retention policy." },
-  { h: "Your rights", p: "You can ask us to access, correct or delete your information at any time by writing to privacy@firstbreakfast.in." },
+  { h: "Your rights", p: "You can ask us to access, correct or delete your information at any time by writing to sharath@firstbreakfast.in." },
 ];
 
 export default function PrivacyPage() {

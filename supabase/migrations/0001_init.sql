@@ -49,7 +49,7 @@ create table public.schools (
   name text not null,
   address text not null default '',
   area text not null default '',
-  region text not null default 'Bengaluru',
+  region text not null default 'Tiptur',
   principal text not null default '',
   phone text not null default '',
   email text not null default '',

@@ -48,7 +48,7 @@ export default function HomePage() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-3.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur">
               <span className="rounded-full bg-sun-400 px-2 py-0.5 text-[0.68rem] font-bold text-teal-950">PILOT</span>
-              Preparing in Bengaluru · South India
+              Preparing in Tiptur · Karnataka
             </p>
             <h1 className="t-display mt-6 max-w-2xl !text-white">
               No student should start learning on an <span className="text-sun-300">empty stomach.</span>
@@ -280,7 +280,7 @@ export default function HomePage() {
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-teal-950 via-teal-950/80 to-teal-950/40 lg:bg-gradient-to-r" />
             <div className="grid gap-8 p-7 sm:p-10 lg:grid-cols-2 lg:items-center lg:p-14">
               <div>
-                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-300"><MapPin className="size-4" /> Bengaluru · South India</p>
+                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-teal-300"><MapPin className="size-4" /> Tiptur · Karnataka</p>
                 <h2 className="t-h2 mt-4 !text-white">Our pilot starts with a small number of schools</h2>
                 <p className="mt-4 max-w-lg text-teal-100">We are working with teachers and local communities to develop a sustainable breakfast delivery model before growing further.</p>
                 <ButtonLink href="/pilot" variant="accent" className="mt-8">Follow the pilot <ArrowRight /></ButtonLink>

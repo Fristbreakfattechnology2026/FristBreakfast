@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { socialIcons } from "./social-icons";
 import { Logo } from "./logo";
-import { siteNav, socials } from "@/lib/site";
+import { contact, siteNav, socials } from "@/lib/site";
 
 const groups = [
   {
@@ -42,10 +43,14 @@ export function Footer() {
             <ul className="mt-6 grid gap-3 text-sm">
               <li className="flex items-center gap-3">
                 <Mail className="size-4 text-teal-300" />
-                <a href="mailto:hello@firstbreakfast.in" className="hover:text-white">hello@firstbreakfast.in</a>
+                <a href={`mailto:${contact.email}`} className="hover:text-white">{contact.email}</a>
               </li>
               <li className="flex items-center gap-3">
-                <MapPin className="size-4 text-teal-300" /> Bengaluru, Karnataka, India
+                <Phone className="size-4 text-teal-300" />
+                <a href={contact.phoneHref} className="hover:text-white">{contact.phone}</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <MapPin className="size-4 text-teal-300" /> {contact.address}, India
               </li>
             </ul>
           </div>
@@ -69,13 +74,18 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-teal-100/70 sm:flex-row sm:items-center sm:justify-between">
-          <div><p>© 2026 First Breakfast. Start Small. Prove It. Scale It.</p><p className="mt-1 text-xs text-teal-100/50">Placeholder photography via Unsplash — to be replaced with consented First Breakfast photos before launch.</p></div>
+          <div><p>© 2026 First Breakfast. Start Small. Prove It. Scale It.</p><p className="mt-1 text-xs text-teal-100/50">Founder photos are from earlier community initiatives. Other photography via Unsplash is placeholder, to be replaced with consented First Breakfast photos.</p></div>
           <ul className="flex gap-5">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} className="hover:text-white">{s.label}</a>
-              </li>
-            ))}
+            {socials.map((s) => {
+              const Icon = socialIcons[s.label];
+              return (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="inline-flex items-center gap-2 hover:text-white">
+                    <Icon className="size-4" /> {s.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

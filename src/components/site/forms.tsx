@@ -118,7 +118,7 @@ function SchoolForm() {
     <FormShell type="School" submitLabel="Request a conversation">
       <Row>
         <Field label="School name" required><Input required placeholder="e.g. Government Higher Primary School" /></Field>
-        <Field label="Area / locality" required><Input required placeholder="e.g. Jayanagar, Bengaluru" /></Field>
+        <Field label="Area / locality" required><Input required placeholder="e.g. Gandhinagar, Tiptur" /></Field>
       </Row>
       <Row>
         <Field label="Your name" required><Input required autoComplete="name" /></Field>
