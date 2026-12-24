@@ -10,7 +10,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "First Breakfast — Start Full. Learn More.",
+    default: "First Breakfast | Start Full. Learn More.",
     template: "%s · First Breakfast",
   },
   description:

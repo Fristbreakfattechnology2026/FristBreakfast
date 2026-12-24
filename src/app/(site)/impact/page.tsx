@@ -37,7 +37,7 @@ export default function ImpactPage() {
                 <div className="h-full rounded-2xl bg-white p-6 ring-1 ring-line">
                   <div className="flex items-start justify-between gap-4">
                     <p className="font-display text-lg font-bold text-teal-950">{m.label}</p>
-                    <span className="font-display text-2xl font-bold text-teal-200">—</span>
+                    <span className="inline-flex shrink-0 rounded-full bg-teal-50 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-teal-700 ring-1 ring-teal-100">Coming soon</span>
                   </div>
                   <p className="mt-2 text-sm text-ink-soft">{m.note}</p>
                 </div>

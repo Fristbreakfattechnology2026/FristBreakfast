@@ -26,7 +26,7 @@ const principles = ["Start Small", "Prove It", "Scale It", "Verified impact only
 
 const packageRules = [
   { icon: Leaf, title: "Nutritious", body: "Fruit, slow energy and hydration in every bag." },
-  { icon: Truck, title: "Easy to distribute", body: "Ready to hand out at the gate — no cooking, no plates." },
+  { icon: Truck, title: "Easy to distribute", body: "Ready to hand out at the gate. No cooking, no plates." },
   { icon: Package, title: "Safe to store", body: "Sealed items with expiry dates checked at packing." },
 ];
 
@@ -46,11 +46,7 @@ export default function HomePage() {
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-teal-950/80 to-transparent" />
         <div className="container-page grid min-h-[min(calc(100svh-4.25rem),46rem)] content-end gap-8 pt-32 pb-12 sm:pt-48 lg:min-h-[44rem] lg:grid-cols-[1.15fr_0.85fr] lg:content-center lg:items-end lg:py-24">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-3.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur">
-              <span className="rounded-full bg-sun-400 px-2 py-0.5 text-[0.68rem] font-bold text-teal-950">PILOT</span>
-              Preparing in Tiptur · Karnataka
-            </p>
-            <h1 className="t-display mt-6 max-w-2xl !text-white">
+            <h1 className="t-display max-w-2xl !text-white">
               No student should start learning on an <span className="text-sun-300">empty stomach.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-teal-50/90 sm:text-lg">
@@ -131,7 +127,7 @@ export default function HomePage() {
             <SectionIntro
               eyebrow="The problem"
               title="Why breakfast matters"
-              lead="For many students, the school day begins before breakfast does. We want to close that breakfast gap — carefully, with schools and communities."
+              lead="For many students, the school day begins before breakfast does. We want to close that breakfast gap carefully, with schools and communities."
             />
             <ul className="mt-8 grid gap-3">
               {whyCards.map((c, i) => (
@@ -242,7 +238,7 @@ export default function HomePage() {
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">Our mission</p>
               <p className="mt-3 text-2xl font-bold leading-snug tracking-tight sm:text-[2rem]">No student should start learning on an empty stomach.</p>
               <p className="mt-8 text-xs font-bold uppercase tracking-[0.16em] text-teal-300">Our vision</p>
-              <p className="mt-3 max-w-lg text-teal-100">A reliable, community-powered breakfast model that schools can trust — proven in a few schools first, then grown responsibly across cities.</p>
+              <p className="mt-3 max-w-lg text-teal-100">A reliable, community-powered breakfast model that schools can trust, proven in a few schools first, then grown responsibly across cities.</p>
               <ButtonLink href="/about" variant="light" className="mt-8">Our story <ArrowRight /></ButtonLink>
             </div>
           </Reveal>
@@ -342,7 +338,7 @@ export default function HomePage() {
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {impactMetrics.slice(0, 6).map((m) => (
               <li key={m.label} className="rounded-2xl border border-dashed border-white/20 bg-white/5 p-4 backdrop-blur-sm sm:p-5">
-                <p className="text-3xl font-extrabold text-teal-400">—</p>
+                <p className="inline-flex rounded-full bg-teal-400/15 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-teal-300 ring-1 ring-teal-400/25">Coming soon</p>
                 <p className="mt-2 text-sm font-semibold text-white">{m.label}</p>
                 <p className="mt-1 hidden text-xs text-teal-200 sm:block">{m.note}</p>
               </li>

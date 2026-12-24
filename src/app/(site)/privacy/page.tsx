@@ -15,7 +15,7 @@ const items = [
 export default function PrivacyPage() {
   return (
     <>
-      <PageHero image="/images/classroom-young.webp" eyebrow="Privacy notice" title="Your information, handled with care." lead="Draft for review — to be finalised with legal advice before launch." />
+      <PageHero image="/images/classroom-young.webp" eyebrow="Privacy notice" title="Your information, handled with care." lead="Draft for review, to be finalised with legal advice before launch." />
       <section className="section !pt-10">
         <div className="container-page max-w-3xl">
           <div className="grid gap-4">

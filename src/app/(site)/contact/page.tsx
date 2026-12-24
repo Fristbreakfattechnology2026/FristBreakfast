@@ -17,7 +17,7 @@ const channels = [
 export default function ContactPage() {
   return (
     <>
-      <PageHero image="/images/children-bench.webp" eyebrow="Contact us" title="Let's talk breakfast." lead="Schools, volunteers, food partners and companies — send us a message, call or email us directly." />
+      <PageHero image="/images/children-bench.webp" eyebrow="Contact us" title="Let's talk breakfast." lead="Schools, volunteers, food partners and companies: send us a message, call or email us directly." />
       <section className="section !pt-10 sm:!pt-14">
         <div className="container-page grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-10">
           <div className="grid content-start gap-3">

@@ -25,7 +25,7 @@ const sections = [
   {
     icon: Users,
     title: "Why communities and schools must be part of it",
-    body: "Schools know their students best. Local volunteers and businesses make supply sustainable. Together, the model belongs to the community — not to any one organisation.",
+    body: "Schools know their students best. Local volunteers and businesses make supply sustainable. Together, the model belongs to the community, not to any one organisation.",
   },
 ];
 
@@ -86,7 +86,7 @@ export default function WhyBreakfastPage() {
             align="center"
             eyebrow="Our approach"
             title="Simple food. Reliable delivery. Honest numbers."
-            lead="One fruit, one nutty bar and one juice to start — chosen with schools, checked by volunteers, and recorded every time."
+            lead="One fruit, one nutty bar and one juice to start, chosen with schools, checked by volunteers, and recorded every time."
           />
         </div>
       </section>

@@ -42,7 +42,9 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-50 transition-[background-color,box-shadow] duration-300",
-        scrolled || open ? "bg-white/90 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl" : "bg-transparent",
+        // No backdrop-blur while the menu is open: backdrop-filter makes the header the containing
+        // block for the `fixed` menu panel, which then collapses to zero height.
+        open ? "bg-white shadow-[0_1px_0_var(--color-line)]" : scrolled ? "bg-white/90 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl" : "bg-transparent",
       )}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
@@ -57,7 +59,8 @@ export function Header() {
               const active = pathname === item.href;
               return (
                 <li key={item.href}>
-                  <Link
+                  {/* Full page load on purpose: each section opens as its own page. */}
+                  <a
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
@@ -69,7 +72,7 @@ export function Header() {
                     {active && (
                       <motion.span layoutId="nav-dot" className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-teal-400" />
                     )}
-                  </Link>
+                  </a>
                 </li>
               );
             })}
@@ -112,8 +115,9 @@ export function Header() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.03 * i, duration: 0.25 }}
                   >
-                    <Link
+                    <a
                       href={item.href}
+                      aria-current={pathname === item.href ? "page" : undefined}
                       className={cn(
                         "flex items-center justify-between py-4 font-display text-2xl",
                         pathname === item.href ? "text-teal-600" : "text-teal-950",
@@ -121,7 +125,7 @@ export function Header() {
                     >
                       {item.label}
                       <ArrowRight className="size-5 text-teal-400" />
-                    </Link>
+                    </a>
                   </motion.li>
                 ))}
               </ul>

@@ -17,7 +17,7 @@ const values = [
 
 const story = [
   "My journey towards starting First Breakfast began with a simple observation that stayed with me: many children go to school without having breakfast.",
-  "Over the years, through my involvement in community and social initiatives, I have had the opportunity to interact with people from different backgrounds and understand some of the everyday challenges families face. While learning more about schools and student nutrition in India, I came across a recurring gap — children arriving at school hungry, often having to wait until the afternoon for their next meal.",
+  "Over the years, through my involvement in community and social initiatives, I have had the opportunity to interact with people from different backgrounds and understand some of the everyday challenges families face. While learning more about schools and student nutrition in India, I came across a recurring gap: children arriving at school hungry, often having to wait until the afternoon for their next meal.",
 ];
 const story2 = [
   "India has made important progress in providing school meals, but breakfast remains an important part of the day that deserves greater attention. I began exploring how this gap could be addressed in a practical, consistent and sustainable way.",
@@ -57,7 +57,7 @@ export default function AboutPage() {
                 <Photo src="/images/founder/food-packing.webp" alt="Preparing food packets" className="aspect-square" sizes="20vw" />
                 <Photo src="/images/founder/children-home.webp" alt="Time with children at a care home" className="aspect-square" sizes="20vw" />
               </div>
-              <p className="col-span-5 text-xs text-ink-soft">From the founder&apos;s earlier community initiatives — before First Breakfast.</p>
+              <p className="col-span-5 text-xs text-ink-soft">From the founder&apos;s earlier community initiatives, before First Breakfast.</p>
             </div>
           </div>
 
@@ -76,7 +76,7 @@ export default function AboutPage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-300">My vision is simple</p>
                 <p className="mt-3 text-xl font-bold leading-snug sm:text-2xl">To help ensure that no student has to begin learning on an empty stomach.</p>
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5">
-                  <p className="font-semibold text-teal-100">— Founder, First Breakfast</p>
+                  <p className="font-semibold text-teal-100">Founder, First Breakfast</p>
                   <span className="rounded-full bg-sun-400 px-3 py-1 text-sm font-bold text-teal-950">Start Small. Prove It. Scale It.</span>
                 </div>
               </div>
@@ -90,7 +90,7 @@ export default function AboutPage() {
         <div className="container-page">
           <SectionHeading eyebrow="Before First Breakfast" title="Years of showing up for communities" />
           <p className="mt-4 max-w-2xl text-ink-soft">
-            Food drives, donation collections and time spent with children — the community work that shaped the idea behind First Breakfast.
+            Food drives, donation collections and time spent with children: the community work that shaped the idea behind First Breakfast.
           </p>
           <ul className="mt-8 grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[11rem] sm:grid-cols-4 sm:gap-4">
             {journey.map((j, i) => (
@@ -99,7 +99,7 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-ink-soft">Photos from the founder&apos;s earlier social initiatives (2018–2019). They are not First Breakfast deliveries.</p>
+          <p className="mt-4 text-xs text-ink-soft">Photos from the founder&apos;s earlier social initiatives (2018 to 2019). They are not First Breakfast deliveries.</p>
         </div>
       </section>
 
@@ -146,7 +146,7 @@ export default function AboutPage() {
           <SectionHeading eyebrow="Our commitment" title="Responsible and transparent operations" align="center" />
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {[
-              "We collect school-level figures only — never individual student profiles.",
+              "We collect school-level figures only, never individual student profiles.",
               "We count a breakfast only after the school confirms delivery.",
               "We publish how costs and reach are calculated.",
               "We make no claims about registration or tax benefits until confirmed.",

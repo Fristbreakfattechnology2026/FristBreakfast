@@ -31,7 +31,7 @@ function Success({ onReset }: { onReset: () => void }) {
       <span className="grid size-16 place-items-center rounded-full bg-teal-100 text-teal-600">
         <CheckCircle2 className="size-8" />
       </span>
-      <h3 className="t-h3">Thank you — we&apos;ve received it.</h3>
+      <h3 className="t-h3">Thank you, we&apos;ve received it.</h3>
       <p className="max-w-sm text-ink-soft">A member of the First Breakfast team will get back to you within a few working days.</p>
       <Button variant="secondary" onClick={onReset}>Send another</Button>
     </motion.div>
@@ -128,7 +128,7 @@ function SchoolForm() {
         <Field label="Official email" required><Input type="email" required autoComplete="email" /></Field>
         <Field label="Phone"><Input type="tel" inputMode="tel" autoComplete="tel" /></Field>
       </Row>
-      <Field label="Approximate number of students who may need breakfast" hint="School-level estimate only — please don't share any individual student details.">
+      <Field label="Approximate number of students who may need breakfast" hint="School-level estimate only. Please don't share any individual student details.">
         <Input type="number" min={0} inputMode="numeric" />
       </Field>
       <Field label="What would you like to discuss?"><Textarea placeholder="Timings, preferred days, distribution…" /></Field>
@@ -141,7 +141,7 @@ function VolunteerForm() {
     <FormShell type="Volunteer" submitLabel="Register interest">
       <Row>
         <Field label="Full name" required><Input required autoComplete="name" /></Field>
-        <Field label="City / area" required><Input required placeholder="e.g. Koramangala" /></Field>
+        <Field label="City / area" required><Input required placeholder="e.g. Tiptur town" /></Field>
       </Row>
       <Row>
         <Field label="Email" required><Input type="email" required autoComplete="email" /></Field>

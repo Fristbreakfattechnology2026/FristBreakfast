@@ -11,7 +11,7 @@ export default function StoriesPage() {
   const [lead, ...rest] = stories;
   return (
     <>
-      <PageHero image="/images/volunteers-bags.webp" eyebrow="Stories" title="Notes from the pilot." lead="How we're building First Breakfast — decisions, lessons and the people behind every breakfast." />
+      <PageHero image="/images/volunteers-bags.webp" eyebrow="Stories" title="Notes from the pilot." lead="How we're building First Breakfast: decisions, lessons and the people behind every breakfast." />
       <section className="section !pt-12">
         <div className="container-page">
           <Reveal>

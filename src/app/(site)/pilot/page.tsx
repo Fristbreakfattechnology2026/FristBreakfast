@@ -73,7 +73,7 @@ export default function PilotPage() {
     <>
       <PageHero image="/images/city-view.webp"
         eyebrow="Our pilot"
-        title="First Breakfast — Pilot Development"
+        title="First Breakfast Pilot Development"
         lead="We're starting deliberately small so we can get every detail right before growing."
         aside={<PilotHeroVisual />}
       >
@@ -129,7 +129,7 @@ export default function PilotPage() {
         </div>
       </section>
 
-      <CtaBand title="Is your school in or around Tiptur?" body="We'd love to understand your students' breakfast needs. Request a conversation — there is no commitment." />
+      <CtaBand title="Is your school in or around Tiptur?" body="We'd love to understand your students' breakfast needs. Request a conversation. There is no commitment." />
     </>
   );
 }
