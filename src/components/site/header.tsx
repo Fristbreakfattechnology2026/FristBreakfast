@@ -132,11 +132,9 @@ export function Header() {
               <div className="mt-auto grid gap-3 pt-8">
                 <ButtonLink href="/get-involved#partner" size="lg">Partner with us</ButtonLink>
                 <ButtonLink href="/get-involved#volunteer" size="lg" variant="secondary">Volunteer with us</ButtonLink>
-                {process.env.NEXT_PUBLIC_PLATFORM_ENABLED === "on" && (
-                  <Link href="/platform/login" className="py-2 text-center text-sm font-medium text-ink-soft">
-                    Team login →
-                  </Link>
-                )}
+                <Link href="/platform/login" className="py-2 text-center text-sm font-medium text-ink-soft">
+                  Team login →
+                </Link>
               </div>
             </nav>
           </motion.div>

@@ -27,7 +27,7 @@ export function LoginForm() {
   const enter = async () => {
     await useStore.persist.rehydrate();
     useStore.getState().setRole(role);
-    router.push("/platform");
+    router.push("/platform/demo/dashboard");
   };
 
   if (step === "mfa")

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PlatformShell } from "@/components/platform/shell";
 
 export const metadata: Metadata = {
-  title: "Platform",
+  title: "Platform demo",
   robots: { index: false, follow: false },
 };
 

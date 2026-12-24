@@ -67,7 +67,7 @@ export function DashboardModule() {
         <section className="rounded-2xl bg-white ring-1 ring-line lg:col-span-2">
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
             <h3 className="text-[0.95rem] font-bold">Upcoming breakfasts</h3>
-            <Link href="/platform/requests" className="text-sm font-semibold text-teal-700">All requests</Link>
+            <Link href="/platform/demo/requests" className="text-sm font-semibold text-teal-700">All requests</Link>
           </div>
           {plannedReqs.length === 0 ? <p className="px-5 py-8 text-center text-sm text-ink-soft">No upcoming requests.</p> : (
             <ul className="divide-y divide-line">
@@ -114,7 +114,7 @@ export function DashboardModule() {
           <section className="rounded-2xl bg-white ring-1 ring-line lg:col-span-2">
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
               <h3 className="text-[0.95rem] font-bold">Deliveries in motion</h3>
-              <Link href="/platform/deliveries" className="text-sm font-semibold text-teal-700">Open deliveries</Link>
+              <Link href="/platform/demo/deliveries" className="text-sm font-semibold text-teal-700">Open deliveries</Link>
             </div>
             <div className="grid grid-cols-3 divide-x divide-line">
               {[
@@ -145,7 +145,7 @@ export function DashboardModule() {
             ))}
           </ul>
           {can(role, "suppliers") && (
-            <Link href="/platform/suppliers" className="flex items-center justify-center gap-1.5 border-t border-line py-3 text-sm font-semibold text-teal-800 hover:bg-teal-50">
+            <Link href="/platform/demo/suppliers" className="flex items-center justify-center gap-1.5 border-t border-line py-3 text-sm font-semibold text-teal-800 hover:bg-teal-50">
               Raise purchase request <ArrowRight className="size-4" />
             </Link>
           )}
@@ -155,7 +155,7 @@ export function DashboardModule() {
           <section className="rounded-2xl bg-white ring-1 ring-line lg:col-span-3">
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
               <h3 className="text-[0.95rem] font-bold">Next volunteer activities</h3>
-              <Link href="/platform/volunteers" className="text-sm font-semibold text-teal-700">Manage</Link>
+              <Link href="/platform/demo/volunteers" className="text-sm font-semibold text-teal-700">Manage</Link>
             </div>
             <ul className="grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
               {nextActs.map((a) => (

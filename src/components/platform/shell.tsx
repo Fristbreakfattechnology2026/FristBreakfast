@@ -14,7 +14,7 @@ import { can, ROLE_LABEL, type Module } from "@/lib/domain/logic";
 import type { Role } from "@/lib/domain/types";
 import { cn } from "@/lib/utils";
 
-const isActive = (pathname: string, href: string) => (href === "/platform" ? pathname === href : pathname.startsWith(href));
+const isActive = (pathname: string, href: string) => (href === "/platform/demo/dashboard" ? pathname === href : pathname.startsWith(href));
 const ROLES = Object.keys(ROLE_LABEL) as Role[];
 
 function useHydrated() {
@@ -90,7 +90,7 @@ function RoleMenu({ compact }: { compact?: boolean }) {
               >
                 <RotateCcw className="size-4" /> Reset demo data
               </button>
-              <Link href="/platform/login" className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-slate-50">
+              <Link href="/platform/demo" className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-slate-50">
                 <LogOut className="size-4" /> Sign out
               </Link>
             </motion.div>
@@ -124,7 +124,7 @@ function AlertsBell() {
             >
               <div className="flex items-center justify-between border-b border-line px-4 py-3">
                 <p className="font-bold text-teal-950">Notifications</p>
-                <Link href="/platform/settings" onClick={() => setOpen(false)} className="text-xs font-semibold text-teal-700">Configure</Link>
+                <Link href="/platform/demo/settings" onClick={() => setOpen(false)} className="text-xs font-semibold text-teal-700">Configure</Link>
               </div>
               {alerts.length === 0 ? (
                 <p className="px-4 py-8 text-center text-sm text-ink-soft">All clear — nothing needs attention.</p>
@@ -159,7 +159,7 @@ export function Guard({ module, children }: { module: Module; children: React.Re
       <span className="grid size-14 place-items-center rounded-2xl bg-orange-50 text-orange-700"><Lock className="size-6" /></span>
       <h2 className="mt-5 text-xl font-bold text-teal-950">You don&apos;t have access to this module</h2>
       <p className="mt-2 max-w-sm text-sm text-ink-soft">The {ROLE_LABEL[role]} role can&apos;t view this area. Ask a Super Admin if you need access.</p>
-      <Link href="/platform" className="mt-6 text-sm font-semibold text-teal-700">Back to dashboard</Link>
+      <Link href="/platform/demo/dashboard" className="mt-6 text-sm font-semibold text-teal-700">Back to dashboard</Link>
     </div>
   );
 }
@@ -183,7 +183,7 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh bg-[#F3F8F7] lg:grid lg:grid-cols-[264px_1fr]">
       <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto bg-teal-950 p-4 text-teal-100 lg:flex">
-        <Link href="/platform" className="flex items-center gap-2.5 px-2 py-2">
+        <Link href="/platform/demo/dashboard" className="flex items-center gap-2.5 px-2 py-2">
           <LogoMark inverted className="size-8" />
           <span>
             <span className="block text-[0.95rem] font-bold text-white">First Breakfast</span>
@@ -226,7 +226,7 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
 
       <div className="flex min-w-0 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-white/90 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
-          <Link href="/platform" className="lg:hidden" aria-label="Dashboard">
+          <Link href="/platform/demo/dashboard" className="lg:hidden" aria-label="Dashboard">
             <LogoMark className="size-8" />
           </Link>
           <h1 className="truncate text-[1.05rem] font-bold text-teal-950">{current?.label ?? "Platform"}</h1>

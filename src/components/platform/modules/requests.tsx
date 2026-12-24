@@ -128,7 +128,7 @@ function RequestDetail({ req, onClose, onPlan }: { req: BreakfastRequest | null;
               ))}
             </ul>
             {reqs.some((r) => r.shortage) && (
-              <Link href="/platform/suppliers" className="flex items-center justify-between border-t border-line bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-800">
+              <Link href="/platform/demo/suppliers" className="flex items-center justify-between border-t border-line bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-800">
                 Shortage — raise a purchase request <ArrowRight className="size-4" />
               </Link>
             )}

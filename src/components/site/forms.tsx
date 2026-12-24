@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { Building2, CheckCircle2, HeartHandshake, Lightbulb, Send, Store, Users } from "lucide-react";
+import { Building2, CheckCircle2, HeartHandshake, Lightbulb, Loader2, Send, Store, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
-import { useStore } from "@/lib/store";
+import { submitEnquiry } from "@/app/actions/enquiry";
 import type { EnquiryType } from "@/lib/domain/types";
 
 /* ---------- Shared consent + success ---------- */
@@ -61,20 +61,22 @@ const pick = (d: Record<string, string>, ...hints: string[]) =>
 
 function FormShell({ children, submitLabel = "Submit", type }: { children: React.ReactNode; submitLabel?: string; type: EnquiryType }) {
   const [done, setDone] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   if (done) return <Success onReset={() => setDone(false)} />;
   return (
     <form
       onSubmit={async (e) => {
         e.preventDefault();
-        const d = collect(e.currentTarget);
+        const form = e.currentTarget;
+        const d = collect(form);
         const finalType = type === "General" ? ((): EnquiryType => {
           const t = pick(d, "enquiry type");
           return t.startsWith("School") ? "School" : t.startsWith("Volunteer") ? "Volunteer" : t.startsWith("Corporate") ? "Corporate / CSR" : "General";
         })() : type;
-        // Demo: store in the browser so it appears in the platform's Enquiries inbox.
-        // Production: POST to a server action that validates (zod) and inserts with consent timestamp.
-        await useStore.persist.rehydrate();
-        useStore.getState().submitEnquiry({
+        setBusy(true);
+        setError("");
+        const res = await submitEnquiry({
           type: finalType,
           name: pick(d, "your name", "full name"),
           email: pick(d, "email"),
@@ -82,15 +84,24 @@ function FormShell({ children, submitLabel = "Submit", type }: { children: React
           org: pick(d, "school name", "organisation", "current role"),
           message: pick(d, "message", "discuss", "skills"),
           details: d,
-        });
-        setDone(true);
+          consent: true,
+          website: (form.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "",
+        }).catch(() => ({ ok: false as const, error: "Network problem. Please check your connection and try again." }));
+        setBusy(false);
+        if (res.ok) setDone(true);
+        else setError(res.error);
       }}
       className="grid gap-5"
     >
       {children}
+      {/* Spam trap: hidden from people, often filled in by bots. */}
+      <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      </div>
       <Consent />
-      <Button type="submit" size="lg" className="w-full sm:w-auto sm:justify-self-start">
-        {submitLabel} <Send />
+      {error && <p role="alert" className="rounded-xl bg-orange-50 px-4 py-3 text-sm font-medium text-orange-800 ring-1 ring-orange-200">{error}</p>}
+      <Button type="submit" size="lg" disabled={busy} className="w-full sm:w-auto sm:justify-self-start">
+        {busy ? <><Loader2 className="animate-spin" /> Sending…</> : <>{submitLabel} <Send /></>}
       </Button>
     </form>
   );

@@ -24,7 +24,8 @@ const groups = [
     links: [
       { href: "/privacy", label: "Privacy notice" },
       { href: "/impact", label: "Transparency" },
-      ...(process.env.NEXT_PUBLIC_PLATFORM_ENABLED === "on" ? [{ href: "/platform/login", label: "Team login" }] : []),
+      { href: "/platform/login", label: "Team login" },
+      { href: "/platform/demo", label: "Platform demo" },
     ],
   },
 ];

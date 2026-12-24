@@ -5,7 +5,7 @@ import { LoginForm } from "@/components/platform/login-form";
 import { Logo } from "@/components/site/logo";
 import Image from "next/image";
 
-export const metadata: Metadata = { title: "Team login", robots: { index: false } };
+export const metadata: Metadata = { title: "Platform demo", robots: { index: false } };
 
 export default function LoginPage() {
   return (
@@ -22,8 +22,8 @@ export default function LoginPage() {
           <span className="grid size-12 place-items-center rounded-2xl bg-teal-100 text-teal-700">
             <Lock className="size-5" />
           </span>
-          <h1 className="t-h2 mt-6">Team login</h1>
-          <p className="mt-2 text-ink-soft">For authorised First Breakfast team members only.</p>
+          <h1 className="t-h2 mt-6">Platform demo</h1>
+          <p className="mt-2 text-ink-soft">Explore the operations platform with sample data. Nothing here is real, and changes stay in your browser.</p>
 
           <LoginForm />
 
@@ -37,7 +37,7 @@ export default function LoginPage() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-white/10">
             <Image src="/images/volunteers-packing.webp" alt="" fill sizes="40vw" className="object-cover" />
           </div>
-          <p className="mt-10 font-display text-3xl leading-snug text-white">Which school needs breakfast — and did it arrive?</p>
+          <p className="mt-10 font-display text-3xl leading-snug text-white">Which school needs breakfast, and did it arrive?</p>
           <p className="mt-3 text-teal-100">Plan requests, packing and deliveries in one place, with every number verified.</p>
         </div>
       </div>

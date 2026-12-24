@@ -1,0 +1,47 @@
+import "server-only";
+
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+/** Branded, minimal HTML email body. All values are escaped. */
+export function emailLayout(title: string, rows: [string, string][], intro?: string, cta?: { label: string; url: string }) {
+  const body = rows
+    .filter(([, v]) => v)
+    .map(([k, v]) => `<tr><td style="padding:8px 0;color:#5b6b6e;font-size:13px;width:160px;vertical-align:top">${esc(k)}</td><td style="padding:8px 0;color:#0b2a30;font-size:14px;white-space:pre-wrap">${esc(v)}</td></tr>`)
+    .join("");
+  return `<!doctype html><html><body style="margin:0;background:#f4fdfb;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #d9ecea">
+<tr><td style="background:#0a4d5c;padding:20px 24px;color:#fff;font-size:18px;font-weight:bold">First Breakfast</td></tr>
+<tr><td style="padding:24px"><h1 style="margin:0 0 8px;font-size:20px;color:#0b2a30">${esc(title)}</h1>
+${intro ? `<p style="margin:0 0 16px;color:#5b6b6e;font-size:14px">${esc(intro)}</p>` : ""}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${body}</table>
+${cta ? `<p style="margin:24px 0 8px"><a href="${esc(cta.url)}" style="display:inline-block;background:#0a4d5c;color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px">${esc(cta.label)}</a></p><p style="margin:0;color:#8a9a9c;font-size:12px">If the button doesn't work, copy this link into your browser:<br>${esc(cta.url)}</p>` : ""}</td></tr>
+</table></td></tr></table></body></html>`;
+}
+
+/** Sends a transactional email through Brevo. Never throws: returns false on failure. */
+export async function sendEmail(opts: { to: string[]; subject: string; html: string; replyTo?: { email: string; name?: string } }) {
+  const key = process.env.BREVO_API_KEY;
+  const from = process.env.EMAIL_FROM;
+  if (!key || !from || opts.to.length === 0) return false;
+  try {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": key, "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify({
+        sender: { email: from, name: process.env.EMAIL_FROM_NAME || "First Breakfast" },
+        to: opts.to.map((email) => ({ email })),
+        subject: opts.subject,
+        htmlContent: opts.html,
+        ...(opts.replyTo ? { replyTo: opts.replyTo } : {}),
+      }),
+    });
+    if (!res.ok) console.error("Brevo send failed", res.status, await res.text().catch(() => ""));
+    return res.ok;
+  } catch (e) {
+    console.error("Brevo send error", e);
+    return false;
+  }
+}
+
+export const notifyList = () => (process.env.ENQUIRY_NOTIFY_TO ?? "").split(",").map((s) => s.trim()).filter(Boolean);
