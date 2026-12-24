@@ -67,7 +67,7 @@ export function PlanPackingModal({ requestId, onClose }: { requestId: string | n
         {short.length > 0 && (
           <p className="flex gap-2 rounded-xl bg-orange-50 p-3 text-sm text-orange-800 ring-1 ring-orange-200">
             <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-            Shortage: {short.map((s) => `${lookup.product(s.productId)?.name} (${s.shortage})`).join(", ")}. You can still plan the batch — record procurement before packing day.
+            Shortage: {short.map((s) => `${lookup.product(s.productId)?.name} (${s.shortage})`).join(", ")}. You can still plan the batch. Record procurement before packing day.
           </p>
         )}
         <F label="Packing date"><TextInput type="date" value={date} max={req.date} onChange={(e) => setDate(e.target.value)} /></F>
@@ -94,15 +94,15 @@ function BatchDetail({ batch, onClose }: { batch: PackingBatch | null; onClose: 
   const editable = batch.status !== "Completed";
 
   return (
-    <Modal open={!!batch} onClose={onClose} title={`${lookup.school(batch.schoolId)?.name} — ${batch.qty} packages`} description={`${batch.id} · packing on ${fmtDate(batch.date)}`} wide>
+    <Modal open={!!batch} onClose={onClose} title={`${lookup.school(batch.schoolId)?.name}: ${batch.qty} packages`} description={`${batch.id} · packing on ${fmtDate(batch.date)}`} wide>
       <div className="grid gap-5 md:grid-cols-2">
         <div className="grid content-start gap-4">
           <div className="flex items-center gap-2"><StatusBadge status={batch.status === "Completed" ? "Packed" : batch.status === "In progress" ? "Under review" : "Planned"} /><span className="text-sm text-ink-soft">{batch.status}</span></div>
           <dl className="grid grid-cols-2 gap-2">
             <KV label="Started">{fmtDateTime(batch.startedAt)}</KV>
             <KV label="Completed">{fmtDateTime(batch.completedAt)}</KV>
-            <KV label="Volunteers">{batch.volunteerIds.map((v) => lookup.volunteer(v)?.name.replace("Volunteer ", "")).join(", ") || "—"}</KV>
-            <KV label="Packed">{batch.status === "Completed" ? batch.packed : "—"}</KV>
+            <KV label="Volunteers">{batch.volunteerIds.map((v) => lookup.volunteer(v)?.name.replace("Volunteer ", "")).join(", ") || "Not set"}</KV>
+            <KV label="Packed">{batch.status === "Completed" ? batch.packed : "Not set"}</KV>
           </dl>
           <div className="rounded-xl ring-1 ring-line">
             <p className="border-b border-line px-4 py-2.5 text-sm font-semibold">Items for this batch</p>
@@ -163,7 +163,7 @@ function BatchDetail({ batch, onClose }: { batch: PackingBatch | null; onClose: 
                 size="lg"
                 onClick={() => {
                   const r = complete(batch.id, packed === "" ? batch.qty : packed, Object.entries(waste).map(([productId, qty]) => ({ productId, qty })));
-                  if (report(r, "Packing complete — stock updated and delivery ready for dispatch")) onClose();
+                  if (report(r, "Packing complete. Stock updated and delivery ready for dispatch.")) onClose();
                 }}
               >
                 <ClipboardCheck /> Complete packing

@@ -33,11 +33,11 @@ export default function OurModelPage() {
             <SectionHeading
               eyebrow="The breakfast package"
               title="One fruit. One nutty bar. One juice."
-              lead="Our first package is simple, shelf-stable where possible, and easy for schools to distribute. Packages can change by region as we grow."
+              lead="Our first package is simple, long lasting where possible, and easy for schools to distribute. Packages can change by region as we grow."
             />
             <ul className="mt-8 grid gap-4">
               {[
-                { icon: ClipboardCheck, t: "Quality-checked", d: "Quantities, expiry dates, allergens and packaging verified at every packing session." },
+                { icon: ClipboardCheck, t: "Quality checked", d: "Quantities, expiry dates, allergens and packaging verified at every packing session." },
                 { icon: PackageCheck, t: "Counted honestly", d: "We separately record packages prepared, dispatched and confirmed delivered." },
                 { icon: Truck, t: "Delivered before the bell", d: "Schools confirm each delivery so we can track reliability." },
               ].map((x) => (

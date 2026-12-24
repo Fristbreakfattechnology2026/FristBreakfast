@@ -15,7 +15,7 @@ const facts = [
 ];
 
 const timeline = [
-  { title: "Model & breakfast package designed", body: "Eight-step process and first package agreed.", state: "done" },
+  { title: "Model & breakfast package designed", body: "Eight step process and first package agreed.", state: "done" },
   { title: "Conversations with schools", body: "Understanding needs, timings and distribution.", state: "active" },
   { title: "Food partners & volunteers onboarded", body: "Supply agreements, safety checks, packing team.", state: "upcoming" },
   { title: "First pilot deliveries", body: "Recorded, confirmed and reported.", state: "upcoming" },

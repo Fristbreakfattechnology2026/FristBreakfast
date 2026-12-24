@@ -127,7 +127,7 @@ function AlertsBell() {
                 <Link href="/platform/demo/settings" onClick={() => setOpen(false)} className="text-xs font-semibold text-teal-700">Configure</Link>
               </div>
               {alerts.length === 0 ? (
-                <p className="px-4 py-8 text-center text-sm text-ink-soft">All clear — nothing needs attention.</p>
+                <p className="px-4 py-8 text-center text-sm text-ink-soft">All clear. Nothing needs attention.</p>
               ) : (
                 <ul className="divide-y divide-line">
                   {alerts.map((a) => (
@@ -237,7 +237,7 @@ export function PlatformShell({ children }: { children: React.ReactNode }) {
         </header>
 
         <div className="border-b border-sun-200 bg-sun-50 px-4 py-1.5 text-center text-[0.72rem] font-medium text-sun-600 sm:px-6">
-          Demo mode · sample data stored in this browser only — not actual First Breakfast impact.
+          Demo mode · sample data stored in this browser only, not actual First Breakfast impact.
         </div>
 
         <main className="flex-1 px-4 pt-5 pb-28 sm:px-6 lg:px-8 lg:pt-8 lg:pb-12">

@@ -27,11 +27,11 @@ const at = (offset: number, time = "08:00") => `${day(offset)}T${time}:00`;
 
 export function buildSeed() {
   const products: Product[] = [
-    { id: "prd-banana", name: "Banana (seasonal fruit)", category: "Fruits", supplierId: "sup-fruit", unit: "pc", unitCost: 5, expiry: day(4), storage: "Cool, dry, ventilated", allergens: "None known", specs: "Medium, yellow-green, firm", active: true, image: "/images/fruit-cut.webp" },
+    { id: "prd-banana", name: "Banana (seasonal fruit)", category: "Fruits", supplierId: "sup-fruit", unit: "pc", unitCost: 5, expiry: day(4), storage: "Cool, dry, ventilated", allergens: "None known", specs: "Medium, yellow and green, firm", active: true, image: "/images/fruit-cut.webp" },
     { id: "prd-bar", name: "Nutty bar 30 g", category: "Nutrition bars", supplierId: "sup-bar", unit: "pc", unitCost: 12, expiry: day(90), storage: "Below 25°C", allergens: "Peanuts, tree nuts", specs: "30 g, individually wrapped", active: true, image: "/images/granola-bar.webp" },
     { id: "prd-juice", name: "Fruit juice 200 ml", category: "Juices", supplierId: "sup-juice", unit: "pack", unitCost: 10, expiry: day(60), storage: "Below 30°C, away from sun", allergens: "None known", specs: "Tetra pack with straw, no added sugar", active: true, image: "/images/juice-bottle.webp" },
-    { id: "prd-bag", name: "Paper breakfast bag", category: "Packaging", supplierId: "sup-pack", unit: "pc", unitCost: 1.5, expiry: null, storage: "Dry", allergens: "—", specs: "Kraft paper, food grade", active: true, image: "/images/volunteers-bags.webp" },
-    { id: "prd-napkin", name: "Paper napkin", category: "Other supplies", supplierId: "sup-pack", unit: "pc", unitCost: 0.5, expiry: null, storage: "Dry", allergens: "—", specs: "Single ply", active: false },
+    { id: "prd-bag", name: "Paper breakfast bag", category: "Packaging", supplierId: "sup-pack", unit: "pc", unitCost: 1.5, expiry: null, storage: "Dry", allergens: "None", specs: "Kraft paper, food grade", active: true, image: "/images/volunteers-bags.webp" },
+    { id: "prd-napkin", name: "Paper napkin", category: "Other supplies", supplierId: "sup-pack", unit: "pc", unitCost: 0.5, expiry: null, storage: "Dry", allergens: "None", specs: "Single ply", active: false },
   ];
 
   const packages: BreakfastPackage[] = [
@@ -50,7 +50,7 @@ export function buildSeed() {
   ];
 
   const suppliers: Supplier[] = [
-    { id: "sup-fruit", name: "Fresh Fruit Supplier", contact: "Supplier contact A", phone: "+91 90000 00001", email: "fruit@example.com", location: "APMC Market, Tiptur", supplyType: "paid", deliveryTerms: "Next-day delivery, before 7 pm", paymentStatus: "Up to date", products: [{ productId: "prd-banana", quotedPrice: 5.5, agreedPrice: 5 }] },
+    { id: "sup-fruit", name: "Fresh Fruit Supplier", contact: "Supplier contact A", phone: "+91 90000 00001", email: "fruit@example.com", location: "APMC Market, Tiptur", supplyType: "paid", deliveryTerms: "Delivery next day, before 7 pm", paymentStatus: "Up to date", products: [{ productId: "prd-banana", quotedPrice: 5.5, agreedPrice: 5 }] },
     { id: "sup-bar", name: "Nutrition Bar Brand", contact: "Supplier contact B", phone: "+91 90000 00002", email: "bars@example.com", location: "Tumakuru", supplyType: "discounted", deliveryTerms: "Weekly, min 200 units", paymentStatus: "Pending", products: [{ productId: "prd-bar", quotedPrice: 20, agreedPrice: 12 }] },
     { id: "sup-juice", name: "Juice Manufacturer", contact: "Supplier contact C", phone: "+91 90000 00003", email: "juice@example.com", location: "Hosur Road", supplyType: "donation", deliveryTerms: "Monthly donation batch", paymentStatus: "Up to date", products: [{ productId: "prd-juice", quotedPrice: 15, agreedPrice: 10 }] },
     { id: "sup-pack", name: "Packaging Supplier", contact: "Supplier contact D", phone: "+91 90000 00004", email: "pack@example.com", location: "Chickpet", supplyType: "paid", deliveryTerms: "On order, 2 days", paymentStatus: "Up to date", products: [{ productId: "prd-bag", quotedPrice: 2, agreedPrice: 1.5 }, { productId: "prd-napkin", quotedPrice: 0.6, agreedPrice: 0.5 }] },
@@ -65,7 +65,7 @@ export function buildSeed() {
   ];
 
   const schools: School[] = [
-    { id: "sch-a", name: "School A", address: "Gandhinagar", area: "Gandhinagar", contactName: "Coordinator A", principal: "Principal A", phone: "+91 80000 00001", email: "schoola@example.org", studentsNeedingSupport: 120, preferredQty: 100, deliveryDays: ["Mon", "Wed", "Fri"], instructions: "Gate 2, hand over to the staff room by 7:45 am", status: "Active", firstEngaged: day(-60), region: "Tiptur", notes: [{ id: "n1", at: at(-55, "11:00"), author: "Demo Admin", text: "First meeting with principal — keen to start with Class 4–7." }] },
+    { id: "sch-a", name: "School A", address: "Gandhinagar", area: "Gandhinagar", contactName: "Coordinator A", principal: "Principal A", phone: "+91 80000 00001", email: "schoola@example.org", studentsNeedingSupport: 120, preferredQty: 100, deliveryDays: ["Mon", "Wed", "Fri"], instructions: "Gate 2, hand over to the staff room by 7:45 am", status: "Active", firstEngaged: day(-60), region: "Tiptur", notes: [{ id: "n1", at: at(-55, "11:00"), author: "Demo Admin", text: "First meeting with principal, keen to start with Class 4 to 7." }] },
     { id: "sch-b", name: "School B", address: "Halepalya Main Road", area: "Halepalya", contactName: "Coordinator B", principal: "Principal B", phone: "+91 80000 00002", email: "schoolb@example.org", studentsNeedingSupport: 90, preferredQty: 100, deliveryDays: ["Tue", "Thu"], instructions: "Call coordinator on arrival", status: "Active", firstEngaged: day(-50), region: "Tiptur", notes: [] },
     { id: "sch-c", name: "School C", address: "Near Tiptur railway station", area: "Station Road", contactName: "Coordinator C", principal: "Principal C", phone: "+91 80000 00003", email: "schoolc@example.org", studentsNeedingSupport: 110, preferredQty: 100, deliveryDays: ["Mon", "Thu"], instructions: "Deliver to the kitchen entrance", status: "Active", firstEngaged: day(-45), region: "Tiptur", notes: [] },
     { id: "sch-d", name: "School D", address: "Nonavinakere", area: "Nonavinakere", contactName: "Principal D", principal: "Principal D", phone: "+91 80000 00004", email: "schoold@example.org", studentsNeedingSupport: 150, preferredQty: 0, deliveryDays: [], instructions: "", status: "Assessment in progress", firstEngaged: day(-20), region: "Tiptur", notes: [] },
@@ -74,7 +74,7 @@ export function buildSeed() {
   ];
 
   const volunteers: Volunteer[] = [
-    { id: "vol-1", name: "Volunteer Riya", email: "riya@example.com", phone: "+91 98000 00001", area: "Gandhinagar", availability: ["Saturdays", "Weekday mornings"], preferred: ["Packing", "Delivery"], skills: "Two-wheeler, Kannada", registeredAt: day(-40), status: "Active", safeguardingApproved: true },
+    { id: "vol-1", name: "Volunteer Riya", email: "riya@example.com", phone: "+91 98000 00001", area: "Gandhinagar", availability: ["Saturdays", "Weekday mornings"], preferred: ["Packing", "Delivery"], skills: "Scooter, Kannada", registeredAt: day(-40), status: "Active", safeguardingApproved: true },
     { id: "vol-2", name: "Volunteer Sanjay", email: "sanjay@example.com", phone: "+91 98000 00002", area: "Malleshwaram", availability: ["Weekday mornings"], preferred: ["Delivery"], skills: "Car available", registeredAt: day(-38), status: "Active", safeguardingApproved: true },
     { id: "vol-3", name: "Volunteer Meera", email: "meera@example.com", phone: "+91 98000 00003", area: "Kodi Circle", availability: ["Weekday evenings", "Sundays"], preferred: ["Packing", "Quality checks"], skills: "Food safety training", registeredAt: day(-35), status: "Active", safeguardingApproved: false },
     { id: "vol-4", name: "Volunteer Arjun", email: "arjun@example.com", phone: "+91 98000 00004", area: "B.H. Road", availability: ["Saturdays"], preferred: ["Food collection", "Packing"], skills: "Logistics", registeredAt: day(-30), status: "Active", safeguardingApproved: false },
@@ -142,12 +142,12 @@ export function buildSeed() {
       dispatched: d.dispatched,
       delivered: d.delivered,
       volunteerId: d.vol,
-      vehicle: d.vol === "vol-2" ? "Car" : "Two-wheeler + cargo box",
+      vehicle: d.vol === "vol-2" ? "Car" : "Scooter with cargo box",
       dispatchTime: "07:10",
       status,
       confirmedBy: confirmed ? "School coordinator" : "",
       confirmedAt: confirmed ? at(d.off, "07:50") : null,
-      issue: status === "Partially delivered" ? "8 packages short — damaged bananas removed at handover" : "",
+      issue: status === "Partially delivered" ? "8 packages short. Damaged bananas removed at handover." : "",
       comments: "",
       history: [{ status: "Planned", at: at(d.off - 2), by: "Ops Coordinator" }, { status: "Dispatched", at: at(d.off, "07:10"), by: "Ops Coordinator" }, ...(confirmed ? [{ status, at: at(d.off, "07:50"), by: "Ops Coordinator" }] : [])],
     };
@@ -172,7 +172,7 @@ export function buildSeed() {
     ...batches.filter((b) => b.status === "Completed").slice(-4).map((b, i): Activity => ({
       id: `ACT-${401 + i}`,
       type: "Packing",
-      title: `Packing — ${schools.find((s) => s.id === b.schoolId)!.name}`,
+      title: `Packing: ${schools.find((s) => s.id === b.schoolId)!.name}`,
       date: b.date,
       start: "17:00",
       end: "18:30",
@@ -181,16 +181,16 @@ export function buildSeed() {
       assignments: [{ volunteerId: "vol-3", attended: true, hours: 1.5 }, { volunteerId: "vol-4", attended: true, hours: 1.5 }],
       notified: true,
     })),
-    { id: "ACT-409", type: "Packing", title: "Packing — School C", date: day(0), start: "17:00", end: "18:30", location: "Community hall, Gandhinagar, Tiptur", batchId: "PB-208", assignments: [{ volunteerId: "vol-3", attended: null, hours: 0 }, { volunteerId: "vol-4", attended: null, hours: 0 }], notified: false },
+    { id: "ACT-409", type: "Packing", title: "Packing: School C", date: day(0), start: "17:00", end: "18:30", location: "Community hall, Gandhinagar, Tiptur", batchId: "PB-208", assignments: [{ volunteerId: "vol-3", attended: null, hours: 0 }, { volunteerId: "vol-4", attended: null, hours: 0 }], notified: false },
     { id: "ACT-410", type: "Food collection", title: "Collect juice donation", date: day(3), start: "10:00", end: "11:30", location: "Hosur Road", batchId: null, assignments: [{ volunteerId: "vol-4", attended: null, hours: 0 }], notified: false },
   ];
 
   const expenses: Expense[] = [
-    { id: "EXP-1", date: day(-9), category: "Product purchases", amount: 2000, description: "Bananas — PO-1001", schoolId: null, supplierId: "sup-fruit", fundingSource: "Founder contribution", poId: "PO-1001" },
-    { id: "EXP-2", date: day(-11), category: "Packaging", amount: 1650, description: "Paper bags — PO-1004", schoolId: null, supplierId: "sup-pack", fundingSource: "Founder contribution", poId: "PO-1004" },
-    { id: "EXP-3", date: day(-5), category: "Product purchases", amount: 2000, description: "Bananas — market purchase", schoolId: null, supplierId: "sup-fruit", fundingSource: "Community donations" },
-    { id: "EXP-4", date: day(-8), category: "Transport", amount: 600, description: "Fuel for deliveries — week 1", schoolId: null, supplierId: null, fundingSource: "Founder contribution" },
-    { id: "EXP-5", date: day(-3), category: "Transport", amount: 450, description: "Fuel for deliveries — week 2", schoolId: null, supplierId: null, fundingSource: "Community donations" },
+    { id: "EXP-1", date: day(-9), category: "Product purchases", amount: 2000, description: "Bananas, PO 1001", schoolId: null, supplierId: "sup-fruit", fundingSource: "Founder contribution", poId: "PO-1001" },
+    { id: "EXP-2", date: day(-11), category: "Packaging", amount: 1650, description: "Paper bags, PO 1004", schoolId: null, supplierId: "sup-pack", fundingSource: "Founder contribution", poId: "PO-1004" },
+    { id: "EXP-3", date: day(-5), category: "Product purchases", amount: 2000, description: "Bananas, market purchase", schoolId: null, supplierId: "sup-fruit", fundingSource: "Community donations" },
+    { id: "EXP-4", date: day(-8), category: "Transport", amount: 600, description: "Fuel for deliveries, week 1", schoolId: null, supplierId: null, fundingSource: "Founder contribution" },
+    { id: "EXP-5", date: day(-3), category: "Transport", amount: 450, description: "Fuel for deliveries, week 2", schoolId: null, supplierId: null, fundingSource: "Community donations" },
     { id: "EXP-6", date: day(-7), category: "Storage", amount: 300, description: "Hall rental for packing", schoolId: null, supplierId: null, fundingSource: "Founder contribution" },
     { id: "EXP-7", date: day(-4), category: "Volunteer events", amount: 250, description: "Refreshments for packing volunteers", schoolId: null, supplierId: null, fundingSource: "Community donations" },
   ];
@@ -202,7 +202,7 @@ export function buildSeed() {
 
   const feedback: Feedback[] = [
     { id: "FB-1", schoolId: "sch-a", date: day(-6), rating: 5, comment: "Students were very happy. Delivery on time." },
-    { id: "FB-2", schoolId: "sch-b", date: day(-3), rating: 4, comment: "Good — could we get it 10 minutes earlier?" },
+    { id: "FB-2", schoolId: "sch-b", date: day(-3), rating: 4, comment: "Good. Could we get it 10 minutes earlier?" },
     { id: "FB-3", schoolId: "sch-c", date: day(-3), rating: 3, comment: "Some bananas were bruised." },
   ];
 
@@ -214,7 +214,7 @@ export function buildSeed() {
 
   const settings: Settings = {
     countingMethod:
-      "Students reached = for each school, the highest school-confirmed number of breakfasts delivered on a single day, summed across schools. Repeat deliveries to the same school are not double-counted.",
+      "Students reached = for each school, the highest number confirmed by the school of breakfasts delivered on a single day, summed across schools. Repeat deliveries to the same school are not double-counted.",
     notifications: {
       request_submitted: true,
       request_confirmed: true,

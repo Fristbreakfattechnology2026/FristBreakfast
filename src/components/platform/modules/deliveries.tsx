@@ -30,11 +30,11 @@ function DeliveryDetail({ d, onClose }: { d: Delivery | null; onClose: () => voi
           <StatusBadge status={d.status} />
           <dl className="grid grid-cols-2 gap-2">
             <KV label="Planned">{d.planned}</KV>
-            <KV label="Dispatched">{d.dispatched ?? "—"}</KV>
-            <KV label="Delivered (confirmed)">{d.delivered ?? "—"}</KV>
-            <KV label="Dispatch time">{d.dispatchTime ?? "—"}</KV>
+            <KV label="Dispatched">{d.dispatched ?? "Not set"}</KV>
+            <KV label="Delivered (confirmed)">{d.delivered ?? "Not set"}</KV>
+            <KV label="Dispatch time">{d.dispatchTime ?? "Not set"}</KV>
             <KV label="Driver / volunteer">{lookup.volunteer(d.volunteerId)?.name ?? "Not assigned"}</KV>
-            <KV label="Vehicle">{d.vehicle || "—"}</KV>
+            <KV label="Vehicle">{d.vehicle || "Not set"}</KV>
           </dl>
           <p className="flex gap-2 rounded-xl bg-[#F3F8F7] p-3 text-sm text-ink-soft">
             <MapPin className="mt-0.5 size-4 shrink-0 text-teal-600" />
@@ -46,10 +46,10 @@ function DeliveryDetail({ d, onClose }: { d: Delivery | null; onClose: () => voi
             <div className="grid gap-3 rounded-xl ring-1 ring-line p-4">
               <p className="text-sm font-semibold">Assign & dispatch</p>
               <div className="grid grid-cols-2 gap-3">
-                <F label="Driver / volunteer" hint="Safeguarding-approved only">
+                <F label="Driver / volunteer" hint="Safeguarding approved only">
                   <Choice value={d.volunteerId ?? ""} onChange={(v) => update(d.id, { volunteerId: v || null })} placeholder="Choose" options={drivers.map((v) => ({ value: v.id, label: v.name }))} />
                 </F>
-                <F label="Vehicle"><TextInput value={d.vehicle} onChange={(e) => update(d.id, { vehicle: e.target.value })} placeholder="e.g. Two-wheeler" /></F>
+                <F label="Vehicle"><TextInput value={d.vehicle} onChange={(e) => update(d.id, { vehicle: e.target.value })} placeholder="e.g. Scooter" /></F>
                 <F label="Quantity dispatched"><TextInput type="number" inputMode="numeric" placeholder={String(d.planned)} value={qty} onChange={(e) => setQty(e.target.value === "" ? "" : Number(e.target.value))} /></F>
                 <F label="Dispatch time"><TextInput type="time" value={time} onChange={(e) => setTime(e.target.value)} /></F>
               </div>
@@ -67,10 +67,10 @@ function DeliveryDetail({ d, onClose }: { d: Delivery | null; onClose: () => voi
               <F label="Shortage or issue"><TextInput value={conf.issue} onChange={(e) => setConf((c) => ({ ...c, issue: e.target.value }))} /></F>
               <F label="Comments"><TextArea rows={2} value={conf.comments} onChange={(e) => setConf((c) => ({ ...c, comments: e.target.value }))} /></F>
               <div className="grid gap-2 sm:grid-cols-2">
-                <Button onClick={() => report(confirm(d.id, { ...conf, delivered: conf.delivered === "" ? d.dispatched! : conf.delivered, failed: false }), "Delivery confirmed — dashboard updated") && onClose()}>
+                <Button onClick={() => report(confirm(d.id, { ...conf, delivered: conf.delivered === "" ? d.dispatched! : conf.delivered, failed: false }), "Delivery confirmed. Dashboard updated.") && onClose()}>
                   <CheckCircle2 /> Confirm received
                 </Button>
-                <Button variant="secondary" onClick={() => report(confirm(d.id, { ...conf, delivered: 0, failed: true, issue: conf.issue || "Delivery failed" }), "Recorded as failed — request returned for re-planning") && onClose()}>
+                <Button variant="secondary" onClick={() => report(confirm(d.id, { ...conf, delivered: 0, failed: true, issue: conf.issue || "Delivery failed" }), "Recorded as failed. Request returned for replanning.") && onClose()}>
                   <XCircle /> Mark failed
                 </Button>
               </div>
@@ -120,7 +120,7 @@ export function DeliveriesModule() {
     <>
       <PageHeader
         title="Deliveries"
-        description="Only school-confirmed deliveries count towards impact."
+        description="Only deliveries confirmed by the school count towards impact."
         actions={<ExportButton filename="deliveries.csv" rows={() => deliveries.map((d) => ({ id: d.id, date: d.date, school: lookup.school(d.schoolId)?.name, planned: d.planned, dispatched: d.dispatched, delivered: d.delivered, status: d.status, confirmed_by: d.confirmedBy, issue: d.issue }))} />}
       />
       <Segmented
@@ -154,13 +154,13 @@ export function DeliveriesModule() {
                     {[["Planned", d.planned], ["Dispatched", d.dispatched], ["Received", d.delivered]].map(([l, v]) => (
                       <span key={l as string} className="rounded-xl bg-[#F3F8F7] py-2">
                         <span className="block text-[0.68rem] text-ink-soft">{l}</span>
-                        <span className={cn("block text-lg font-extrabold tabular-nums", l === "Received" && v !== null && (v as number) < d.planned ? "text-orange-700" : "text-teal-950")}>{v ?? "—"}</span>
+                        <span className={cn("block text-lg font-extrabold tabular-nums", l === "Received" && v !== null && (v as number) < d.planned ? "text-orange-700" : "text-teal-950")}>{v ?? "Not set"}</span>
                       </span>
                     ))}
                   </span>
                   <span className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft">
                     <span className="inline-flex items-center gap-1"><User className="size-3.5" />{lookup.volunteer(d.volunteerId)?.name ?? "Unassigned"}</span>
-                    <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />{d.dispatchTime ?? "—"}</span>
+                    <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />{d.dispatchTime ?? "Not set"}</span>
                     {d.vehicle && <span className="inline-flex items-center gap-1"><Truck className="size-3.5" />{d.vehicle}</span>}
                   </span>
                   {overdue && <span className="mt-3 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800">Confirmation overdue</span>}

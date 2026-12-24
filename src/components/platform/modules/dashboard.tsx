@@ -54,7 +54,7 @@ export function DashboardModule() {
         <Stat label="Active schools" value={m.activeSchools} icon={Building2} />
         <Stat label="Breakfasts planned" value={m.planned} hint="Open + delivered requests" icon={ClipboardList} />
         <Stat label="Packed" value={m.prepared} icon={Package} />
-        <Stat label="Delivered" value={m.delivered} hint="School-confirmed" tone="brand" icon={Truck} />
+        <Stat label="Delivered" value={m.delivered} hint="Confirmed by the school" tone="brand" icon={Truck} />
         <Stat label="Volunteer hours" value={m.volunteerHours} hint={`${volunteers.filter((v) => v.status === "Active").length} active volunteers`} icon={Users} />
         {showFinance ? (
           <Stat label="Total expenditure" value={inr(m.totalExpenditure)} hint={m.costPerBreakfast ? `₹${m.costPerBreakfast.toFixed(1)} per breakfast` : undefined} icon={Wallet} />

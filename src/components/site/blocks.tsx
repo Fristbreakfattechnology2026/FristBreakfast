@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/primitives";
 import { modelSteps } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { cn, keepTogether } from "@/lib/utils";
 import { Reveal } from "./motion";
 
 /** Photo with consistent rounding + optional caption chip. */
@@ -61,7 +61,7 @@ export function PageHero({
         <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-teal-200 ring-1 ring-white/15 backdrop-blur">
           <span className="size-1.5 rounded-full bg-sun-400" /> {eyebrow}
         </p>
-        <h1 className="t-h1 mt-5 max-w-3xl !text-white">{title}</h1>
+        <h1 className="t-h1 mt-5 max-w-3xl !text-white">{keepTogether(title)}</h1>
         {lead && <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-teal-100 sm:text-lg">{lead}</p>}
         {children && <div className="mt-8">{children}</div>}
         </div>
@@ -89,7 +89,7 @@ export function CtaBand({
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-teal-950 via-teal-900/90 to-teal-900/50" />
             <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
               <div>
-                <h2 className="t-h2 !text-white">{title}</h2>
+                <h2 className="t-h2 !text-white">{keepTogether(title)}</h2>
                 <p className="mt-4 max-w-xl text-lg text-teal-100">{body}</p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
@@ -133,7 +133,7 @@ export function SectionIntro({ eyebrow, title, lead, center, inverted }: { eyebr
   return (
     <div className={cn("max-w-2xl", center && "mx-auto text-center")}>
       <Eyebrow className={cn(center && "justify-center", inverted && "!text-teal-300")}>{eyebrow}</Eyebrow>
-      <h2 className={cn("t-h2 mt-4", inverted && "!text-white")}>{title}</h2>
+      <h2 className={cn("t-h2 mt-4", inverted && "!text-white")}>{keepTogether(title)}</h2>
       {lead && <p className={cn("t-lead mt-4", inverted && "!text-teal-100")}>{lead}</p>}
     </div>
   );

@@ -4,7 +4,7 @@ import { PageHero } from "@/components/site/blocks";
 export const metadata: Metadata = { title: "Privacy notice" };
 
 const items = [
-  { h: "What we collect", p: "Only what you give us in our forms: your name, contact details, organisation and message. For schools, we collect school-level figures only." },
+  { h: "What we collect", p: "Only what you give us in our forms: your name, contact details, organisation and message. For schools, we collect figures for the whole school only." },
   { h: "What we never collect", p: "We do not collect individual students' names, phone numbers, photographs or personal circumstances, and we do not create student profiles." },
   { h: "Why we use it", p: "To respond to your enquiry, coordinate volunteering and partnerships, and run breakfast operations." },
   { h: "Who can see it", p: "Only authorised First Breakfast team members, each with an individual login and only the access their role requires." },

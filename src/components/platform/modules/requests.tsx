@@ -36,7 +36,7 @@ export function NewRequestModal({ open, onClose, schoolId }: { open: boolean; on
   const submit = (allowDuplicate = false) => {
     const r = createRequest(form, { allowDuplicate });
     if (!r.ok && r.error.startsWith("Possible duplicate")) return setDupWarning(r.error);
-    if (report(r, "Request submitted — the operations coordinator has been notified.")) {
+    if (report(r, "Request submitted. The operations coordinator has been notified.")) {
       setForm(blank);
       onClose();
     }
@@ -47,7 +47,7 @@ export function NewRequestModal({ open, onClose, schoolId }: { open: boolean; on
       open={open}
       onClose={onClose}
       title="New breakfast request"
-      description="Enter on behalf of a school. School-level numbers only."
+      description="Enter on behalf of a school. Whole school numbers only."
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>Cancel</Button>
@@ -111,8 +111,8 @@ function RequestDetail({ req, onClose, onPlan }: { req: BreakfastRequest | null;
           <dl className="grid grid-cols-2 gap-2">
             <KV label="Package">{lookup.pkg(req.packageId)?.name}</KV>
             <KV label="Area">{school?.area}</KV>
-            <KV label="Special requirements">{req.special || "—"}</KV>
-            <KV label="Comments">{req.comments || "—"}</KV>
+            <KV label="Special requirements">{req.special || "Not set"}</KV>
+            <KV label="Comments">{req.comments || "Not set"}</KV>
           </dl>
           <div className="rounded-xl ring-1 ring-line">
             <p className="border-b border-line px-4 py-2.5 text-sm font-semibold">Stock check</p>
@@ -129,7 +129,7 @@ function RequestDetail({ req, onClose, onPlan }: { req: BreakfastRequest | null;
             </ul>
             {reqs.some((r) => r.shortage) && (
               <Link href="/platform/demo/suppliers" className="flex items-center justify-between border-t border-line bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-800">
-                Shortage — raise a purchase request <ArrowRight className="size-4" />
+                Shortage: raise a purchase request <ArrowRight className="size-4" />
               </Link>
             )}
           </div>

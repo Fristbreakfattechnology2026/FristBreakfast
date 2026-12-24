@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "About us" };
 const values = [
   { icon: HeartHandshake, title: "Dignity first", body: "Breakfast is offered with respect. We never single out individual children." },
   { icon: Eye, title: "Transparency", body: "We publish verified numbers and explain how every figure is counted." },
-  { icon: Users, title: "Community-powered", body: "Schools, volunteers and partners shape the work alongside us." },
+  { icon: Users, title: "Powered by community", body: "Schools, volunteers and partners shape the work alongside us." },
   { icon: ShieldCheck, title: "Safety & care", body: "Food safety, safeguarding and privacy are designed in from day one." },
   { icon: Scale, title: "Responsible growth", body: "We expand only when the model is proven and sustainable." },
   { icon: Leaf, title: "Low waste", body: "We plan quantities carefully and record wastage so we can reduce it." },
@@ -146,7 +146,7 @@ export default function AboutPage() {
           <SectionHeading eyebrow="Our commitment" title="Responsible and transparent operations" align="center" />
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {[
-              "We collect school-level figures only, never individual student profiles.",
+              "We collect figures for each school as a whole, never individual student profiles.",
               "We count a breakfast only after the school confirms delivery.",
               "We publish how costs and reach are calculated.",
               "We make no claims about registration or tax benefits until confirmed.",

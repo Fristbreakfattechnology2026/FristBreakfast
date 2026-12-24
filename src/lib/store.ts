@@ -193,7 +193,7 @@ export const useStore = create<State>()(
           };
           const school = get().schools.find((s) => s.id === r.schoolId);
           const activity: Activity = {
-            id: uid("ACT"), type: "Packing", title: `Packing — ${school?.name ?? ""}`, date, start: "17:00", end: "18:30",
+            id: uid("ACT"), type: "Packing", title: `Packing: ${school?.name ?? ""}`, date, start: "17:00", end: "18:30",
             location: "Community hall", batchId: id, assignments: volunteerIds.map((v) => ({ volunteerId: v, attended: null, hours: 0 })), notified: false,
           };
           set((s) => ({ batches: [batch, ...s.batches], activities: [activity, ...s.activities] }));
@@ -321,7 +321,7 @@ export const useStore = create<State>()(
             patch.invoiceNo = invoiceNo || po.invoiceNo;
             const amount = po.items.reduce((a, i) => a + i.qty * i.unitPrice, 0);
             const cat = s.products.find((p) => p.id === po.items[0]?.productId)?.category === "Packaging" ? "Packaging" : "Product purchases";
-            set((st) => ({ expenses: [{ id: uid("EXP"), date: day(0), category: cat, amount, description: `Supplier payment — ${id}`, schoolId: null, supplierId: po.supplierId, fundingSource: "Operating funds", poId: id }, ...st.expenses] }));
+            set((st) => ({ expenses: [{ id: uid("EXP"), date: day(0), category: cat, amount, description: `Supplier payment: ${id}`, schoolId: null, supplierId: po.supplierId, fundingSource: "Operating funds", poId: id }, ...st.expenses] }));
           }
           set((st) => ({ purchaseOrders: st.purchaseOrders.map((x) => (x.id === id ? { ...x, ...patch } : x)) }));
           log(`Purchase order → ${next}`, "purchase_order", id);

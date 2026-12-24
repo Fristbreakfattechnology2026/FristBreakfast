@@ -25,7 +25,7 @@ export function EnquiriesModule() {
         actions={<ExportButton filename="enquiries.csv" rows={() => enquiries.map((e) => ({ id: e.id, type: e.type, name: e.name, email: e.email, phone: e.phone, organisation: e.org, message: e.message, status: e.status, received: e.createdAt }))} />}
       />
       <Segmented className="mb-4" value={type} onChange={setType} options={["All", ...ENQUIRY_TYPES].map((t) => ({ value: t, label: t, count: t === "All" ? enquiries.filter((e) => e.status === "New").length : undefined }))} />
-      {list.length === 0 ? <EmptyState title="No enquiries yet" body="Submit a form on the public website — it lands here." /> : (
+      {list.length === 0 ? <EmptyState title="No enquiries yet" body="Submit a form on the public website and it lands here." /> : (
         <ul className="grid gap-3 lg:grid-cols-2">
           {list.map((e) => (
             <li key={e.id} className="rounded-2xl bg-white p-5 ring-1 ring-line">
@@ -36,7 +36,7 @@ export function EnquiriesModule() {
                   <p className="text-xs text-ink-soft">{fmtDateTime(e.createdAt)}</p>
                 </div>
               </div>
-              <p className="mt-3 text-sm text-ink">{e.message || "—"}</p>
+              <p className="mt-3 text-sm text-ink">{e.message || "Not set"}</p>
               {Object.keys(e.details).length > 0 && <p className="mt-2 text-xs text-ink-soft">{Object.entries(e.details).map(([k, v]) => `${k}: ${v}`).join(" · ")}</p>}
               <div className="mt-3 flex flex-wrap gap-3 text-sm">
                 <a href={`mailto:${e.email}`} className="inline-flex items-center gap-1.5 font-semibold text-teal-700"><Mail className="size-4" />{e.email}</a>
@@ -91,18 +91,18 @@ export function SettingsModule() {
               </ul>
             </section>
           ))}
-          <p className="rounded-2xl bg-teal-50 p-4 text-sm text-ink-soft lg:col-span-2">Notifications are sent by email in production (Resend / Amazon SES). Keep them few — the team turns off anything noisy here.</p>
+          <p className="rounded-2xl bg-teal-50 p-4 text-sm text-ink-soft lg:col-span-2">Notifications are sent by email through Brevo. Keep them few: the team turns off anything noisy here.</p>
         </div>
       )}
 
       {tab === "reporting" && (
         <div className="grid max-w-2xl gap-4 rounded-2xl bg-white p-5 ring-1 ring-line">
-          <F label="Students-reached counting method" hint="Shown on every impact report and the public transparency page.">
+          <F label="Students reached counting method" hint="Shown on every impact report and the public transparency page.">
             <TextArea rows={4} value={method} onChange={(e) => setMethod(e.target.value)} />
           </F>
           <div className="grid grid-cols-2 gap-3">
-            <F label="Cost-spike alert threshold (%)"><TextInput type="number" min={1} value={settings.costSpikeThreshold} onChange={(e) => update({ costSpikeThreshold: Number(e.target.value) })} /></F>
-            <F label="Low-stock look-ahead (days)"><TextInput type="number" min={1} value={settings.lowStockDays} onChange={(e) => update({ lowStockDays: Number(e.target.value) })} /></F>
+            <F label="Cost spike alert threshold (%)"><TextInput type="number" min={1} value={settings.costSpikeThreshold} onChange={(e) => update({ costSpikeThreshold: Number(e.target.value) })} /></F>
+            <F label="Low stock warning (days ahead)"><TextInput type="number" min={1} value={settings.lowStockDays} onChange={(e) => update({ lowStockDays: Number(e.target.value) })} /></F>
           </div>
           <button className="h-11 cursor-pointer justify-self-start rounded-full bg-teal-900 px-5 text-sm font-semibold text-white" onClick={() => { update({ countingMethod: method }); toast.success("Reporting rules saved"); }}>Save</button>
         </div>

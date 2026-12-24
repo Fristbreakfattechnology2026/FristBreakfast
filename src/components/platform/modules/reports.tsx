@@ -33,7 +33,7 @@ export function ReportsModule() {
     { metric: "Volunteer hours", value: m.volunteerHours },
     { metric: "Delivery completion rate (%)", value: m.completionRate !== null ? (m.completionRate * 100).toFixed(0) : "" },
     { metric: "Food wastage (items)", value: m.wastage },
-    { metric: "Average school feedback (1–5)", value: m.avgRating ? m.avgRating.toFixed(1) : "" },
+    { metric: "Average school feedback (1 to 5)", value: m.avgRating ? m.avgRating.toFixed(1) : "" },
   ];
   const funnel = [
     { label: "Planned", v: m.planned, note: "Never counted as impact" },
@@ -50,7 +50,7 @@ export function ReportsModule() {
         description="Generated automatically from verified operational records."
         actions={
           <>
-            <Button variant="secondary" size="sm" onClick={() => { downloadCSV(`impact-${period.from}-to-${period.to}.csv`, [...rows, ...m.perSchool.map((p) => ({ metric: `Delivered — ${lookup.school(p.schoolId)?.name}`, value: p.delivered }))]); toast.success("Report exported (opens in Excel)"); }}>Excel / CSV</Button>
+            <Button variant="secondary" size="sm" onClick={() => { downloadCSV(`impact-${period.from}-to-${period.to}.csv`, [...rows, ...m.perSchool.map((p) => ({ metric: `Delivered: ${lookup.school(p.schoolId)?.name}`, value: p.delivered }))]); toast.success("Report exported (opens in Excel)"); }}>Excel / CSV</Button>
             <Button size="sm" onClick={() => window.print()}><Printer /> PDF</Button>
           </>
         }
@@ -65,16 +65,16 @@ export function ReportsModule() {
           </div>
         )}
       </div>
-      <p className="mb-4 text-sm text-ink-soft">Period: <strong className="text-teal-950">{fmtDate(period.from)} – {fmtDate(period.to)}</strong></p>
+      <p className="mb-4 text-sm text-ink-soft">Period: <strong className="text-teal-950">{fmtDate(period.from)} to {fmtDate(period.to)}</strong></p>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Breakfasts delivered" value={m.delivered} hint="School-confirmed only" tone="brand" />
+        <Stat label="Breakfasts delivered" value={m.delivered} hint="Confirmed by the school only" tone="brand" />
         <Stat label="Schools served" value={m.schoolsServed} />
         <Stat label="Students reached" value={m.studentsReached} hint="Agreed counting method" />
-        <Stat label="Cost per breakfast" value={m.costPerBreakfast ? `₹${m.costPerBreakfast.toFixed(1)}` : "—"} />
+        <Stat label="Cost per breakfast" value={m.costPerBreakfast ? `₹${m.costPerBreakfast.toFixed(1)}` : "Not set"} />
         <Stat label="Volunteer hours" value={m.volunteerHours} />
         <Stat label="Donated value" value={inr(m.donatedValue)} />
-        <Stat label="Delivery completion" value={m.completionRate !== null ? `${Math.round(m.completionRate * 100)}%` : "—"} />
+        <Stat label="Delivery completion" value={m.completionRate !== null ? `${Math.round(m.completionRate * 100)}%` : "Not set"} />
         <Stat label="Food wastage" value={m.wastage} hint={m.avgRating ? `Feedback ${m.avgRating.toFixed(1)}/5 (${m.feedbackCount})` : undefined} tone={m.wastage > 0 ? "warn" : "default"} />
       </div>
 
@@ -106,7 +106,7 @@ export function ReportsModule() {
       </div>
 
       <section className="mt-4 rounded-2xl bg-teal-50 p-5 text-sm text-ink-soft ring-1 ring-teal-100">
-        <p className="font-bold text-teal-950">Student reach — counting method</p>
+        <p className="font-bold text-teal-950">Student reach: counting method</p>
         <p className="mt-1">{countingMethod}</p>
       </section>
     </>

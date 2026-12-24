@@ -139,7 +139,7 @@ function SchoolForm() {
         <Field label="Official email" required><Input type="email" required autoComplete="email" /></Field>
         <Field label="Phone"><Input type="tel" inputMode="tel" autoComplete="tel" /></Field>
       </Row>
-      <Field label="Approximate number of students who may need breakfast" hint="School-level estimate only. Please don't share any individual student details.">
+      <Field label="Approximate number of students who may need breakfast" hint="An estimate for the whole school only. Please don't share any individual student details.">
         <Input type="number" min={0} inputMode="numeric" />
       </Field>
       <Field label="What would you like to discuss?"><Textarea placeholder="Timings, preferred days, distribution…" /></Field>
@@ -170,7 +170,7 @@ function VolunteerForm() {
 function PartnerForm({ kind }: { kind: "food" | "csr" | "mentor" }) {
   const types = {
     food: ["Fruit supplier", "Juice manufacturer", "Snack / nutrition brand", "Local food distributor", "Other"],
-    csr: ["Funding partnership", "Product donation", "Employee volunteering", "Long-term partnership"],
+    csr: ["Funding partnership", "Product donation", "Employee volunteering", "Long term partnership"],
     mentor: ["Operations", "Nutrition", "Food safety", "Technology", "Fundraising & governance"],
   }[kind];
   const label = { food: "Partnership type", csr: "How would you like to help?", mentor: "Area of expertise" }[kind];
@@ -193,10 +193,10 @@ function PartnerForm({ kind }: { kind: "food" | "csr" | "mentor" }) {
 /* ---------- Tabbed container ---------- */
 
 const tabs = [
-  { id: "schools", label: "Schools", icon: Building2, title: "For schools", lead: "Request a conversation, register interest or share your school-level breakfast requirements.", form: <SchoolForm /> },
-  { id: "volunteer", label: "Volunteers", icon: Users, title: "For volunteers", lead: "Tell us when you're free and what you'd like to do. Volunteers visiting schools follow our safeguarding and school-approval process.", form: <VolunteerForm /> },
+  { id: "schools", label: "Schools", icon: Building2, title: "For schools", lead: "Request a conversation, register interest or share your school's breakfast requirements.", form: <SchoolForm /> },
+  { id: "volunteer", label: "Volunteers", icon: Users, title: "For volunteers", lead: "Tell us when you're free and what you'd like to do. Volunteers visiting schools follow our safeguarding and school approval process.", form: <VolunteerForm /> },
   { id: "partner", label: "Food partners", icon: Store, title: "For food partners", lead: "Fruit suppliers, juice manufacturers, snack and nutrition brands, and local distributors.", form: <PartnerForm kind="food" /> },
-  { id: "csr", label: "Corporate / CSR", icon: HeartHandshake, title: "For corporate & CSR partners", lead: "Funding, product donations, employee volunteering and long-term partnerships.", form: <PartnerForm kind="csr" /> },
+  { id: "csr", label: "Corporate / CSR", icon: HeartHandshake, title: "For corporate & CSR partners", lead: "Funding, product donations, employee volunteering and long term partnerships.", form: <PartnerForm kind="csr" /> },
   { id: "mentors", label: "Mentors", icon: Lightbulb, title: "For mentors & advisors", lead: "Help us get operations, nutrition, food safety, technology and governance right.", form: <PartnerForm kind="mentor" /> },
 ] as const;
 
@@ -222,8 +222,8 @@ export function GetInvolvedTabs() {
       {tabs.map((t) => (
         <span key={t.id} id={t.id} className="absolute -top-28" aria-hidden />
       ))}
-      <div className="-mx-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0">
-        <div role="tablist" aria-label="Ways to get involved" className="inline-flex gap-1 rounded-full bg-white p-1.5 ring-1 ring-line">
+      <div>
+        <div role="tablist" aria-label="Ways to get involved" className="grid grid-cols-2 gap-1 rounded-3xl bg-white p-1.5 ring-1 ring-line sm:inline-flex sm:rounded-full">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -236,7 +236,7 @@ export function GetInvolvedTabs() {
                 history.replaceState(null, "", `#${t.id}`);
               }}
               className={cn(
-                "relative flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors",
+                "relative flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors last:col-span-2 sm:justify-start sm:px-4",
                 active === t.id ? "text-white" : "text-ink-soft hover:text-teal-900",
               )}
             >

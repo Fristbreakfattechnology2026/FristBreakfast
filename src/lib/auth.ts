@@ -5,7 +5,7 @@ import { can, type Module } from "@/lib/domain/logic";
 import type { Role } from "@/lib/domain/types";
 
 export const PLATFORM_ROLES: Role[] = ["super_admin", "management", "ops", "volunteer_coord", "finance"];
-/** Roles that must use two-step verification (authenticator app) on every sign-in. */
+/** Roles that must use two step verification (authenticator app) on every sign in. */
 export const MFA_ROLES: Role[] = ["super_admin", "management"];
 
 export type Viewer = {
@@ -48,7 +48,7 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
 
 export const canAny = (roles: Role[], m: Module) => roles.some((r) => can(r, m));
 
-/** Fully signed in: has a role and, where required, completed two-step verification. */
+/** Fully signed in: has a role and, where required, completed two step verification. */
 export const isReady = (v: Viewer) => v.roles.length > 0 && (!v.needsMfa || v.aal === "aal2");
 
 export class AccessError extends Error {}

@@ -31,7 +31,7 @@ function SchoolForm({ initial, onClose }: { initial?: SchoolRow; onClose: () => 
       onClose();
     });
   return (
-    <Modal open onClose={onClose} title={initial ? `Edit ${initial.name}` : "Add a school"} description="School-level details only. Never record individual students." wide
+    <Modal open onClose={onClose} title={initial ? `Edit ${initial.name}` : "Add a school"} description="Whole school details only. Never record individual students." wide
       footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button onClick={submit} disabled={pending}>{pending ? "Saving…" : "Save school"}</Button></>}>
       <div className="grid gap-4 sm:grid-cols-2">
         <F label="School name" className="sm:col-span-2"><TextInput value={f.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Government Higher Primary School, Gandhinagar" /></F>
@@ -41,7 +41,7 @@ function SchoolForm({ initial, onClose }: { initial?: SchoolRow; onClose: () => 
         <F label="Phone"><TextInput type="tel" value={f.phone} onChange={(e) => set("phone", e.target.value)} /></F>
         <F label="Email"><TextInput type="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></F>
         <F label="Pipeline status"><Choice value={f.status} onChange={(v) => set("status", v as SchoolRow["status"])} options={SCHOOL_STATUSES.map((s) => ({ value: s, label: s }))} /></F>
-        <F label="Students who may need breakfast" hint="School-level estimate."><TextInput type="number" min={0} value={f.students_needing_support} onChange={(e) => set("students_needing_support", Number(e.target.value))} /></F>
+        <F label="Students who may need breakfast" hint="An estimate for the whole school."><TextInput type="number" min={0} value={f.students_needing_support} onChange={(e) => set("students_needing_support", Number(e.target.value))} /></F>
         <F label="Preferred breakfasts per delivery"><TextInput type="number" min={0} value={f.preferred_qty} onChange={(e) => set("preferred_qty", Number(e.target.value))} /></F>
         <F label="Delivery days" className="sm:col-span-2"><ChipToggle options={DAYS} value={f.delivery_days} onChange={(v) => set("delivery_days", v)} /></F>
         <F label="Delivery instructions" className="sm:col-span-2"><TextArea value={f.instructions} onChange={(e) => set("instructions", e.target.value)} placeholder="e.g. Gate 2, hand over to the staff room by 7:45 am" /></F>

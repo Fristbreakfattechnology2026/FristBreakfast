@@ -51,7 +51,7 @@ function PackageEditor({ pkg, onClose }: { pkg: BreakfastPackage | null; onClose
   const [f, setF] = useState<BreakfastPackage | null>(pkg);
   if (!f) return null;
   return (
-    <Modal open={!!pkg} onClose={onClose} title={pkg?.name ? "Edit breakfast package" : "New breakfast package"} description="Packages are data, not code — add regional variants any time." footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button onClick={() => { if (!f.name.trim() || !f.items.length) return report({ ok: false, error: "Name the package and add at least one item." }, ""); save(f); report({ ok: true }, "Package saved"); onClose(); }}>Save package</Button></>}>
+    <Modal open={!!pkg} onClose={onClose} title={pkg?.name ? "Edit breakfast package" : "New breakfast package"} description="Packages are data, not code. Add regional variants any time." footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button onClick={() => { if (!f.name.trim() || !f.items.length) return report({ ok: false, error: "Name the package and add at least one item." }, ""); save(f); report({ ok: true }, "Package saved"); onClose(); }}>Save package</Button></>}>
       <div className="grid gap-4">
         <div className="grid grid-cols-2 gap-3">
           <F label="Package name"><TextInput value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></F>
@@ -83,7 +83,7 @@ function AdjustModal({ product, onClose }: { product: Product | null; onClose: (
   const [reason, setReason] = useState("Stock count correction");
   if (!product) return null;
   return (
-    <Modal open={!!product} onClose={onClose} title={`Adjust stock — ${product.name}`} description="Use negative numbers to remove stock." footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button onClick={() => { if (!qty) return; adjust(product.id, qty, reason); report({ ok: true }, "Stock adjusted"); onClose(); }}>Save adjustment</Button></>}>
+    <Modal open={!!product} onClose={onClose} title={`Adjust stock: ${product.name}`} description="Use negative numbers to remove stock." footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button onClick={() => { if (!qty) return; adjust(product.id, qty, reason); report({ ok: true }, "Stock adjusted"); onClose(); }}>Save adjustment</Button></>}>
       <div className="grid gap-4">
         <F label="Quantity change"><TextInput type="number" value={qty} onChange={(e) => setQty(Number(e.target.value))} /></F>
         <F label="Reason"><TextInput value={reason} onChange={(e) => setReason(e.target.value)} /></F>
@@ -155,7 +155,7 @@ export function ProductsModule() {
                     <Progress value={have} max={Math.max(need, 1)} tone={short ? "warn" : "teal"} />
                     {short && <p className="text-xs font-semibold text-orange-700">Short by {need - have} {p.unit}</p>}
                   </div>
-                  <p className="mt-3 text-xs text-ink-soft">Allergens: {p.allergens || "—"} · {p.storage || "—"}</p>
+                  <p className="mt-3 text-xs text-ink-soft">Allergens: {p.allergens || "Not set"} · {p.storage || "Not set"}</p>
                   <div className="mt-4 grid grid-cols-2 gap-2">
                     <Button size="sm" variant="secondary" onClick={() => setEditing(p)}><Pencil /> Edit</Button>
                     <Button size="sm" variant="secondary" onClick={() => setAdjusting(p)}><Scale /> Adjust</Button>

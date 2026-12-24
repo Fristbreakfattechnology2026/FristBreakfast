@@ -7,7 +7,7 @@ const PUBLIC_PLATFORM = ["/platform/demo", "/platform/login", "/platform/forgot"
  * Runs before every /platform request:
  *  - the demo (/platform/demo) is open to everyone and never touches Supabase;
  *  - everything else refreshes the Supabase session and requires a signed-in user.
- * Roles and two-step verification are checked again on the server in the platform layout.
+ * Roles and two step verification are checked again on the server in the platform layout.
  */
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;

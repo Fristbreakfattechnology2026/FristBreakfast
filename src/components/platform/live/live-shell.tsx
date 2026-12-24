@@ -52,7 +52,7 @@ function Account({ compact, name, email, roles, mfa, initials }: { compact?: boo
               <p className="truncate text-sm font-semibold text-teal-950">{name}</p>
               <p className="truncate text-xs text-ink-soft">{email}</p>
               <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-teal-700">
-                <ShieldCheck className="size-3.5" /> {mfa ? "Two-step verification on" : "Password sign-in"}
+                <ShieldCheck className="size-3.5" /> {mfa ? "Two step verification on" : "Password sign in"}
               </p>
             </div>
             <div className="my-1 h-px bg-line" />

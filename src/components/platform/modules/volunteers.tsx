@@ -92,7 +92,7 @@ function ActivityCard({ a, onEdit }: { a: Activity; onEdit: () => void }) {
           <p className="mt-2 font-bold text-teal-950">{a.title}</p>
           <p className="mt-1 flex flex-wrap gap-x-3 text-xs text-ink-soft">
             <span className="inline-flex items-center gap-1"><CalendarDays className="size-3.5" />{fmtDate(a.date)}</span>
-            <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />{a.start}–{a.end}</span>
+            <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />{a.start} to {a.end}</span>
             {a.location && <span className="inline-flex items-center gap-1"><MapPin className="size-3.5" />{a.location}</span>}
           </p>
         </div>
@@ -143,7 +143,7 @@ export function VolunteersModule() {
     <>
       <PageHeader
         title="Volunteers"
-        description="Volunteers never see financial records — this module shows only people and activities."
+        description="Volunteers never see financial records. This module shows only people and activities."
         actions={
           <>
             <ExportButton filename="volunteer-hours.csv" rows={() => volunteers.map((v) => ({ name: v.name, area: v.area, status: v.status, safeguarding: v.safeguardingApproved ? "Approved" : "Pending", hours: hoursBy(v.id) }))} />

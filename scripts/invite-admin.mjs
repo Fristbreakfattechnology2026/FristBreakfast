@@ -48,7 +48,7 @@ const html = `<!doctype html><html><body style="margin:0;background:#f3f8f7;font
 <tr><td style="background:#0f4c47;color:#ffffff;padding:24px 28px;font-size:20px;font-weight:bold">First Breakfast · Operations</td></tr>
 <tr><td style="padding:28px">
 <p style="margin:0 0 12px;font-size:16px">Hi ${esc(name)},</p>
-<p style="margin:0 0 20px;font-size:15px;line-height:1.6">You've been added to the First Breakfast operations platform as <strong>Super Admin</strong>. Click the button to set your password. You'll then set up 2-step verification with an authenticator app.</p>
+<p style="margin:0 0 20px;font-size:15px;line-height:1.6">You've been added to the First Breakfast operations platform as <strong>Super Admin</strong>. Click the button to set your password. You will then set up two step verification with an authenticator app.</p>
 <p style="margin:0 0 24px"><a href="${link}" style="display:inline-block;background:#0f4c47;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 26px;border-radius:999px">Accept invitation</a></p>
 <p style="margin:0 0 6px;font-size:13px;color:#5b6b69">If the button doesn't work, copy this link into your browser:</p>
 <p style="margin:0 0 20px;font-size:12px;word-break:break-all"><a href="${link}" style="color:#0f4c47">${esc(link)}</a></p>

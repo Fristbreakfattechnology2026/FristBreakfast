@@ -27,7 +27,7 @@ function SchoolForm({ initial, onClose }: { initial: Draft | null; onClose: () =
       open={!!initial}
       onClose={onClose}
       title={f.id ? `Edit ${f.name}` : "Add school"}
-      description="Aggregate school-level details only — never individual students."
+      description="Whole school details only, never individual students."
       wide
       footer={
         <>
@@ -80,16 +80,16 @@ function SchoolDetail({ school, onClose, onEdit }: { school: School | null; onCl
               {["Active", "Approved for pilot"].includes(school.status) && <Button size="sm" onClick={() => setRequesting(true)}><Plus /> Request</Button>}
             </div>
             <dl className="grid grid-cols-2 gap-2">
-              <KV label="Students needing support">{school.studentsNeedingSupport || "—"}</KV>
-              <KV label="Agreed quantity">{school.preferredQty || "—"}</KV>
-              <KV label="Delivery days">{school.deliveryDays.join(", ") || "—"}</KV>
+              <KV label="Students needing support">{school.studentsNeedingSupport || "Not set"}</KV>
+              <KV label="Agreed quantity">{school.preferredQty || "Not set"}</KV>
+              <KV label="Delivery days">{school.deliveryDays.join(", ") || "Not set"}</KV>
               <KV label="Breakfasts delivered">{delivered}</KV>
-              <KV label="Principal / coordinator">{school.principal || "—"}</KV>
+              <KV label="Principal / coordinator">{school.principal || "Not set"}</KV>
               <KV label="First engaged">{fmtDate(school.firstEngaged)}</KV>
             </dl>
             <div className="grid gap-2 rounded-xl bg-[#F3F8F7] p-3 text-sm">
-              <p className="flex items-center gap-2"><MapPin className="size-4 text-teal-600" />{school.address || "—"}</p>
-              <p className="flex items-center gap-2"><Phone className="size-4 text-teal-600" />{school.contactName} · {school.phone || "—"}</p>
+              <p className="flex items-center gap-2"><MapPin className="size-4 text-teal-600" />{school.address || "Not set"}</p>
+              <p className="flex items-center gap-2"><Phone className="size-4 text-teal-600" />{school.contactName} · {school.phone || "Not set"}</p>
               {school.instructions && <p className="text-ink-soft">{school.instructions}</p>}
             </div>
 
@@ -181,7 +181,7 @@ export function SchoolsModule() {
     <>
       <PageHeader
         title="Schools"
-        description="School-level records only — no individual student data is stored."
+        description="Whole school records only. No individual student data is stored."
         actions={
           <>
             <ExportButton filename="schools.csv" rows={() => schools.map((s) => ({ id: s.id, name: s.name, area: s.area, status: s.status, students_needing_support: s.studentsNeedingSupport, agreed_qty: s.preferredQty, delivery_days: s.deliveryDays.join(" "), breakfasts_delivered: deliveredBy(s.id) }))} />
@@ -220,8 +220,8 @@ export function SchoolsModule() {
                   <StatusBadge status={s.status} />
                 </span>
                 <span className="mt-3 grid grid-cols-3 gap-2 text-xs">
-                  <span className="rounded-lg bg-[#F3F8F7] px-2 py-1.5"><span className="block text-ink-soft">Need</span><strong className="text-sm text-teal-950">{s.studentsNeedingSupport || "—"}</strong></span>
-                  <span className="rounded-lg bg-[#F3F8F7] px-2 py-1.5"><span className="block text-ink-soft">Agreed</span><strong className="text-sm text-teal-950">{s.preferredQty || "—"}</strong></span>
+                  <span className="rounded-lg bg-[#F3F8F7] px-2 py-1.5"><span className="block text-ink-soft">Need</span><strong className="text-sm text-teal-950">{s.studentsNeedingSupport || "Not set"}</strong></span>
+                  <span className="rounded-lg bg-[#F3F8F7] px-2 py-1.5"><span className="block text-ink-soft">Agreed</span><strong className="text-sm text-teal-950">{s.preferredQty || "Not set"}</strong></span>
                   <span className="rounded-lg bg-[#F3F8F7] px-2 py-1.5"><span className="block text-ink-soft">Delivered</span><strong className="text-sm text-teal-950">{deliveredBy(s.id)}</strong></span>
                 </span>
                 <span className="mt-3 flex items-center justify-between text-xs text-ink-soft">

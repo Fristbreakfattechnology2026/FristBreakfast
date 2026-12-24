@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -22,7 +23,7 @@ import { CtaBand, ModelSteps, Photo, SectionIntro } from "@/components/site/bloc
 import { Reveal } from "@/components/site/motion";
 import { audiences, breakfastItems, faqs, impactMetrics, stories } from "@/lib/site";
 
-const principles = ["Start Small", "Prove It", "Scale It", "Verified impact only", "School-level data, never child profiles", "Community-powered", "Transparent costs"];
+const principles = ["Start Small", "Prove It", "Scale It", "Verified impact only", "School totals only, never child profiles", "Powered by community", "Transparent costs"];
 
 const packageRules = [
   { icon: Leaf, title: "Nutritious", body: "Fruit, slow energy and hydration in every bag." },
@@ -44,23 +45,23 @@ export default function HomePage() {
         <Image src="/images/children-photo.webp" alt="Smiling school students in uniform" fill priority sizes="100vw" className="-z-10 object-cover object-[60%_30%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-teal-950 via-teal-950/80 to-teal-950/30 lg:bg-gradient-to-r lg:from-teal-950 lg:via-teal-950/85 lg:to-teal-950/10" />
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-teal-950/80 to-transparent" />
-        <div className="container-page grid min-h-[min(calc(100svh-4.25rem),46rem)] content-end gap-8 pt-32 pb-12 sm:pt-48 lg:min-h-[44rem] lg:grid-cols-[1.15fr_0.85fr] lg:content-center lg:items-end lg:py-24">
+        <div className="container-page grid min-h-[min(calc(100svh-4.25rem),46rem)] content-end gap-8 pt-20 pb-10 sm:pt-48 sm:pb-12 lg:min-h-[44rem] lg:grid-cols-[1.15fr_0.85fr] lg:content-center lg:items-end lg:py-24">
           <div>
             <h1 className="t-display max-w-2xl !text-white">
               No student should start learning on an <span className="text-sun-300">empty stomach.</span>
             </h1>
             <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-teal-50/90 sm:text-lg">
-              First Breakfast is a community-powered student nutrition initiative. We bring together schools, volunteers, food partners and
+              First Breakfast is a community driven student nutrition initiative. We bring together schools, volunteers, food partners and
               businesses to build a reliable, measurable breakfast model.
             </p>
-            <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
-              <ButtonLink href="/get-involved#partner" size="lg" variant="accent">
-                Partner with us <ArrowRight />
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-wrap">
+              <ButtonLink href="/get-involved#partner" size="lg" variant="accent" className="px-4 sm:px-7">
+                Partner <span className="hidden sm:inline">with us</span> <ArrowRight />
               </ButtonLink>
-              <ButtonLink href="/get-involved#volunteer" size="lg" variant="light">
-                Volunteer with us
+              <ButtonLink href="/get-involved#volunteer" size="lg" variant="light" className="px-4 sm:px-7">
+                Volunteer <span className="hidden sm:inline">with us</span>
               </ButtonLink>
-              <ButtonLink href="/about" size="lg" variant="ghost" className="text-white hover:bg-white/10">
+              <ButtonLink href="/about" size="lg" variant="ghost" className="col-span-2 h-11 text-white hover:bg-white/10 sm:h-14">
                 Explore our mission <ArrowUpRight />
               </ButtonLink>
             </div>
@@ -81,7 +82,7 @@ export default function HomePage() {
                 ))}
               </ul>
               <p className="mt-4 flex items-center gap-2 border-t border-line pt-4 text-sm font-semibold text-teal-800">
-                <ShieldCheck className="size-4 text-teal-500" /> Quality-checked, every time
+                <ShieldCheck className="size-4 text-teal-500" /> Quality checked, every time
               </p>
             </div>
           </div>
@@ -89,8 +90,8 @@ export default function HomePage() {
 
         {/* Trust strip */}
         <div className="border-t border-white/10 bg-teal-950/70 backdrop-blur">
-          <ul className="container-page grid grid-cols-2 gap-x-6 gap-y-3 py-5 text-sm text-teal-100 md:grid-cols-4">
-            {["Verified figures only", "School-level data only", "Every delivery confirmed", "Transparent costs"].map((t) => (
+          <ul className="container-page grid grid-cols-2 gap-x-4 gap-y-2.5 py-4 text-[0.8125rem] leading-snug text-teal-100 sm:gap-x-6 sm:py-5 sm:text-sm md:grid-cols-4">
+            {["Verified figures only", "School totals only", "Every delivery confirmed", "Transparent costs"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-sun-300" /> {t}
               </li>
@@ -173,7 +174,7 @@ export default function HomePage() {
                 <Image src="/images/volunteers-bags.webp" alt="Volunteers packing breakfast bags" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               </div>
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-teal-950/70 via-transparent to-transparent" />
-              <p className="absolute bottom-4 left-4 right-4 text-sm font-semibold text-white">Every bag is packed and quality-checked by volunteers before it leaves.</p>
+              <p className="absolute bottom-4 left-4 right-4 text-sm font-semibold text-white">Every bag is packed and quality checked by volunteers before it leaves.</p>
             </Reveal>
           </div>
 
@@ -188,7 +189,7 @@ export default function HomePage() {
                     <p className="mt-0.5 font-bold">1 bag · 1 student · every school morning</p>
                   </div>
                   <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-sun-400 px-3 py-1 text-xs font-bold text-teal-950 sm:inline-flex">
-                    <ShieldCheck className="size-3.5" /> Quality-checked
+                    <ShieldCheck className="size-3.5" /> Quality checked
                   </span>
                 </div>
 
@@ -238,7 +239,7 @@ export default function HomePage() {
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-300">Our mission</p>
               <p className="mt-3 text-2xl font-bold leading-snug tracking-tight sm:text-[2rem]">No student should start learning on an empty stomach.</p>
               <p className="mt-8 text-xs font-bold uppercase tracking-[0.16em] text-teal-300">Our vision</p>
-              <p className="mt-3 max-w-lg text-teal-100">A reliable, community-powered breakfast model that schools can trust, proven in a few schools first, then grown responsibly across cities.</p>
+              <p className="mt-3 max-w-lg text-teal-100">A reliable breakfast model, powered by the community, that schools can trust, proven in a few schools first, then grown responsibly across cities.</p>
               <ButtonLink href="/about" variant="light" className="mt-8">Our story <ArrowRight /></ButtonLink>
             </div>
           </Reveal>
@@ -306,9 +307,9 @@ export default function HomePage() {
       <section className="section bg-white">
         <div className="container-page">
           <SectionIntro eyebrow="Get involved" title="Many hands make a breakfast" lead="First Breakfast works because different people bring different strengths. Find the role that fits you." />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5">
+          <div className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-6 lg:gap-5 [&::-webkit-scrollbar]:hidden">
             {audiences.map((a, i) => (
-              <Reveal key={a.id} delay={i * 0.05} className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
+              <Reveal key={a.id} delay={i * 0.05} className={cn("w-[82%] shrink-0 snap-start sm:w-auto", i < 2 ? "lg:col-span-3" : "lg:col-span-2")}>
                 <Link href={`/get-involved#${a.id}`} className="group relative isolate flex h-full min-h-72 flex-col justify-end overflow-hidden rounded-3xl bg-teal-900 p-6 text-white sm:min-h-80">
                   <Image src={a.image} alt="" fill sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" className="-z-10 object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-teal-950 via-teal-950/60 to-transparent" />
@@ -354,9 +355,9 @@ export default function HomePage() {
             <SectionIntro eyebrow="From the field" title="Stories from the pilot" />
             <ButtonLink href="/stories" variant="secondary" className="self-start sm:self-auto">All stories <ArrowRight /></ButtonLink>
           </div>
-          <ul className="mt-8 grid gap-5 md:grid-cols-3">
+          <ul className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
             {stories.map((s, i) => (
-              <Reveal as="li" key={s.slug} delay={i * 0.06}>
+              <Reveal as="li" key={s.slug} delay={i * 0.06} className="w-[85%] shrink-0 snap-start md:w-auto">
                 <Link href={`/stories/${s.slug}`} className="group block h-full">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-teal-50">
                     <Image src={s.image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />

@@ -56,7 +56,7 @@ export default function ImpactPage() {
           />
           <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
             {[
-              { icon: PackageCheck, t: "Prepared", d: "Packed and quality-checked by volunteers." },
+              { icon: PackageCheck, t: "Prepared", d: "Packed and quality checked by volunteers." },
               { icon: Send, t: "Dispatched", d: "Left our packing point for the school." },
               { icon: Truck, t: "Delivered", d: "Arrived at the school." },
               { icon: CheckCircle2, t: "Confirmed", d: "School confirms the quantity received.", highlight: true },

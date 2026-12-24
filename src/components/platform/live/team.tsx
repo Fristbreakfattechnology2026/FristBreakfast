@@ -15,8 +15,8 @@ import type { MemberRow } from "./types";
 const ROLES = Object.keys(ROLE_LABEL) as Role[];
 const roleOptions = ROLES.map((r) => ({ value: r, label: ROLE_LABEL[r] }));
 const ROLE_NOTE: Record<Role, string> = {
-  super_admin: "Everything, including team access. Two-step verification required.",
-  management: "Operations, finance and reports. Two-step verification required.",
+  super_admin: "Everything, including team access. Two step verification required.",
+  management: "Operations, finance and reports. Two step verification required.",
   ops: "Schools, requests, packing and deliveries.",
   volunteer_coord: "Volunteers, activities and packing.",
   finance: "Expenses, suppliers, costs and reports.",
@@ -46,7 +46,7 @@ function Invite({ onClose }: { onClose: () => void }) {
 }
 
 function status(m: MemberRow) {
-  if (m.last_sign_in_at) return { label: "Active", cls: "bg-emerald-50 text-emerald-700", hint: `Last sign-in ${fmtWhen(m.last_sign_in_at)}` };
+  if (m.last_sign_in_at) return { label: "Active", cls: "bg-emerald-50 text-emerald-700", hint: `Last sign in ${fmtWhen(m.last_sign_in_at)}` };
   return { label: "Invited", cls: "bg-sun-100 text-sun-600", hint: m.invited_at ? `Invited ${fmtWhen(m.invited_at)}` : "Hasn't signed in yet" };
 }
 
@@ -78,7 +78,7 @@ export function TeamLive({ members, me }: { members: MemberRow[]; me: string }) 
                   <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
                     <span className={`rounded-full px-2 py-0.5 font-bold ${s.cls}`}>{s.label}</span>
                     <span className="text-ink-soft">{s.hint}</span>
-                    {m.mfa && <span className="inline-flex items-center gap-1 text-teal-700"><ShieldCheck className="size-3.5" /> 2-step on</span>}
+                    {m.mfa && <span className="inline-flex items-center gap-1 text-teal-700"><ShieldCheck className="size-3.5" /> Two step on</span>}
                   </div>
                 </div>
                 <Choice

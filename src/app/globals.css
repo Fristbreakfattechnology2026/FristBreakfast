@@ -4,7 +4,7 @@
  * First Breakfast — design tokens
  * Brand: Deep teal #0A4D5C · Turquoise #20B2AA · Off-white #F4FDFB
  * Accent: Sunrise amber (warmth of a morning meal) — used sparingly for highlights.
- * Type: Plus Jakarta Sans for everything (clean geometric sans) — weight & size carry hierarchy.
+ * Type: Inter for everything; weight and size carry hierarchy.
  */
 
 @theme {
@@ -42,8 +42,8 @@
   --color-warning: #b45309;
   --color-danger: #c2410c;
 
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --radius-xl: 1rem;
   --radius-2xl: 1.25rem;

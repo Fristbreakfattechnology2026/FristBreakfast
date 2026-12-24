@@ -264,7 +264,7 @@ export function SetPasswordForm() {
   );
 }
 
-/* ───────────── Two-step verification (set up or verify) ───────────── */
+/* ───────────── Two step verification (set up or verify) ───────────── */
 export function MfaForm() {
   const router = useRouter();
   const [state, setState] = useState<{ mode: "loading" } | { mode: "verify"; factorId: string } | { mode: "enroll"; factorId: string; qr: string; secret: string } | { mode: "error"; message: string }>({ mode: "loading" });
@@ -296,8 +296,8 @@ export function MfaForm() {
     <>
       <Heading
         icon={state.mode === "enroll" ? Smartphone : ShieldCheck}
-        title={state.mode === "enroll" ? "Set up two-step verification" : "Two-step verification"}
-        body={state.mode === "enroll" ? "Your role requires a code from an authenticator app (Google Authenticator, Microsoft Authenticator or similar) at every sign-in." : "Enter the 6-digit code from your authenticator app."}
+        title={state.mode === "enroll" ? "Set up two step verification" : "Two step verification"}
+        body={state.mode === "enroll" ? "Your role requires a code from an authenticator app (Google Authenticator, Microsoft Authenticator or similar) at every sign in." : "Enter the 6 digit code from your authenticator app."}
       />
       {state.mode === "enroll" && (
         <div className="mt-6 grid gap-3 rounded-2xl bg-white p-5 ring-1 ring-line">
@@ -306,7 +306,7 @@ export function MfaForm() {
           <img src={state.qr} alt="QR code for your authenticator app" className="mx-auto size-44" />
           <p className="text-xs text-ink-soft">Can&apos;t scan? Enter this key manually:</p>
           <code className="break-all rounded-lg bg-teal-50 px-3 py-2 text-sm font-semibold tracking-wider text-teal-900">{state.secret}</code>
-          <p className="text-sm font-semibold text-teal-950">2. Enter the 6-digit code it shows</p>
+          <p className="text-sm font-semibold text-teal-950">2. Enter the 6 digit code it shows</p>
         </div>
       )}
       <form
@@ -330,7 +330,7 @@ export function MfaForm() {
           onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
           inputMode="numeric"
           autoComplete="one-time-code"
-          aria-label="6-digit code"
+          aria-label="6 digit code"
           placeholder="••••••"
           className="h-14 rounded-xl bg-white text-center text-2xl font-bold tracking-[0.5em] ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-teal-400"
         />

@@ -39,7 +39,7 @@ function ContributionForm({ open, onClose }: { open: boolean; onClose: () => voi
   const add = useStore((s) => s.addContribution);
   const [f, setF] = useState<Omit<Contribution, "id">>({ date: today(), type: "Cash", source: "", amount: 0, description: "" });
   return (
-    <Modal open={open} onClose={onClose} title="Record contribution" description="Cash or in-kind. Do not publish tax-benefit claims until confirmed." footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button onClick={() => report(add(f), "Contribution recorded") && onClose()}>Save</Button></>}>
+    <Modal open={open} onClose={onClose} title="Record contribution" description="Cash or in kind. Do not publish tax benefit claims until confirmed." footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button onClick={() => report(add(f), "Contribution recorded") && onClose()}>Save</Button></>}>
       <div className="grid gap-4">
         <div className="grid grid-cols-2 gap-3">
           <F label="Date"><TextInput type="date" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></F>
@@ -86,7 +86,7 @@ export function FinanceModule() {
     <>
       <PageHeader
         title="Finance & cost tracking"
-        description="Operational records for sustainability reporting — not a replacement for statutory accounts."
+        description="Operational records for sustainability reporting, not a replacement for statutory accounts."
         actions={
           <>
             <ExportButton filename="expenses.csv" rows={() => filtered.map((e) => ({ date: e.date, category: e.category, amount: e.amount, description: e.description, school: lookup.school(e.schoolId)?.name ?? "", supplier: lookup.supplier(e.supplierId)?.name ?? "", funding_source: e.fundingSource }))} />
@@ -96,9 +96,9 @@ export function FinanceModule() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Cost per breakfast" value={m.costPerBreakfast ? inr(Math.round(m.costPerBreakfast * 10) / 10).replace(".00", "") : "—"} hint={`${inr(m.totalExpenditure)} ÷ ${m.delivered} delivered`} tone="brand" icon={TrendingUp} />
+        <Stat label="Cost per breakfast" value={m.costPerBreakfast ? inr(Math.round(m.costPerBreakfast * 10) / 10).replace(".00", "") : "Not set"} hint={`${inr(m.totalExpenditure)} ÷ ${m.delivered} delivered`} tone="brand" icon={TrendingUp} />
         <Stat label="Total expenditure" value={inr(m.totalExpenditure)} icon={Wallet} />
-        <Stat label="Cost per school" value={m.costPerSchool ? inr(Math.round(m.costPerSchool)) : "—"} hint={`${m.schoolsServed} schools served`} icon={School} />
+        <Stat label="Cost per school" value={m.costPerSchool ? inr(Math.round(m.costPerSchool)) : "Not set"} hint={`${m.schoolsServed} schools served`} icon={School} />
         <Stat label="Donated food value" value={inr(m.donatedValue)} hint="Quantity × agreed unit value" icon={HandCoins} />
       </div>
 
@@ -155,7 +155,7 @@ export function FinanceModule() {
                 <thead className="bg-[#F7FBFA] text-xs uppercase tracking-wide text-ink-soft"><tr><th className="px-4 py-3 text-left">Month</th><th className="px-4 py-3 text-right">Spend</th><th className="px-4 py-3 text-right">Delivered</th><th className="px-4 py-3 text-right">Cost / breakfast</th></tr></thead>
                 <tbody className="divide-y divide-line">
                   {trend.map((t) => (
-                    <tr key={t.month}><td className="px-4 py-3 font-semibold">{new Date(t.month + "-01").toLocaleDateString("en-IN", { month: "short", year: "numeric" })}</td><td className="px-4 py-3 text-right tabular-nums">{inr(t.spend)}</td><td className="px-4 py-3 text-right tabular-nums">{t.delivered}</td><td className="px-4 py-3 text-right font-bold tabular-nums">{t.cpb ? `₹${t.cpb.toFixed(1)}` : "—"}</td></tr>
+                    <tr key={t.month}><td className="px-4 py-3 font-semibold">{new Date(t.month + "-01").toLocaleDateString("en-IN", { month: "short", year: "numeric" })}</td><td className="px-4 py-3 text-right tabular-nums">{inr(t.spend)}</td><td className="px-4 py-3 text-right tabular-nums">{t.delivered}</td><td className="px-4 py-3 text-right font-bold tabular-nums">{t.cpb ? `₹${t.cpb.toFixed(1)}` : "Not set"}</td></tr>
                   ))}
                 </tbody>
               </table>

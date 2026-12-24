@@ -34,8 +34,8 @@ export function LoginForm() {
     return (
       <form className="mt-8 grid gap-5" onSubmit={(e) => { e.preventDefault(); if (code.length === 6) void enter(); }}>
         <div className="rounded-2xl bg-teal-50 p-4 text-sm text-ink-soft">
-          <p className="flex items-center gap-2 font-semibold text-teal-950"><ShieldCheck className="size-4 text-teal-600" /> Two-step verification</p>
-          <p className="mt-1">Administrators confirm sign-in with a 6-digit code. Demo: type any 6 digits.</p>
+          <p className="flex items-center gap-2 font-semibold text-teal-950"><ShieldCheck className="size-4 text-teal-600" /> Two step verification</p>
+          <p className="mt-1">Administrators confirm sign in with a 6 digit code. Demo: type any 6 digits.</p>
         </div>
         <input
           autoFocus
@@ -44,7 +44,7 @@ export function LoginForm() {
           maxLength={6}
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-          aria-label="6-digit code"
+          aria-label="6 digit code"
           className="h-14 w-full rounded-xl bg-white text-center text-2xl font-bold tracking-[0.6em] ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-teal-400"
         />
         <Button type="submit" size="lg" disabled={code.length !== 6}>Verify & continue <ArrowRight /></Button>

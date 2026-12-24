@@ -11,8 +11,8 @@ export const siteNav = [
 export const modelSteps = [
   { title: "Identify schools", body: "Meet school leaders and understand their students' breakfast needs." },
   { title: "Agree on breakfast", body: "Choose suitable, safe breakfast options together with each school." },
-  { title: "Partner for food", body: "Work with food suppliers and businesses for fair-priced or donated supply." },
-  { title: "Organise packing", body: "Volunteers pack and quality-check every breakfast package." },
+  { title: "Partner for food", body: "Work with food suppliers and businesses for fairly priced or donated supply." },
+  { title: "Organise packing", body: "Volunteers pack and quality check every breakfast package." },
   { title: "Deliver", body: "Breakfast reaches participating schools before the first bell." },
   { title: "Schools distribute", body: "Teachers manage distribution, the way that works best for their students." },
   { title: "Record everything", body: "Every delivery, cost and piece of feedback is recorded and verified." },
@@ -44,7 +44,7 @@ export const socials = [
 ] as const;
 
 export const audiences = [
-  { id: "schools", title: "Schools", body: "Request a conversation and share your school-level breakfast needs.", cta: "Request a conversation", image: "/images/classroom-young.webp" },
+  { id: "schools", title: "Schools", body: "Request a conversation and share your school's breakfast needs.", cta: "Request a conversation", image: "/images/classroom-young.webp" },
   { id: "volunteer", title: "Volunteers", body: "Pack, check and deliver. Pick the mornings that suit you.", cta: "Volunteer with us", image: "/images/volunteers-packing.webp" },
   { id: "partner", title: "Food partners", body: "Fruit suppliers, juice makers, nutrition brands and distributors.", cta: "Become a food partner", image: "/images/fruit-plate.webp" },
   { id: "csr", title: "Corporate / CSR", body: "Funding, product donations and employee volunteering days.", cta: "Partner with us", image: "/images/volunteers-boxes.webp" },
@@ -65,10 +65,10 @@ export const stories = [
 
 export const faqs = [
   { q: "Who does First Breakfast support?", a: "Students at participating schools in and around Tiptur, Karnataka. We work with each school at an aggregate level. We never collect individual children's names, photos or personal details." },
-  { q: "What is in a breakfast package?", a: "Our first package is one fruit, one nutty bar and one juice. Packages can vary by region and season as we grow, and every package is quality-checked before delivery." },
+  { q: "What is in a breakfast package?", a: "Our first package is one fruit, one nutty bar and one juice. Packages can vary by region and season as we grow, and every package is quality checked before delivery." },
   { q: "How do you make sure breakfasts actually arrive?", a: "Every delivery is confirmed by the school on receipt. We only count a breakfast as delivered after that confirmation, never a planned breakfast." },
   { q: "Can I donate money?", a: "Not yet. We will only open public donations once our legal and banking position has been confirmed. Until then, you can help by volunteering or partnering with us." },
-  { q: "Do volunteers visit schools?", a: "Some do, for delivery and coordination. Anyone visiting a school goes through our safeguarding and school-approval process first." },
+  { q: "Do volunteers visit schools?", a: "Some do, for delivery and coordination. Anyone visiting a school goes through our safeguarding and school approval process first." },
   { q: "My company wants to help. Where do we start?", a: "Use the Corporate / CSR form on the Get Involved page. We will set up a conversation about funding, product donations or employee volunteering." },
 ] as const;
 
@@ -77,16 +77,16 @@ export const storyBodies: Record<string, string[]> = {
     "Before a single breakfast is delivered, we had to decide what a breakfast actually is. It needed to be nutritious, safe without refrigeration for a few hours, quick for teachers to hand out, and affordable enough to sustain.",
     "We settled on three simple items: one fruit, one nutty bar and one juice. Fruit brings freshness and fibre; the bar brings lasting energy; the juice is easy to consume quickly before class.",
     "We ruled out anything that needed heating, cutting or plates. The goal is that a teacher can distribute breakfast in minutes. We also record allergen information for every product, because nutty bars are not right for every child, and schools need to know.",
-    "Crucially, the package is not hard-coded. Our operations platform treats it as data, so different regions can have different packages as we grow.",
+    "Crucially, the package is not fixed in code. Our operations platform treats it as data, so different regions can have different packages as we grow.",
   ],
   "listening-to-teachers": [
     "Teachers notice hunger first. In early conversations, school leaders described students who struggle to settle in the first hour, often the hour when core lessons are taught.",
-    "Those conversations shaped our model. Schools tell us how many students may need support (as a school-level number; we never collect individual details), which days work, and exactly where deliveries should arrive.",
+    "Those conversations shaped our model. Schools tell us how many students may need support (as one number for the whole school; we never collect individual details), which days work, and exactly where deliveries should arrive.",
     "Most importantly, schools manage distribution themselves, in the way that works for their students and preserves dignity. Our job is to make sure breakfast reliably arrives, on time, in the right quantity.",
   ],
   "inside-a-packing-session": [
     "A packing session starts with a number: how many breakfast packages a school needs. Our platform turns that into exact item quantities and checks we have enough in stock.",
-    "Volunteers then work through a six-point checklist: quantities verified, expiry dates checked, allergen information checked, packaging checked, storage requirements followed and the final count confirmed.",
+    "Volunteers then work through a six point checklist: quantities verified, expiry dates checked, allergen information checked, packaging checked, storage requirements followed and the final count confirmed.",
     "Anything damaged is recorded as wastage, so we can learn and reduce it. Only when the checklist is complete is the batch marked as packed and ready for dispatch.",
     "It's quiet, careful work, and it's what makes every breakfast trustworthy.",
   ],

@@ -164,7 +164,7 @@ export function SuppliersModule() {
                   ))}
                 </div>
                 {label && (
-                  <Button size="sm" variant={po.status === "Received" ? "accent" : "secondary"} className="mt-4 w-full" onClick={() => report(advance(po.id, po.status === "Received" ? `INV-${po.id.slice(-4)}` : undefined), label === "Record goods received" ? "Goods received — stock updated" : label === "Record payment" ? "Payment recorded — expense added to finance" : "Order updated")}>
+                  <Button size="sm" variant={po.status === "Received" ? "accent" : "secondary"} className="mt-4 w-full" onClick={() => report(advance(po.id, po.status === "Received" ? `INV-${po.id.slice(-4)}` : undefined), label === "Record goods received" ? "Goods received. Stock updated." : label === "Record payment" ? "Payment recorded. Expense added to finance." : "Order updated")}>
                     {label} <ArrowRight />
                   </Button>
                 )}

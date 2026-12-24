@@ -49,7 +49,7 @@ export function useLookup() {
 }
 
 export const fmtDate = (iso: string | null | undefined) =>
-  iso ? new Date(iso.length === 10 ? iso + "T00:00:00" : iso).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }) : "—";
+  iso ? new Date(iso.length === 10 ? iso + "T00:00:00" : iso).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }) : "Not set";
 export const fmtDateTime = (iso: string | null | undefined) =>
-  iso ? new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+  iso ? new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "Not set";
 export const today = () => new Date().toISOString().slice(0, 10);
