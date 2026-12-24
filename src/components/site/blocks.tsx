@@ -24,7 +24,7 @@ export function Photo({
 }) {
   return (
     <figure className={cn("relative overflow-hidden rounded-3xl bg-teal-100", className)}>
-      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} quality={85} className="object-cover" />
       {caption && (
         <figcaption className="absolute inset-x-3 bottom-3 rounded-full bg-white/90 px-3 py-1.5 text-center text-xs font-semibold text-teal-900 backdrop-blur">
           {caption}

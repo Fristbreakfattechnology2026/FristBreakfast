@@ -3,20 +3,40 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, KeyRound, Loader2, Lock, Mail, ShieldCheck, Smartphone } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, KeyRound, Loader2, Lock, Mail, ShieldCheck, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabaseBrowser } from "@/lib/supabase/browser";
 import { requestPasswordReset } from "@/app/actions/password";
 
-const inputCls = "h-12 w-full rounded-xl bg-white px-4 ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-teal-400";
+const inputCls =
+  "h-12 w-full rounded-xl bg-slate-50/70 px-4 text-base text-teal-950 ring-1 ring-line transition-[box-shadow,background-color] placeholder:text-slate-400 hover:ring-slate-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500";
 
 function Heading({ icon: Icon, title, body }: { icon: React.ElementType; title: string; body?: React.ReactNode }) {
   return (
     <>
-      <span className="grid size-12 place-items-center rounded-2xl bg-teal-100 text-teal-700"><Icon className="size-5" /></span>
-      <h1 className="t-h2 mt-6">{title}</h1>
+      <span className="grid size-12 place-items-center rounded-2xl bg-teal-100 text-teal-700"><Icon className="size-5" aria-hidden /></span>
+      <h1 className="mt-6 font-display text-[2rem] font-extrabold leading-tight tracking-[-0.02em] text-teal-950">{title}</h1>
       {body && <p className="mt-2 text-ink-soft">{body}</p>}
     </>
+  );
+}
+
+/** Password field with a show/hide button. */
+function PasswordInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
+  const [show, setShow] = useState(false);
+  return (
+    <span className="relative block">
+      <input {...props} type={show ? "text" : "password"} className={`${inputCls} pr-12`} />
+      <button
+        type="button"
+        onClick={() => setShow((s) => !s)}
+        aria-label={show ? "Hide password" : "Show password"}
+        aria-pressed={show}
+        className="absolute inset-y-0 right-1 my-auto grid size-10 cursor-pointer place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-teal-900 focus-visible:outline-2 focus-visible:outline-teal-500"
+      >
+        {show ? <EyeOff className="size-[1.1rem]" /> : <Eye className="size-[1.1rem]" />}
+      </button>
+    </span>
   );
 }
 
@@ -68,20 +88,23 @@ export function LoginForm() {
         {error && <ErrorNote>{error}</ErrorNote>}
         <label className="grid gap-1.5">
           <span className="text-sm font-semibold text-teal-950">Email</span>
-          <input name="email" type="email" required autoComplete="email" className={inputCls} />
+          <input name="email" type="email" required autoComplete="email" placeholder="you@firstbreakfast.in" className={inputCls} />
         </label>
-        <label className="grid gap-1.5">
-          <span className="flex items-center justify-between text-sm font-semibold text-teal-950">
-            Password
-            <Link href="/platform/forgot" className="text-xs font-semibold text-teal-700 hover:text-teal-900">Forgot password?</Link>
-          </span>
-          <input name="password" type="password" required autoComplete="current-password" className={inputCls} />
-        </label>
-        <Button type="submit" size="lg" disabled={busy}>
-          {busy ? <Loader2 className="animate-spin" /> : null} Sign in <ArrowRight />
+        <div className="grid gap-1.5">
+          <div className="flex items-center justify-between">
+            <label htmlFor="login-password" className="text-sm font-semibold text-teal-950">Password</label>
+            <Link href="/platform/forgot" className="text-sm font-semibold text-teal-700 hover:text-teal-900 hover:underline">Forgot password?</Link>
+          </div>
+          <PasswordInput id="login-password" name="password" required autoComplete="current-password" />
+        </div>
+        <Button type="submit" size="lg" disabled={busy} className="mt-1 w-full">
+          {busy ? <Loader2 className="animate-spin" /> : null} {busy ? "Signing in…" : "Sign in"} {!busy && <ArrowRight />}
         </Button>
-        <p className="text-center text-sm text-ink-soft">
-          No account? Accounts are created by invitation only. <Link href="/platform/demo" className="font-semibold text-teal-700">Try the demo</Link>
+        <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <span className="h-px flex-1 bg-line" /> No account? <span className="h-px flex-1 bg-line" />
+        </div>
+        <p className="-mt-2 text-center text-sm text-ink-soft">
+          Accounts are created by invitation only. Want to look around first? <Link href="/platform/demo" className="font-semibold text-teal-700 hover:underline">Try the demo</Link>
         </p>
       </form>
     </>
@@ -114,7 +137,7 @@ export function ForgotForm() {
       >
         <label className="grid gap-1.5">
           <span className="text-sm font-semibold text-teal-950">Email</span>
-          <input name="email" type="email" required autoComplete="email" className={inputCls} />
+          <input name="email" type="email" required autoComplete="email" placeholder="you@firstbreakfast.in" className={inputCls} />
         </label>
         <Button type="submit" size="lg" disabled={busy}>Send reset link <ArrowRight /></Button>
         <Link href="/platform/login" className="text-center text-sm font-semibold text-teal-700">Back to sign in</Link>
@@ -228,12 +251,12 @@ export function SetPasswordForm() {
         </label>
         <label className="grid gap-1.5">
           <span className="text-sm font-semibold text-teal-950">New password</span>
-          <input name="password" type="password" required minLength={10} autoComplete="new-password" className={inputCls} />
+          <PasswordInput name="password" required minLength={10} autoComplete="new-password" />
           <span className="text-xs text-ink-soft">At least 10 characters.</span>
         </label>
         <label className="grid gap-1.5">
           <span className="text-sm font-semibold text-teal-950">Confirm password</span>
-          <input name="confirm" type="password" required autoComplete="new-password" className={inputCls} />
+          <PasswordInput name="confirm" required autoComplete="new-password" />
         </label>
         <Button type="submit" size="lg" disabled={busy}>{busy ? <Loader2 className="animate-spin" /> : null} Save and continue <ArrowRight /></Button>
       </form>

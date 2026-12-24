@@ -95,7 +95,7 @@ export default function AboutPage() {
           <ul className="mt-8 grid auto-rows-[9rem] grid-cols-2 gap-3 sm:auto-rows-[11rem] sm:grid-cols-4 sm:gap-4">
             {journey.map((j, i) => (
               <Reveal as="li" key={j.src} delay={(i % 4) * 0.05} className={j.span}>
-                <Photo src={j.src} alt={j.alt} className="h-full" sizes="(min-width:640px) 25vw, 50vw" />
+                <Photo src={j.src} alt={j.alt} className="h-full" sizes={j.span ? "(min-width:640px) 50vw, 100vw" : "(min-width:640px) 25vw, 50vw"} />
               </Reveal>
             ))}
           </ul>
