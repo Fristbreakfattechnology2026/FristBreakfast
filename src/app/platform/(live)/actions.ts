@@ -1,11 +1,9 @@
 "use server";
 
-import { headers } from "next/headers";
 import { z } from "zod";
 import { AccessError, PLATFORM_ROLES, requireAccess } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { SITE_URL } from "@/lib/supabase/env";
-import { emailLayout, sendEmail } from "@/lib/email";
+import { sendAuthEmail } from "@/lib/auth-links";
 import { canTransitionRequest } from "@/lib/domain/logic";
 import { REQUEST_STATUSES, SCHOOL_STATUSES, type Role } from "@/lib/domain/types";
 
@@ -120,30 +118,21 @@ export async function setEnquiryStatus(id: string, status: string) {
 
 const roleEnum = z.enum(PLATFORM_ROLES as [Role, ...Role[]]);
 
-async function origin() {
-  const h = await headers();
-  const o = h.get("origin");
-  return o && /^https?:\/\//.test(o) ? o : SITE_URL;
-}
-
 export async function inviteMember(input: unknown) {
   return run(async () => {
     await requireAccess("team");
     const { email, name, role } = z.object({ email: z.email("Enter a valid email."), name: z.string().trim().min(2, "Enter their name.").max(120), role: roleEnum }).parse(input);
     const admin = supabaseAdmin();
-    const { data, error } = await admin.auth.admin.inviteUserByEmail(email.toLowerCase(), {
-      redirectTo: `${await origin()}/platform/auth/callback?next=/platform/set-password`,
-      data: { full_name: name },
-    });
-    if (error) {
-      if (/already|registered|exists/i.test(error.message)) return { ok: false, error: "This email already has an account. Change their role in the list instead." };
-      console.error(error);
-      return { ok: false, error: "The invitation email couldn't be sent. Check the email address and try again." };
-    }
-    const uid = data.user.id;
+    const res = await sendAuthEmail("invite", email.toLowerCase(), name);
+    if (!res.ok && res.error === "exists") return { ok: false, error: "This email already has an account. Change their role in the list instead." };
+    // If only the email failed, the account exists: still save the role so "Resend invite" can retry.
+    if (!res.ok && res.error !== "email") return { ok: false, error: "The invitation couldn't be created. Check the email address and try again." };
+    const uid = res.userId;
     const p = await admin.from("profiles").upsert({ id: uid, full_name: name });
     const r = await admin.from("user_roles").upsert({ user_id: uid, role });
-    return dbError(p.error ?? r.error) ?? { ok: true, id: uid };
+    const db = dbError(p.error ?? r.error);
+    if (db) return db;
+    return res.ok ? { ok: true, id: uid } : { ok: false, error: "They were added, but the email didn't send. Use 'Resend invite' in a minute." };
   });
 }
 
@@ -169,21 +158,9 @@ export async function resendInvite(userId: string) {
     const user = data.user;
     if (!user?.email) return { ok: false, error: "User not found." };
     if (user.last_sign_in_at) return { ok: false, error: "This person has already signed in. They can use 'Forgot password' instead." };
-    const link = await admin.auth.admin.generateLink({
-      type: "magiclink",
-      email: user.email,
-      options: { redirectTo: `${await origin()}/platform/auth/callback?next=/platform/set-password` },
-    });
-    if (link.error) return { ok: false, error: "Couldn't create a new invitation link." };
-    const name = (user.user_metadata?.full_name as string) || "";
-    const sent = await sendEmail({
-      to: [user.email],
-      subject: "Your invitation to the First Breakfast platform",
-      html: emailLayout("You're invited to the First Breakfast platform", [],
-        `Hello${name ? " " + name : ""}, use the button below to set your password and sign in. The link works once and expires in 24 hours.`,
-        { label: "Accept invitation", url: link.data.properties.action_link }),
-    });
-    return sent ? { ok: true } : { ok: false, error: "Couldn't send the email. Try again in a minute." };
+    const res = await sendAuthEmail("resend", user.email, (user.user_metadata?.full_name as string) || "");
+    if (res.ok) return { ok: true };
+    return { ok: false, error: res.error === "email" ? "Couldn't send the email. Try again in a minute." : "Couldn't create a new invitation link." };
   });
 }
 

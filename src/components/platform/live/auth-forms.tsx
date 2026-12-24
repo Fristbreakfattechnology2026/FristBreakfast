@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, KeyRound, Loader2, Lock, Mail, ShieldCheck, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabaseBrowser } from "@/lib/supabase/browser";
+import { requestPasswordReset } from "@/app/actions/password";
 
 const inputCls = "h-12 w-full rounded-xl bg-white px-4 ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-teal-400";
 
@@ -107,9 +108,7 @@ export function ForgotForm() {
           e.preventDefault();
           setBusy(true);
           const email = String(new FormData(e.currentTarget).get("email")).trim();
-          await supabaseBrowser().auth.resetPasswordForEmail(email, {
-            redirectTo: `${window.location.origin}/platform/auth/callback?next=/platform/set-password`,
-          });
+          await requestPasswordReset({ email }).catch(() => null);
           setSent(true); // same message whether or not the account exists
         }}
       >
@@ -129,7 +128,12 @@ export function AuthCallback() {
   const router = useRouter();
   const params = useSearchParams();
   const [error, setError] = useState("");
+  const started = useRef(false);
   useEffect(() => {
+    // Run once: clearing the token from the address bar below changes the search params,
+    // and a second run (without ?next) would send the person to the dashboard instead.
+    if (started.current) return;
+    started.current = true;
     const next = safeNext(params.get("next"));
     const supabase = supabaseBrowser();
     (async () => {
@@ -145,7 +149,7 @@ export function AuthCallback() {
         const { data } = await supabase.auth.getSession();
         if (!data.session) failed = (await supabase.auth.exchangeCodeForSession(params.get("code")!)).error;
       } else if (params.get("token_hash") && params.get("type")) {
-        failed = (await supabase.auth.verifyOtp({ token_hash: params.get("token_hash")!, type: params.get("type") as "invite" | "recovery" | "email" })).error;
+        failed = (await supabase.auth.verifyOtp({ token_hash: params.get("token_hash")!, type: params.get("type") as "invite" | "recovery" | "magiclink" | "email" })).error;
       } else {
         const { data } = await supabase.auth.getSession();
         if (!data.session) return setError("This link is incomplete. Please open it again from your email.");
