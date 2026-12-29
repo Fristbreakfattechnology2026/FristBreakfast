@@ -53,8 +53,8 @@ export function PageHero({
 }) {
   return (
     <section className="relative isolate -mt-[4.25rem] overflow-hidden bg-teal-950 pt-[4.25rem] lg:-mt-20 lg:pt-20">
-      {image && <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-55" />}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-teal-950 via-teal-950/85 to-teal-900/40" />
+      {image && <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-50 saturate-[.75] contrast-[.9]" />}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-teal-950 via-teal-950/85 to-teal-900/55" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-teal-950/60 to-transparent" />
       <div className={cn("container-page pt-12 pb-14 sm:pt-16 sm:pb-18 lg:pt-20 lg:pb-22", aside && "grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-16 lg:pb-20")}>
         <div>

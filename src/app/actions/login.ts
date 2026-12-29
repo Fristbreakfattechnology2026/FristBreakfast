@@ -25,11 +25,12 @@ export async function sendLoginCode(): Promise<{ ok: true; email: string } | { o
 
   // Only team members with a role get a code (and can use the platform).
   const admin = supabaseAdmin();
-  const { data: roles } = await admin.from("user_roles").select("role").eq("user_id", claims.sub).limit(1);
-
-  const link = await admin.auth.admin.generateLink({ type: "magiclink", email });
+  const [{ data: roles }, link] = await Promise.all([
+    admin.from("user_roles").select("role").eq("user_id", claims.sub).limit(1),
+    admin.auth.admin.generateLink({ type: "magiclink", email }),
+    supabase.auth.signOut({ scope: "local" }), // drop the password-only session either way
+  ]);
   const code = link.data?.properties?.email_otp;
-  await supabase.auth.signOut({ scope: "local" }); // drop the password-only session either way
 
   if (!roles?.length) return { ok: false, error: "Your account doesn't have access to the platform yet. Ask an administrator." };
   if (link.error || !code) {

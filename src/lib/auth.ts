@@ -16,26 +16,31 @@ export type Viewer = {
   emailVerified: boolean;
 };
 
-/** The signed-in team member for this request (null when signed out). Cached per request. */
+/**
+ * The signed-in team member for this request (null when signed out). Cached per request.
+ * getClaims() checks the session token locally with Supabase's public signing key (ES256),
+ * so this costs no round trip to Supabase Auth; the two small queries below run in parallel.
+ */
 export const getViewer = cache(async (): Promise<Viewer | null> => {
   const supabase = await createClient();
-  const { data: auth } = await supabase.auth.getUser();
-  const user = auth.user;
-  if (!user) return null;
+  const { data } = await supabase.auth.getClaims();
+  const c = data?.claims;
+  if (!c?.sub) return null;
+  const email = typeof c.email === "string" ? c.email : "";
+  const meta = (c.user_metadata ?? {}) as { full_name?: string };
 
-  const [{ data: roleRows }, { data: profile }, { data: claims }] = await Promise.all([
-    supabase.from("user_roles").select("role").eq("user_id", user.id),
-    supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle(),
-    supabase.auth.getClaims(),
+  const [{ data: roleRows }, { data: profile }] = await Promise.all([
+    supabase.from("user_roles").select("role").eq("user_id", c.sub),
+    supabase.from("profiles").select("full_name").eq("id", c.sub).maybeSingle(),
   ]);
 
   const roles = (roleRows ?? []).map((r) => r.role as Role).filter((r) => PLATFORM_ROLES.includes(r));
   return {
-    id: user.id,
-    email: user.email ?? "",
-    name: profile?.full_name || (user.user_metadata?.full_name as string) || user.email?.split("@")[0] || "Team member",
+    id: c.sub,
+    email,
+    name: profile?.full_name || meta.full_name || email.split("@")[0] || "Team member",
     roles,
-    emailVerified: isEmailVerified(claims?.claims?.amr),
+    emailVerified: isEmailVerified(c.amr),
   };
 });
 

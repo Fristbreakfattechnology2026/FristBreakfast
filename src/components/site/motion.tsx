@@ -1,7 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
 
+/**
+ * Fade-up on scroll, done with CSS (see .reveal in globals.css) plus one IntersectionObserver.
+ * Content is only hidden once the page has marked itself as "js" (inline script in the root layout),
+ * and a CSS fallback shows it anyway after a moment, so slow phones never see blank sections.
+ */
 export function Reveal({
   children,
   delay = 0,
@@ -13,17 +18,30 @@ export function Reveal({
   className?: string;
   as?: "div" | "li" | "section";
 }) {
-  const reduce = useReducedMotion();
-  const Comp = motion[as];
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          el.classList.add("in");
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -60px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const Tag = as as "div";
   return (
-    <Comp
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+    <Tag
+      ref={ref as React.RefObject<HTMLDivElement>}
+      className={className ? `reveal ${className}` : "reveal"}
+      style={delay ? ({ "--reveal-delay": `${delay}s` } as React.CSSProperties) : undefined}
     >
       {children}
-    </Comp>
+    </Tag>
   );
 }

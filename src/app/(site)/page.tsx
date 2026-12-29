@@ -42,7 +42,7 @@ export default function HomePage() {
     <>
       {/* ───────── HERO: full-bleed photo banner ───────── */}
       <section className="relative isolate -mt-[4.25rem] overflow-hidden bg-teal-950 pt-[4.25rem] lg:-mt-20 lg:pt-20">
-        <Image src="/images/children-photo.webp" alt="Smiling school students in uniform" fill priority sizes="100vw" className="-z-10 object-cover object-[60%_30%]" />
+        <Image src="/images/children-photo.webp" alt="Smiling school students in uniform" fill priority sizes="100vw" className="-z-10 object-cover object-[60%_30%] saturate-[.85] contrast-[.92]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-teal-950 via-teal-950/80 to-teal-950/30 lg:bg-gradient-to-r lg:from-teal-950 lg:via-teal-950/85 lg:to-teal-950/10" />
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-teal-950/80 to-transparent" />
         <div className="container-page grid min-h-[min(calc(100svh-4.25rem),46rem)] content-end gap-8 pt-20 pb-10 sm:pt-48 sm:pb-12 lg:min-h-[44rem] lg:grid-cols-[1.15fr_0.85fr] lg:content-center lg:items-end lg:py-24">

@@ -32,7 +32,7 @@ function Success({ onReset }: { onReset: () => void }) {
         <CheckCircle2 className="size-8" />
       </span>
       <h3 className="t-h3">Thank you, we&apos;ve received it.</h3>
-      <p className="max-w-sm text-ink-soft">A member of the First Breakfast team will get back to you within a few working days.</p>
+      <p className="max-w-sm text-ink-soft">We<p className="max-w-sm text-ink-soft">A member of the First Breakfast team will get back to you within a few working days.</p>apos;ve sent a confirmation to your email. A member of the First Breakfast team will get back to you within a few working days. If you can<p className="max-w-sm text-ink-soft">A member of the First Breakfast team will get back to you within a few working days.</p>apos;t see it, check your spam folder.</p>
       <Button variant="secondary" onClick={onReset}>Send another</Button>
     </motion.div>
   );

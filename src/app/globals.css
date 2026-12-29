@@ -111,3 +111,20 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Scroll reveal (src/components/site/motion.tsx). Hidden only when JS is running; always shown after 2.5s as a fallback. */
+.js .reveal:not(.in) {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: reveal-fallback 0s linear 2.5s forwards;
+}
+.js .reveal {
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+@keyframes reveal-fallback {
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal:not(.in) { opacity: 1; transform: none; animation: none; }
+}

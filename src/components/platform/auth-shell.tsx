@@ -26,7 +26,7 @@ export function AuthShell({ children, badge }: { children: React.ReactNode; badg
 
         {/* Mobile photo strip */}
         <div className="relative mt-6 h-36 overflow-hidden rounded-3xl lg:hidden">
-          <Image src={photo} alt="" fill sizes="100vw" quality={85} placeholder="blur" className="object-cover object-[50%_35%]" />
+          <Image src={photo} alt="" fill sizes="100vw" quality={85} placeholder="blur" className="object-cover object-[50%_35%] saturate-[.85] contrast-[.92]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-teal-950/70 via-teal-950/10 to-transparent" />
           <p className="absolute inset-x-4 bottom-3 text-sm font-semibold text-white">Breakfast for every child who needs it.</p>
         </div>
@@ -48,7 +48,7 @@ export function AuthShell({ children, badge }: { children: React.ReactNode; badg
 
       {/* Photo side */}
       <aside className="relative hidden overflow-hidden lg:block" aria-hidden>
-        <Image src={photo} alt="" fill sizes="55vw" quality={85} placeholder="blur" priority className="object-cover object-[50%_30%]" />
+        <Image src={photo} alt="" fill sizes="55vw" quality={85} placeholder="blur" priority className="object-cover object-[50%_30%] saturate-[.85] contrast-[.92]" />
         <div className="absolute inset-0 bg-gradient-to-t from-teal-950 via-teal-950/35 to-teal-950/5" />
         <div className="absolute inset-0 bg-gradient-to-r from-teal-950/25 to-transparent" />
 
