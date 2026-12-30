@@ -77,11 +77,11 @@ export default function Timeline({ items }: { items: TimelineItem[] }) {
               )}
               {item.tags?.length ? (
                 <div className="mt-5">
-                  {item.tagsLabel && <p className="text-sm font-semibold text-teal-800">{item.tagsLabel}</p>}
+                  {item.tagsLabel && <p className="text-base font-semibold text-teal-800">{item.tagsLabel}</p>}
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {item.tags.map((t) => (
                       <li key={t}>
-                        <Badge variant="outline" className="whitespace-normal rounded-2xl px-3 py-1.5 sm:rounded-full text-[0.8125rem] font-medium leading-snug text-teal-900">
+                        <Badge variant="outline" className="whitespace-normal rounded-2xl px-3 py-1.5 sm:rounded-full text-[0.9375rem] font-medium leading-snug text-teal-900">
                           <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-sun-400" />
                           {t}
                         </Badge>
