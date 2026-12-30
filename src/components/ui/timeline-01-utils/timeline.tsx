@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
 export type TimelineItem = {
   title: string;
@@ -15,6 +16,9 @@ export type TimelineItem = {
   imageAlt?: string;
   /** Small note under the image. */
   caption?: string;
+  /** Optional list shown as pills under the text, with a small heading. */
+  tags?: string[];
+  tagsLabel?: string;
   /** Show the entry as a pull quote instead of a paragraph. */
   quote?: boolean;
 };
@@ -71,6 +75,21 @@ export default function Timeline({ items }: { items: TimelineItem[] }) {
                   {paras.map((p) => <p key={p.slice(0, 32)}>{p}</p>)}
                 </div>
               )}
+              {item.tags?.length ? (
+                <div className="mt-5">
+                  {item.tagsLabel && <p className="text-sm font-semibold text-teal-800">{item.tagsLabel}</p>}
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {item.tags.map((t) => (
+                      <li key={t}>
+                        <Badge variant="outline" className="whitespace-normal rounded-2xl px-3 py-1.5 sm:rounded-full text-[0.8125rem] font-medium leading-snug text-teal-900">
+                          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-sun-400" />
+                          {t}
+                        </Badge>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
               {item.image && (
                 <figure className="mt-6">
                   <div className={cn("relative aspect-[16/10] overflow-hidden rounded-2xl bg-teal-100 ring-1 ring-line")}>

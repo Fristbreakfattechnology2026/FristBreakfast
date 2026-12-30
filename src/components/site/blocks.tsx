@@ -73,7 +73,7 @@ export function PageHero({
 
 export function CtaBand({
   title = "Help a student start the school day full.",
-  body = "Whether you run a school, a food business or simply have a free Saturday morning, there is a place for you in First Breakfast.",
+  body = "Whether you run a school, a food business or a company, or want to give your time as a volunteer, there is a place for you in First Breakfast.",
   image = "/images/volunteers-bags.webp",
 }: {
   title?: string;

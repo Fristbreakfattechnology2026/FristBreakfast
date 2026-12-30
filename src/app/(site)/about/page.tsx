@@ -25,6 +25,13 @@ const founderStory: TimelineItem[] = [
     title: "Showing up for communities",
     description:
       "Over the years, through my involvement in community and social initiatives, I have had the opportunity to interact with people from different backgrounds and understand some of the everyday challenges families face.",
+    tagsLabel: "Social initiatives I have been part of",
+    tags: [
+      "Food donation drives",
+      "Plantation drives",
+      "Sanitary pad distribution and awareness for young students in government schools",
+      "CSR activities",
+    ],
     image: "/images/founder/sharing-food.webp",
     imageAlt: "The founder sharing a meal packet with a child",
     caption: "From the founder's earlier community work (2018 to 2019), before First Breakfast.",
